@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Softlight — Reference dossier</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..700;1,6..72,300..700&family=Public+Sans:wght@400;500;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --paper: #f1ece2;
+    --paper-2: #e8e1d5;
+    --ink: #171613;
+    --ink-soft: #4f4a42;
+    --ink-faint: #8d8578;
+    --line: rgba(23,22,19,.14);
+    --line-strong: rgba(23,22,19,.24);
+    --rust: #b8441e;
+    --serif: 'Newsreader', Georgia, 'Times New Roman', serif;
+    --sans: 'Public Sans', system-ui, sans-serif;
+    --mono: 'DM Mono', ui-monospace, monospace;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-font-smoothing: antialiased; }
+  .page {
+    font-family: var(--sans);
+    color: var(--foreground, #161512);
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 4px 0 28px;
+  }
+  .top-meta {
+    display: flex; justify-content: space-between; gap: 16px;
+    font-family: var(--mono); font-size: 9px; letter-spacing: .07em; text-transform: uppercase;
+    color: color-mix(in srgb, var(--foreground, #161512) 48%, transparent);
+    border-bottom: 1px solid color-mix(in srgb, var(--foreground, #161512) 16%, transparent);
+    padding-bottom: 9px;
+  }
+  .top h1 {
+    font-family: var(--serif);
+    font-size: clamp(38px, 6.5vw, 56px);
+    font-weight: 500;
+    line-height: .95;
+    letter-spacing: -.035em;
+    margin: 14px 0 11px;
+    max-width: 15ch;
+    color: var(--foreground, #161512);
+  }
+  .top h1 em { color: var(--rust); }
+  .top p {
+    margin: 0; max-width: 64ch; font-size: 12px; line-height: 1.7;
+    color: color-mix(in srgb, var(--foreground, #161512) 64%, transparent);
+  }
+  .sheet {
+    margin-top: 18px;
+    background: var(--paper);
+    color: var(--ink);
+    border-radius: 12px;
+    padding: 2px 22px 26px;
+    box-shadow: 0 26px 60px -32px rgba(0,0,0,.55);
+    border: 1px solid rgba(0,0,0,.14);
+    overflow: hidden;
+  }
+  .sheet-head {
+    display: flex; align-items: flex-end; justify-content: space-between; gap: 20px;
+    padding: 18px 0 14px; border-bottom: 1px solid var(--line);
+  }
+  .sheet-head h2 {
+    font-family: var(--serif);
+    font-weight: 500; font-size: 29px; line-height: 1; letter-spacing: -.03em;
+    margin: 0; color: var(--ink);
+  }
+  .sheet-head p {
+    margin: 0; max-width: 32ch; font-size: 10px; line-height: 1.55; color: var(--ink-soft); text-align: right;
+  }
+  .grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 22px 20px; padding-top: 18px;
+  }
+  .ref { min-width: 0; }
+  .ref-image {
+    display: block; overflow: hidden; aspect-ratio: 16 / 10; background: var(--paper-2);
+    border: 1px solid var(--line); border-radius: 2px;
+  }
+  .ref-image img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 400ms cubic-bezier(.23,1,.32,1); }
+  .ref:hover .ref-image img { transform: scale(1.025); }
+  .ref-top { display: flex; justify-content: space-between; gap: 10px; margin-top: 8px; font-family: var(--mono); font-size: 8px; letter-spacing: .04em; color: var(--ink-faint); text-transform: uppercase; }
+  .ref-top span:first-child { color: var(--rust); }
+  .ref h3 { margin: 4px 0 0; font-family: var(--sans); font-size: 13px; line-height: 1.25; font-weight: 700; letter-spacing: -.015em; }
+  .ref h3 a { color: var(--ink); text-decoration: none; }
+  .ref h3 a:hover { text-decoration: underline; text-underline-offset: 3px; }
+  .ref .designer { margin: 3px 0 0; font-family: var(--mono); font-size: 8px; color: var(--ink-faint); }
+  .ref .why { margin: 7px 0 0; padding-top: 7px; border-top: 1px solid var(--line); font-size: 10px; line-height: 1.55; color: var(--ink-soft); }
+  .ref .why b { color: var(--ink); font-weight: 700; }
+  .takeaway {
+    margin-top: 22px; padding-top: 16px; border-top: 1px solid var(--line-strong);
+    display: grid; grid-template-columns: .7fr 1.3fr; gap: 24px;
+  }
+  .takeaway h2 {
+    font-family: var(--serif); font-size: 28px; font-weight: 500; line-height: .95; letter-spacing: -.03em;
+    margin: 0; color: var(--ink);
+  }
+  .takeaway h2 em { color: var(--rust); }
+  .takeaway ol { margin: 0; padding: 0; list-style: none; counter-reset: t; }
+  .takeaway li { counter-increment: t; position: relative; padding: 0 0 8px 25px; font-size: 10px; line-height: 1.55; color: var(--ink-soft); }
+  .takeaway li:last-child { padding-bottom: 0; }
+  .takeaway li::before { content: "0" counter(t); position: absolute; left: 0; top: 1px; font-family: var(--mono); font-size: 8px; color: var(--rust); }
+  .takeaway li b { color: var(--ink); font-weight: 700; }
+  .more {
+    margin-top: 16px; padding-top: 12px; border-top: 1px solid var(--line);
+    display: flex; flex-wrap: wrap; gap: 6px 16px; font-family: var(--mono); font-size: 8px; line-height: 1.6; color: var(--ink-faint);
+  }
+  .more b { color: var(--ink); font-weight: 500; }
+  .more a { color: var(--ink-soft); text-decoration: none; border-bottom: 1px solid var(--line-strong); }
+  .more a:hover { color: var(--ink); border-color: var(--ink); }
+  .note { margin: 11px 2px 0; font-size: 10.5px; line-height: 1.55; color: color-mix(in srgb, var(--foreground, #161512) 48%, transparent); }
+
+  @media (max-width: 620px) {
+    .sheet { padding: 2px 16px 22px; }
+    .sheet-head { flex-direction: column; align-items: flex-start; gap: 8px; }
+    .sheet-head p { text-align: left; max-width: 46ch; }
+    .grid { grid-template-columns: 1fr; gap: 24px; }
+    .takeaway { grid-template-columns: 1fr; gap: 12px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    * { transition: none !important; animation: none !important; }
+  }
+</style>
+</head>
+<body>
+<main class="page">
+  <header class="top">
+    <div class="top-meta"><span>Softlight / reference dossier</span><span>Dribbble · Behance / Dec 2026</span></div>
+    <h1>I went looking for what <em>doesn't</em> look generated.</h1>
+    <p>I skipped the “AI Photo Editor” template shots with glass cards and neon glow. These eight presentations have a point of view — either the photo is unmistakably in charge, or the controls feel like a real instrument. Links open the original posts; images belong to their creators.</p>
+  </header>
+
+  <section class="sheet">
+    <div class="sheet-head">
+      <h2>Eight references to study.</h2>
+      <p>Most useful: Luminar Neo’s photo-adaptive chrome, Diana Larussa’s light mode editor, and Max Demin’s strict black-and-white tooling.</p>
+    </div>
+
+    <div class="grid">
+      <article class="ref">
+        <a class="ref-image" href="https://dribbble.com/shots/17822842--Luminar-Neo-Concept-Color-change" target="_blank" rel="noreferrer">
+          <img src="https://cdn.dribbble.com/userupload/36171736/file/still-eb292f70c48bdb1446f02df4c67dc8e5.png?resize=800x600" alt="Luminar Neo Concept interface adapting its color to the photo" referrerpolicy="no-referrer">
+        </a>
+        <div class="ref-top"><span>01 / Photo-adaptive interface</span><span>Dribbble</span></div>
+        <h3><a href="https://dribbble.com/shots/17822842--Luminar-Neo-Concept-Color-change" target="_blank" rel="noreferrer">Luminar Neo Concept — Color change</a></h3>
+        <p class="designer">Dmitry Novikov</p>
+        <p class="why"><b>Why it matters:</b> the chrome dissolves into the photo and takes its colour from the image. A black-and-white photo turns the whole interface monochrome. The strongest idea here: the UI should be subordinate to the picture, not a second character next to it.</p>
+      </article>
+
+      <article class="ref">
+        <a class="ref-image" href="https://dribbble.com/shots/9713111-Photo-Editor-iOS-app" target="_blank" rel="noreferrer">
+          <img src="https://cdn.dribbble.com/userupload/25898559/file/original-cc2910611072dc635084a3cb0c8f7f81.png?resize=800x600" alt="Strict black and white photo editor iOS app interface" referrerpolicy="no-referrer">
+        </a>
+        <div class="ref-top"><span>02 / Strict monochrome</span><span>Dribbble</span></div>
+        <h3><a href="https://dribbble.com/shots/9713111-Photo-Editor-iOS-app" target="_blank" rel="noreferrer">Photo Editor — iOS app</a></h3>
+        <p class="designer">Max Demin</p>
+        <p class="why"><b>Why it matters:</b> a strict black-and-white system with desktop-grade editing density on a phone. The goal was editing “as quickly and conveniently as on a personal computer.” Restraint here reads as confidence, not as an unfinished design.</p>
+      </article>
+
+      <article class="ref">
+        <a class="ref-image" href="https://dribbble.com/shots/27300066-Photo-Editor-UI-Minimal-Web-App-Design-Image-Editing-Dashboard" target="_blank" rel="noreferrer">
+          <img src="https://cdn.dribbble.com/userupload/47459548/file/4ec2a18004f62570f3c49661e199ea2a.png?resize=800x600" alt="Minimal light-mode web photo editor with histogram and adjustment panel" referrerpolicy="no-referrer">
+        </a>
+        <div class="ref-top"><span>03 / Light-mode web tool</span><span>Dribbble</span></div>
+        <h3><a href="https://dribbble.com/shots/27300066-Photo-Editor-UI-Minimal-Web-App-Design-Image-Editing-Dashboard" target="_blank" rel="noreferrer">Photo Editor UI — Minimal Web App</a></h3>
+        <p class="designer">Diana Larussa</p>
+        <p class="why"><b>Why it matters:</b> soft grey light mode, the image front and centre, a real histogram, Looks presets, and one right panel grouped into Light, Color and Effects. It reads as a tool, not a dashboard made of cards. The muted terracotta / mauve palette keeps the interface warm without shouting.</p>
+      </article>
+
+      <article class="ref">
+        <a class="ref-image" href="https://dribbble.com/shots/27772079-Website-Afterimage-Photo-Presets" target="_blank" rel="noreferrer">
+          <img src="https://cdn.dribbble.com/userupload/49175559/file/86706ee0cfcd89eeac01ee803a5e7bd6.png?resize=800x600" alt="Afterimage Photo Presets website with near-black and white editorial layout" referrerpolicy="no-referrer">
+        </a>
+        <div class="ref-top"><span>04 / Photo-preset brand site</span><span>Dribbble</span></div>
+        <h3><a href="https://dribbble.com/shots/27772079-Website-Afterimage-Photo-Presets" target="_blank" rel="noreferrer">Website — Afterimage Photo Presets</a></h3>
+        <p class="designer">Dmytro Demianenko</p>
+        <p class="why"><b>Why it matters:</b> near-black and white with an editorial grid; every bit of colour comes from the photography. The layout stays quiet and lets the preset work speak. No gradient tiles, no rotated cards, no stamp badge pretending to be a brand.</p>
+      </article>
+
+      <article class="ref">
+        <a class="ref-image" href="https://dribbble.com/shots/27404438-Landing-page-for-LIGHTROOM" target="_blank" rel="noreferrer">
+          <img src="https://cdn.dribbble.com/userupload/47828441/file/2c2c3354623d5d1456f0c59b2ee639c6.jpg?resize=800x600" alt="Warm cream and brown Lightroom landing page concept" referrerpolicy="no-referrer">
+        </a>
+        <div class="ref-top"><span>05 / Restrained Lightroom landing</span><span>Dribbble</span></div>
+        <h3><a href="https://dribbble.com/shots/27404438-Landing-page-for-LIGHTROOM" target="_blank" rel="noreferrer">Landing page for LIGHTROOM</a></h3>
+        <p class="designer">Alina Galyushina</p>
+        <p class="why"><b>Why it matters:</b> cream, bone, brown and one dark ink. It feels like a photography studio, not a SaaS launch. The palette is the most useful part: warm neutral surfaces can carry a photo brand with zero neon or lime accents.</p>
+      </article>
+
+      <article class="ref">
+        <a class="ref-image" href="https://dribbble.com/shots/27025266-Photography-Lightroom" target="_blank" rel="noreferrer">
+          <img src="https://cdn.dribbble.com/userupload/46528432/file/327d8f3d50c6494aa431e13de7d69bda.jpg?resize=800x600" alt="Forest green and cream photography and Lightroom layout" referrerpolicy="no-referrer">
+        </a>
+        <div class="ref-top"><span>06 / Calm photography palette</span><span>Dribbble</span></div>
+        <h3><a href="https://dribbble.com/shots/27025266-Photography-Lightroom" target="_blank" rel="noreferrer">Photography + Lightroom</a></h3>
+        <p class="designer">Amhar Lareef</p>
+        <p class="why"><b>Why it matters:</b> deep forest green, soft sage and cream; the composition is calm and editorial. A photo brand can live in a restrained, slightly earthy palette without needing a bright “creative tool” accent at all.</p>
+      </article>
+
+      <article class="ref">
+        <a class="ref-image" href="https://dribbble.com/shots/3881279-Film-Camera-App-Concept" target="_blank" rel="noreferrer">
+          <img src="https://cdn.dribbble.com/userupload/41936480/file/original-10e225141992bd6093f479bfd45fabf5.jpg?resize=800x600" alt="Film Camera App Concept with a 35mm film roll metaphor" referrerpolicy="no-referrer">
+        </a>
+        <div class="ref-top"><span>07 / Tactile film metaphor</span><span>Dribbble</span></div>
+        <h3><a href="https://dribbble.com/shots/3881279-Film-Camera-App-Concept" target="_blank" rel="noreferrer">Film Camera App Concept</a></h3>
+        <p class="designer">EJA</p>
+        <p class="why"><b>Why it matters:</b> choose a film camera, load a 35mm roll, shoot 36 frames. The constraint is the interface. That’s a stronger product idea than “200 presets” chips, and it gives interaction a physical logic — frames, rolls, counters, dials.</p>
+      </article>
+
+      <article class="ref">
+        <a class="ref-image" href="https://www.behance.net/gallery/241288231/Pixshots-Photo-App-Dark-Mode-UIUX-Design" target="_blank" rel="noreferrer">
+          <img src="https://mir-s3-cdn-cf.behance.net/project_modules/1400_webp/3cf06a241288231.6953af9c7e29d.jpg" alt="Pixshots dark mode photo app interface on Behance" referrerpolicy="no-referrer">
+        </a>
+        <div class="ref-top"><span>08 / Immersive dark UI</span><span>Behance</span></div>
+        <h3><a href="https://www.behance.net/gallery/241288231/Pixshots-Photo-App-Dark-Mode-UIUX-Design" target="_blank" rel="noreferrer">Pixshots Photo App — Dark Mode</a></h3>
+        <p class="designer">Netro Systems + Altamira Tripty</p>
+        <p class="why"><b>Why it matters:</b> high-contrast dark surfaces and huge, immersive imagery. Take the image immersion and the confident scale; leave behind the AI-effect badge clutter. The strongest frame is the one where the photo fills the screen and the chrome gets out of its way.</p>
+      </article>
+    </div>
+
+    <div class="takeaway">
+      <h2>What I’d actually <em>steal.</em></h2>
+      <ol>
+        <li><b>Let the photo set the palette.</b> Luminar Neo’s adaptive chrome is the freshest idea in the set. At minimum, pull a photo-derived accent or tone for the surrounding UI instead of shipping one fixed brand colour everywhere.</li>
+        <li><b>Make chrome recede.</b> Luminar Neo, Afterimage and Max Demin all agree: fewer panels, less motion, quieter type. The image is the hero, not the interface furniture around it.</li>
+        <li><b>Give controls a physical logic.</b> Rotary dials, film rolls, frame counters, a real histogram. People understand “turn the light down” faster than eleven disconnected sliders.</li>
+        <li><b>Pick one decisive colour.</b> Warm cream + ink, forest green + cream, near-black + one rust accent. Restraint reads as taste; lime-on-black and tangerine-on-paper now read like a template.</li>
+        <li><b>Sell the transformation, not the feature list.</b> The best presentations show a face, a frame, or a before/after. They don’t lead with “AI”, badges, or ten feature cards.</li>
+      </ol>
+    </div>
+
+    <div class="more">
+      <span><b>Also worth opening:</b></span>
+      <a href="https://www.behance.net/gallery/142794171/Luminar-Ai-Case-Study" target="_blank" rel="noreferrer">Luminar AI case study · Behance</a>
+      <a href="https://www.behance.net/gallery/96232745/PicsArt-Editor-Redesign-UX-and-Usability-Case-Study" target="_blank" rel="noreferrer">PicsArt editor redesign · Behance</a>
+      <a href="https://www.behance.net/gallery/170377793/VSCO-App-Research-Redesign-UIUX-Case-Study" target="_blank" rel="noreferrer">VSCO redesign · Behance</a>
+      <a href="https://dribbble.com/shots/27304058-Light-Color-Controls-Minimal-Photo-Editing-UI" target="_blank" rel="noreferrer">Light &amp; Color Controls · Dribbble</a>
+      <a href="https://dribbble.com/shots/27841001-Photo-Editor-Web-App-Live-Adjustment-Sliders-Animation" target="_blank" rel="noreferrer">Live sliders animation · Dribbble</a>
+      <a href="https://dribbble.com/shots/27921692-Analog-Camera-App-UI-Vintage-Film-Filters-Retro-Photography" target="_blank" rel="noreferrer">Analog Camera App UI · Dribbble</a>
+    </div>
+  </section>
+
+  <p class="note">Browsed Dribbble search and individual shot pages, plus Behance search and project pages via web fetch. Images are hot-linked from the original posts for reference only; follow the links for full presentations and credit.</p>
+</main>
+</body>
+</html>
