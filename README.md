@@ -91,6 +91,8 @@ Found a photo whose colors you love? Add it as a **reference** (Guided panel →
 - **Bring your own key** — enter endpoint, model and key in AI settings. The key is kept in `sessionStorage` (this tab only). Optionally tick *Remember on this device*: it is stored as AES-256-GCM ciphertext, with the key derived from **your passphrase** (PBKDF2-SHA-512, 310k iterations, random salt/IV). There is no built-in encryption key; forget the passphrase and the saved key is unrecoverable. Requests go from the browser straight to your endpoint.
 - **Platform AI (optional, server-side)** — set `AI_BASE_URL`, `AI_MODEL` (and `AI_API_KEY` if needed) in `.env`, then run `npm run dev` or `npm run build && npm run server`. The browser then talks only to `/api/ai/*`; the server owns the key and model, allow-lists request fields, caps body size, and rate-limits per IP (`AI_RATE_LIMIT_PER_MINUTE`, default 20). Leave them blank to disable; users can still bring their own key. Static hosts without the server simply don't offer platform mode.
 
+> **Public deployments:** the platform proxy has no user accounts, so anyone who can reach it can spend your key within the limits. It rejects cross-origin browser requests, non-JSON bodies, non-`data:` images and unknown message shapes, and applies per-client plus global rate limits (`AI_GLOBAL_RATE_LIMIT_PER_MINUTE`). Behind a reverse proxy set `TRUSTED_PROXY=1` so limits key on the real client IP. For anything beyond a demo, put authentication in front of `/api/ai/` and set a spend cap at your provider.
+
 ## How presets work
 
 Presets are data, not screenshots. `scripts/generate-presets.mjs` builds `src/presets/library.json` from 10 family definitions × 12 named variants. Each preset contains:

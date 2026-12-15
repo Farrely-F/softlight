@@ -19,7 +19,7 @@ describe('platform AI proxy', () => {
   it('reports disabled when env is blank and refuses chat', async () => {
     const base = await listen((req, res) => { void handleAiRequest(req, res, {}) })
     expect(await (await fetch(`${base}/api/ai/status`)).json()).toEqual({ enabled: false })
-    expect((await fetch(`${base}/api/ai/chat`, { method: 'POST', body: '{}' })).status).toBe(503)
+    expect((await fetch(`${base}/api/ai/chat`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: '{}' })).status).toBe(503)
   })
 
   it('injects model + key server-side and ignores client overrides', async () => {
@@ -42,7 +42,7 @@ describe('platform AI proxy', () => {
 
     const response = await fetch(`${base}/api/ai/chat`, {
       method: 'POST',
-      body: JSON.stringify({ model: 'evil', stream: true, messages: [{ role: 'user', content: 'hi' }] }),
+      headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ model: 'evil', stream: true, messages: [{ role: 'user', content: 'hi' }] }),
     })
     expect(response.status).toBe(200)
     expect(seen.auth).toBe('Bearer server-secret')
@@ -53,8 +53,44 @@ describe('platform AI proxy', () => {
   it('validates input and rate limits', async () => {
     const env = { AI_BASE_URL: 'http://127.0.0.1:9/v1', AI_MODEL: 'm', AI_RATE_LIMIT_PER_MINUTE: '2' }
     const base = await listen((req, res) => { void handleAiRequest(req, res, env) })
-    expect((await fetch(`${base}/api/ai/chat`, { method: 'POST', body: 'nope' })).status).toBe(400)
-    expect((await fetch(`${base}/api/ai/chat`, { method: 'POST', body: '{"messages":[]}' })).status).toBe(400)
-    expect((await fetch(`${base}/api/ai/chat`, { method: 'POST', body: '{}' })).status).toBe(429)
+    expect((await fetch(`${base}/api/ai/chat`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: 'nope' })).status).toBe(400)
+    expect((await fetch(`${base}/api/ai/chat`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: '{"messages":[]}' })).status).toBe(400)
+    expect((await fetch(`${base}/api/ai/chat`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: '{}' })).status).toBe(429)
+  })
+
+  it('rejects cross-origin, non-JSON and malformed requests', async () => {
+    const env = { AI_BASE_URL: 'http://127.0.0.1:9/v1', AI_MODEL: 'm' }
+    const base = await listen((req, res) => { void handleAiRequest(req, res, env) })
+    const json = { 'Content-Type': 'application/json' }
+    const ok = JSON.stringify({ messages: [{ role: 'user', content: 'hi' }] })
+    expect((await fetch(`${base}/api/ai/chat`, { method: 'POST', headers: { ...json, Origin: 'https://evil.example' }, body: ok })).status).toBe(403)
+    expect((await fetch(`${base}/api/ai/chat`, { method: 'POST', headers: { 'Content-Type': 'text/plain' }, body: ok })).status).toBe(415)
+    const badRole = JSON.stringify({ messages: [{ role: 'developer', content: 'x' }] })
+    expect((await fetch(`${base}/api/ai/chat`, { method: 'POST', headers: json, body: badRole })).status).toBe(400)
+    const remoteImage = JSON.stringify({ messages: [{ role: 'user', content: [{ type: 'image_url', image_url: { url: 'http://169.254.169.254/x' } }] }] })
+    expect((await fetch(`${base}/api/ai/chat`, { method: 'POST', headers: json, body: remoteImage })).status).toBe(400)
+  })
+
+  it('always answers JSON with nosniff, even when upstream returns HTML', async () => {
+    const upstream = await listen((_req, res) => { res.setHeader('Content-Type', 'text/html'); res.end('<script>alert(1)</script>') })
+    const env = { AI_BASE_URL: upstream, AI_MODEL: 'm' }
+    const base = await listen((req, res) => { void handleAiRequest(req, res, env) })
+    const response = await fetch(`${base}/api/ai/chat`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ messages: [{ role: 'user', content: 'hi' }] }),
+    })
+    expect(response.status).toBe(502)
+    expect(response.headers.get('content-type')).toContain('application/json')
+    expect(response.headers.get('x-content-type-options')).toBe('nosniff')
+  })
+
+  it('keys the rate limit on X-Forwarded-For only when TRUSTED_PROXY is set', async () => {
+    const body = JSON.stringify({ messages: [{ role: 'user', content: 'hi' }] })
+    const hit = (base: string, ip: string) => fetch(`${base}/api/ai/chat`, { method: 'POST', headers: { 'Content-Type': 'application/json', 'X-Forwarded-For': ip }, body })
+    const trusted = await listen((req, res) => { void handleAiRequest(req, res, { AI_BASE_URL: 'http://127.0.0.1:9/v1', AI_MODEL: 'm', AI_RATE_LIMIT_PER_MINUTE: '1', TRUSTED_PROXY: '1' }) })
+    expect((await hit(trusted, '1.1.1.1')).status).not.toBe(429)
+    expect((await hit(trusted, '2.2.2.2')).status).not.toBe(429)
+    expect((await hit(trusted, '2.2.2.2')).status).toBe(429)
   })
 })

@@ -4,6 +4,7 @@
 const MAX_BODY_BYTES = 12 * 1024 * 1024
 const RATE_WINDOW_MS = 60_000
 const hits = new Map()
+const ALLOWED_ROLES = new Set(['system', 'user', 'assistant', 'tool'])
 
 export function resetRateLimits() {
   hits.clear()
@@ -19,13 +20,55 @@ export function readAiEnv(env = process.env) {
     apiKey: (env.AI_API_KEY ?? '').trim(),
     timeoutMs: Number(env.AI_TIMEOUT_MS) > 0 ? Number(env.AI_TIMEOUT_MS) : 60_000,
     rateLimit: Number(env.AI_RATE_LIMIT_PER_MINUTE) > 0 ? Number(env.AI_RATE_LIMIT_PER_MINUTE) : 20,
+    globalRateLimit: Number(env.AI_GLOBAL_RATE_LIMIT_PER_MINUTE) > 0 ? Number(env.AI_GLOBAL_RATE_LIMIT_PER_MINUTE) : 120,
+    // Only honour X-Forwarded-For when the server really sits behind a reverse proxy you control.
+    trustProxy: /^(1|true|yes)$/i.test((env.TRUSTED_PROXY ?? '').trim()),
   }
+}
+
+function clientKey(req, trustProxy) {
+  if (trustProxy) {
+    const forwarded = String(req.headers?.['x-forwarded-for'] ?? '').split(',').map((part) => part.trim()).filter(Boolean)
+    // The last entry is the one appended by our own proxy; earlier ones are client-controlled.
+    if (forwarded.length) return forwarded[forwarded.length - 1]
+  }
+  return req.socket?.remoteAddress ?? 'unknown'
+}
+
+function sameOrigin(req) {
+  const origin = req.headers?.origin
+  if (!origin) return true // non-browser clients; they get no cookie/credential ambient authority anyway
+  try {
+    return new URL(origin).host === req.headers?.host
+  } catch {
+    return false
+  }
+}
+
+/** Messages must look like what the agent sends: known roles, text or data: URL images only. */
+function validMessages(messages) {
+  return messages.every((message) => {
+    if (!message || typeof message !== 'object' || !ALLOWED_ROLES.has(message.role)) return false
+    const { content } = message
+    if (content == null || typeof content === 'string') return true
+    if (!Array.isArray(content)) return false
+    return content.every((part) => {
+      if (part?.type === 'text') return typeof part.text === 'string'
+      if (part?.type === 'image_url') return typeof part.image_url?.url === 'string' && part.image_url.url.startsWith('data:image/')
+      return false
+    })
+  })
+}
+
+function validTools(tools) {
+  return tools.every((tool) => tool?.type === 'function' && typeof tool.function?.name === 'string')
 }
 
 function send(res, status, body) {
   res.statusCode = status
   res.setHeader('Content-Type', 'application/json')
   res.setHeader('Cache-Control', 'no-store')
+  res.setHeader('X-Content-Type-Options', 'nosniff')
   res.end(JSON.stringify(body))
 }
 
@@ -69,8 +112,13 @@ export async function handleAiRequest(req, res, env = process.env) {
 
   if (url.pathname === '/api/ai/chat' && req.method === 'POST') {
     if (!config.enabled) return send(res, 503, { error: 'Platform AI is not configured on this server.' }), true
-    const ip = req.socket?.remoteAddress ?? 'unknown'
-    if (rateLimited(ip, config.rateLimit)) return send(res, 429, { error: 'Too many AI requests. Try again in a minute.' }), true
+    if (!sameOrigin(req)) return send(res, 403, { error: 'Cross-origin requests are not allowed.' }), true
+    if (!String(req.headers?.['content-type'] ?? '').toLowerCase().startsWith('application/json')) {
+      return send(res, 415, { error: 'Content-Type must be application/json.' }), true
+    }
+    if (rateLimited('*global*', config.globalRateLimit) || rateLimited(clientKey(req, config.trustProxy), config.rateLimit)) {
+      return send(res, 429, { error: 'Too many AI requests. Try again in a minute.' }), true
+    }
 
     let payload
     try {
@@ -81,6 +129,7 @@ export async function handleAiRequest(req, res, env = process.env) {
     if (!payload || !Array.isArray(payload.messages) || payload.messages.length === 0 || payload.messages.length > 60) {
       return send(res, 400, { error: 'messages must be a non-empty array.' }), true
     }
+    if (!validMessages(payload.messages)) return send(res, 400, { error: 'Unsupported message format.' }), true
 
     // Allow-list fields: the client cannot choose the model, stream, or pass arbitrary upstream options.
     const upstreamBody = {
@@ -89,7 +138,7 @@ export async function handleAiRequest(req, res, env = process.env) {
       temperature: typeof payload.temperature === 'number' ? Math.min(1.5, Math.max(0, payload.temperature)) : 0.3,
       max_tokens: 1024,
     }
-    if (Array.isArray(payload.tools) && payload.tools.length <= 20) {
+    if (Array.isArray(payload.tools) && payload.tools.length <= 20 && validTools(payload.tools)) {
       upstreamBody.tools = payload.tools
       upstreamBody.tool_choice = 'auto'
     }
@@ -106,10 +155,13 @@ export async function handleAiRequest(req, res, env = process.env) {
         signal: controller.signal,
       })
       const text = await upstream.text()
-      res.statusCode = upstream.status
-      res.setHeader('Content-Type', upstream.headers.get('content-type') ?? 'application/json')
-      res.setHeader('Cache-Control', 'no-store')
-      res.end(text)
+      let data
+      try {
+        data = JSON.parse(text)
+      } catch {
+        return send(res, 502, { error: 'The AI provider returned an unexpected response.' }), true
+      }
+      send(res, upstream.status, data)
     } catch (error) {
       send(res, error?.name === 'AbortError' ? 504 : 502, {
         error: error?.name === 'AbortError' ? 'The AI provider took too long.' : 'Could not reach the AI provider.',
