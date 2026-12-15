@@ -82,20 +82,20 @@ export function LandingPage() {
           <Logo tone="light" />
         </a>
         <nav className="hidden items-center gap-1.5 md:flex" aria-label="Primary">
-          <a href="#flow" className="rounded-[10px] border border-white/10 bg-white/[.04] px-3 py-2 text-[11px] font-medium text-cream transition-colors hover:bg-white/[.08]">
+          <a href="#flow" className="rounded-[10px] border border-white/10 bg-white/[.04] px-3 py-2 text-[12px] font-medium text-cream transition-colors hover:bg-white/[.08]">
             Workflow
           </a>
-          <a href="#looks" className="rounded-[10px] px-3 py-2 text-[11px] font-medium text-cream/45 transition-colors hover:text-cream">
+          <a href="#looks" className="rounded-[10px] px-3 py-2 text-[12px] font-medium text-cream/45 transition-colors hover:text-cream">
             Looks
           </a>
-          <a href="#privacy" className="rounded-[10px] px-3 py-2 text-[11px] font-medium text-cream/45 transition-colors hover:text-cream">
+          <a href="#privacy" className="rounded-[10px] px-3 py-2 text-[12px] font-medium text-cream/45 transition-colors hover:text-cream">
             Privacy
           </a>
         </nav>
         <button
           type="button"
           onClick={image ? () => setView('editor') : () => inputRef.current?.click()}
-          className="inline-flex items-center gap-1.5 rounded-[10px] bg-cream px-3.5 py-2 text-[11px] font-medium text-studio transition-colors hover:bg-white"
+          className="inline-flex items-center gap-1.5 rounded-[10px] bg-cream px-3.5 py-2 text-[12px] font-medium text-studio transition-colors hover:bg-white"
         >
           {image ? 'Open editor' : 'Start a photo'}
           <ArrowUpRight className="size-3.5" />
@@ -105,7 +105,7 @@ export function LandingPage() {
       <main id="top" className="relative z-10">
         <section id="flow" className="mx-auto grid w-full max-w-[1400px] items-center gap-14 px-5 pt-10 pb-16 sm:px-8 lg:grid-cols-[1.04fr_.96fr] lg:gap-8 lg:px-12 lg:pt-16 lg:pb-20">
           <div className="max-w-[620px]">
-            <div className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[.035] px-3 py-1.5 text-[10px] text-cream/55">
+            <div className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[.035] px-3 py-1.5 text-[11px] text-cream/55">
               <span className="size-1.5 rounded-full bg-[#e8e33a]" />
               <span>Photo</span>
               <span className="text-cream/25">→</span>
@@ -134,7 +134,7 @@ export function LandingPage() {
                 type="button"
                 onClick={() => inputRef.current?.click()}
                 disabled={loading}
-                className="inline-flex items-center gap-2 rounded-[11px] bg-cream px-4 py-3 text-[12px] font-medium text-studio transition-colors hover:bg-white disabled:opacity-60"
+                className="inline-flex items-center gap-2 rounded-[11px] bg-cream px-4 py-3 text-[13px] font-medium text-studio transition-colors hover:bg-white disabled:opacity-60"
               >
                 {loading ? <Loader2 className="size-4 animate-spin" /> : <Upload className="size-4" />}
                 Choose a photo
@@ -143,14 +143,14 @@ export function LandingPage() {
                 type="button"
                 onClick={() => void handleSample(SAMPLE_PHOTOS[0])}
                 disabled={loading}
-                className="inline-flex items-center gap-2 rounded-[11px] border border-white/10 bg-white/[.04] px-3.5 py-3 text-[12px] font-medium text-cream/75 transition-colors hover:border-white/20 hover:text-cream disabled:opacity-60"
+                className="inline-flex items-center gap-2 rounded-[11px] border border-white/10 bg-white/[.04] px-3.5 py-3 text-[13px] font-medium text-cream/75 transition-colors hover:border-white/20 hover:text-cream disabled:opacity-60"
               >
                 <Play className="size-3.5" />
                 Try the sample
               </button>
             </div>
 
-            <div className="mt-6 flex flex-wrap items-center gap-3 text-[10px] text-cream/35">
+            <div className="mt-6 flex flex-wrap items-center gap-3 text-[11px] text-cream/35">
               <span>or start from</span>
               <div className="flex items-center gap-1.5">
                 {SAMPLE_PHOTOS.map((sample) => (
@@ -190,14 +190,14 @@ export function LandingPage() {
                 <h2 className="text-[30px] leading-[1] font-medium tracking-[-0.04em] text-cream sm:text-[38px]">
                   Five starts from the library.
                 </h2>
-                <p className="mt-2 max-w-[48ch] text-[12px] leading-relaxed text-cream/45">
+                <p className="mt-2 max-w-[48ch] text-[14px] leading-relaxed text-cream/50">
                   Tap one to open the coast sample with that look already applied. 120 looks across 10 families live inside the editor.
                 </p>
               </div>
               <button
                 type="button"
                 onClick={() => setView('editor')}
-                className="inline-flex w-fit items-center gap-1.5 rounded-[10px] border border-white/10 px-3 py-2 text-[11px] font-medium text-cream/65 transition-colors hover:border-white/25 hover:text-cream"
+                className="inline-flex w-fit items-center gap-1.5 rounded-[10px] border border-white/10 px-3 py-2 text-[12px] font-medium text-cream/65 transition-colors hover:border-white/25 hover:text-cream"
               >
                 Browse all looks
                 <ArrowUpRight className="size-3.5" />
@@ -223,7 +223,7 @@ export function LandingPage() {
                         className="size-full object-cover transition-transform duration-300 ease-[cubic-bezier(0.23,1,0.32,1)] group-hover:scale-[1.03]"
                         style={{ filter: FAMILY_FILTER[preset.family] }}
                       />
-                      <span className="absolute left-2 top-2 inline-flex items-center gap-1.5 rounded-md border border-white/10 bg-black/40 px-1.5 py-1 text-[9px] text-cream/80 backdrop-blur-sm">
+                      <span className="absolute left-2 top-2 inline-flex items-center gap-1.5 rounded-md border border-white/10 bg-black/40 px-1.5 py-1 text-[10px] text-cream/80 backdrop-blur-sm">
                         <span className="size-1.5 rounded-full bg-[#4ade80]" />
                         {preset.familyName}
                       </span>
@@ -234,8 +234,8 @@ export function LandingPage() {
                       )}
                     </div>
                     <div className="px-3 py-3">
-                      <p className="text-[12px] font-medium text-cream">{preset.name}</p>
-                      <p className="mt-0.5 text-[10px] text-cream/40">{preset.note}</p>
+                      <p className="text-[13px] font-medium text-cream">{preset.name}</p>
+                      <p className="mt-1 text-[12px] leading-relaxed text-cream/45">{preset.note}</p>
                     </div>
                   </button>
                 )
@@ -249,24 +249,24 @@ export function LandingPage() {
             <h2 className="max-w-[17ch] text-[34px] leading-[0.95] font-medium tracking-[-0.045em] text-cream sm:text-[44px]">
               A quiet workspace. <span className="text-cream/35">Your camera roll stays yours.</span>
             </h2>
-            <p className="mt-5 max-w-[48ch] text-[12px] leading-[1.75] text-cream/45">
+            <p className="mt-5 max-w-[48ch] text-[14px] leading-[1.75] text-cream/50">
               No account, no cloud, no uploads. Softlight runs in your browser, installs like an app, and keeps editing when your signal does not.
             </p>
           </div>
           <div className="grid gap-2.5 sm:grid-cols-2">
             <div className="rounded-[16px] border border-white/10 bg-[#1e1e1e] p-4">
-              <span className="inline-flex items-center gap-2 text-[10px] text-cream/45">
+              <span className="inline-flex items-center gap-2 text-[11px] text-cream/45">
                 <span className="size-1.5 rounded-full bg-[#4ade80]" />
                 On-device
               </span>
-              <p className="mt-3 text-[12px] leading-relaxed text-cream/70">Photos are decoded, previewed and exported in your browser.</p>
+              <p className="mt-3 text-[13px] leading-relaxed text-cream/70">Photos are decoded, previewed and exported in your browser.</p>
             </div>
             <div className="rounded-[16px] border border-white/10 bg-[#1e1e1e] p-4">
-              <span className="inline-flex items-center gap-2 text-[10px] text-cream/45">
+              <span className="inline-flex items-center gap-2 text-[11px] text-cream/45">
                 <span className="size-1.5 rounded-full bg-[#4d9bea]" />
                 AI optional
               </span>
-              <p className="mt-3 text-[12px] leading-relaxed text-cream/70">The guided picks work offline. Bring a free Gemini key only if you want a second opinion.</p>
+              <p className="mt-3 text-[13px] leading-relaxed text-cream/70">The guided picks work offline. Point it at any OpenAI-compatible vision endpoint if you want a second opinion.</p>
             </div>
           </div>
         </section>
@@ -276,9 +276,9 @@ export function LandingPage() {
         <div className="mx-auto flex w-full max-w-[1400px] flex-col items-start justify-between gap-4 px-5 py-7 sm:flex-row sm:items-center sm:px-8 lg:px-12">
           <div className="flex items-center gap-3">
             <Logo tone="light" />
-            <span className="text-[10px] text-cream/30">MIT licensed · built in the open</span>
+            <span className="text-[11px] text-cream/30">MIT licensed · built in the open</span>
           </div>
-          <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-[10px] text-cream/40">
+          <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-[11px] text-cream/40">
             <a href="#flow" className="transition-colors hover:text-cream">Workflow</a>
             <a href="#looks" className="transition-colors hover:text-cream">Looks</a>
             <a href="#privacy" className="transition-colors hover:text-cream">Privacy</a>
@@ -289,7 +289,7 @@ export function LandingPage() {
 
       {loading && (
         <div className="fixed inset-0 z-50 grid place-items-center bg-black/60 backdrop-blur-sm">
-          <div className="inline-flex items-center gap-2.5 rounded-[12px] border border-white/10 bg-[#1e1e1e] px-4 py-3 text-[11px] text-cream shadow-2xl">
+          <div className="inline-flex items-center gap-2.5 rounded-[12px] border border-white/10 bg-[#1e1e1e] px-4 py-3 text-[12px] text-cream shadow-2xl">
             <Loader2 className="size-4 animate-spin text-[#4d9bea]" />
             Opening your photo…
           </div>
@@ -319,7 +319,7 @@ function NodeFlowHero() {
         </svg>
 
         <div className="absolute left-[4%] top-[42%] w-[26%] rounded-[16px] border border-white/10 bg-[#1e1e1e] p-2.5 shadow-[0_22px_44px_-18px_rgba(232,227,58,.62)]">
-          <div className="mb-1.5 flex items-center gap-1.5 text-[10px] font-medium text-cream">
+          <div className="mb-1.5 flex items-center gap-1.5 text-[11px] font-medium text-cream">
             <span className="size-1.5 rounded-full bg-[#e8e33a]" />
             Photo
           </div>
@@ -331,25 +331,25 @@ function NodeFlowHero() {
         </div>
 
         <div className="absolute left-[33%] top-[16%] w-[29%] rounded-[16px] border border-white/10 bg-[#1e1e1e] p-2.5 shadow-[0_26px_50px_-24px_rgba(210,166,146,.48)]">
-          <div className="mb-1.5 flex items-center gap-1.5 text-[10px] font-medium text-cream">
+          <div className="mb-1.5 flex items-center gap-1.5 text-[11px] font-medium text-cream">
             <span className="size-1.5 rounded-full bg-[#4ade80]" />
             Preset
           </div>
           <div className="flex items-center gap-2 rounded-[9px] border border-white/10 bg-[#141414] p-1.5">
             <img src={sample.src} alt="" className="h-12 w-9 rounded-[6px] object-cover" style={{ filter: FAMILY_FILTER.warm }} />
             <div>
-              <p className="text-[10px] font-medium text-cream">Soft Skin</p>
-              <p className="mt-0.5 text-[8px] text-cream/40">Portrait &amp; Skin</p>
+              <p className="text-[11px] font-medium text-cream">Soft Skin</p>
+              <p className="mt-0.5 text-[9px] text-cream/40">Portrait &amp; Skin</p>
             </div>
           </div>
-          <div className="mt-2 flex items-center justify-between text-[8px] text-cream/45">
+          <div className="mt-2 flex items-center justify-between text-[9px] text-cream/45">
             <span>Intensity</span>
-            <span className="rounded-[6px] border border-white/10 bg-[#141414] px-1.5 py-1 font-mono text-[8px] text-cream/75">‹ 86% ›</span>
+            <span className="rounded-[6px] border border-white/10 bg-[#141414] px-1.5 py-1 font-mono text-[9px] text-cream/75">‹ 86% ›</span>
           </div>
         </div>
 
         <div className="absolute left-[68%] top-[10%] w-[28%] rounded-[16px] border border-white/10 bg-[#1e1e1e] p-2.5 shadow-[0_26px_58px_-24px_rgba(199,90,80,.55),0_0_42px_rgba(77,155,234,.16)]">
-          <div className="mb-1.5 flex items-center gap-1.5 text-[10px] font-medium text-cream">
+          <div className="mb-1.5 flex items-center gap-1.5 text-[11px] font-medium text-cream">
             <span className="size-1.5 rounded-full bg-[#f472d0]" />
             Preview
           </div>
@@ -360,7 +360,7 @@ function NodeFlowHero() {
               className="aspect-[3/4] w-full object-cover"
               style={{ filter: FAMILY_FILTER.warm }}
             />
-            <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/70 to-transparent px-2 pb-2 pt-6 text-[9px] text-white">
+            <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/70 to-transparent px-2 pb-2 pt-6 text-[10px] text-white">
               Final result
             </span>
           </div>
@@ -371,7 +371,7 @@ function NodeFlowHero() {
         </div>
 
         <div className="absolute bottom-4 left-1/2 w-[66%] -translate-x-1/2 rounded-[12px] border border-white/10 bg-[#161616]/95 px-3 py-2 shadow-[0_20px_40px_-18px_rgba(0,0,0,.9)]">
-          <p className="flex items-center gap-1.5 truncate text-[9px] text-cream/75">
+          <p className="flex items-center gap-1.5 truncate text-[10px] text-cream/75">
             <Sparkles className="size-3 shrink-0 text-[#f472d0]" />
             golden hour portrait — warm, soft skin, a little grain
           </p>
@@ -386,14 +386,14 @@ function NodeFlowHero() {
             <span className="grid size-5 place-items-center rounded-[6px] border border-white/10 text-cream/45">
               <Settings2 className="size-2.5" />
             </span>
-            <span className="ml-auto inline-flex items-center gap-1 rounded-[6px] bg-[#4ade80] px-1.5 py-1 text-[8px] font-medium text-[#08140d]">
+            <span className="ml-auto inline-flex items-center gap-1 rounded-[6px] bg-[#4ade80] px-1.5 py-1 text-[9px] font-medium text-[#08140d]">
               <Sparkles className="size-2.5" />
               Auto-match
             </span>
           </div>
         </div>
 
-        <div className="absolute left-3 top-3 inline-flex items-center gap-2 rounded-full border border-white/10 bg-black/30 px-2 py-1 text-[8px] text-cream/45">
+        <div className="absolute left-3 top-3 inline-flex items-center gap-2 rounded-full border border-white/10 bg-black/30 px-2 py-1 text-[9px] text-cream/45">
           <span className="size-1.5 rounded-full bg-[#e8e33a]" />
           workflow / photo preset v.1
         </div>

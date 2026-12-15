@@ -1,7 +1,7 @@
 import { create } from 'zustand'
 import { persist } from 'zustand/middleware'
 import type { AiConfig } from '../lib/ai'
-import { DEFAULT_AI_CONFIG } from '../lib/ai'
+import { DEFAULT_AI_CONFIG, normalizeAiConfig } from '../lib/ai'
 import { clampAdjustment, neutralAdjustments } from '../lib/adjustments'
 import { loadImageFile, loadImageFromUrl } from '../lib/image'
 import { getPreset } from '../presets'
@@ -203,6 +203,14 @@ export const useEditorStore = create<EditorState>()(
         recent: state.recent,
         aiConfig: state.aiConfig,
       }),
+      merge: (persistedState, currentState) => {
+        const persisted = persistedState as Partial<EditorState>
+        return {
+          ...currentState,
+          ...persisted,
+          aiConfig: normalizeAiConfig(persisted.aiConfig),
+        }
+      },
     },
   ),
 )

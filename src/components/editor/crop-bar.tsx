@@ -34,7 +34,7 @@ export function CropBar({ onClose }: { onClose: () => void }) {
               onClick={() => setAspect(aspect.id)}
               aria-pressed={crop.aspect === aspect.id}
               className={cn(
-                'pressable rounded-[7px] border px-2 py-1 text-[9px] font-medium',
+                'pressable rounded-[7px] border px-2 py-1 text-[10px] font-medium',
                 crop.aspect === aspect.id
                   ? 'border-cream bg-cream text-studio'
                   : 'border-white/10 bg-[#1e1e1e] text-cream/50 hover:border-white/20 hover:text-cream',
@@ -84,7 +84,7 @@ export function CropBar({ onClose }: { onClose: () => void }) {
           <button
             type="button"
             onClick={resetCrop}
-            className="pressable inline-flex items-center gap-1.5 rounded-[7px] border border-white/10 bg-[#1e1e1e] px-2 py-1.5 text-[9px] font-medium text-cream/55 hover:border-white/20 hover:text-cream"
+            className="pressable inline-flex items-center gap-1.5 rounded-[7px] border border-white/10 bg-[#1e1e1e] px-2 py-1.5 text-[10px] font-medium text-cream/55 hover:border-white/20 hover:text-cream"
           >
             <RotateCcw className="size-3" />
             Reset crop
@@ -99,7 +99,7 @@ export function CropBar({ onClose }: { onClose: () => void }) {
           </button>
         </div>
       </div>
-      <p className="mt-2.5 text-[9px] text-cream/30">Tip: zoom in, then drag the photo to compose the frame.</p>
+      <p className="mt-2.5 text-[10px] text-cream/30">Tip: zoom in, then drag the photo to compose the frame.</p>
     </div>
   )
 }

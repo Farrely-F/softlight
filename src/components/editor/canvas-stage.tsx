@@ -100,7 +100,7 @@ export function CanvasStage({ cropOpen, onToggleCrop }: CanvasStageProps) {
 
   return (
     <section className="relative flex min-h-0 flex-1 flex-col overflow-hidden">
-      <div className="flex items-center justify-between gap-2 px-2 pt-2 pb-1 font-mono text-[9px] tracking-[0.05em] text-cream/35 uppercase">
+      <div className="flex items-center justify-between gap-2 px-2 pt-2 pb-1 font-mono text-[10px] tracking-[0.05em] text-cream/35 uppercase">
         <span className="inline-flex items-center gap-1.5">
           <span className="size-1.5 rounded-full bg-[#f472d0]" aria-hidden="true" />
           Preview
@@ -130,8 +130,8 @@ export function CanvasStage({ cropOpen, onToggleCrop }: CanvasStageProps) {
               />
               <div className="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-black/65 to-transparent" aria-hidden="true" />
               <div className="pointer-events-none absolute bottom-2.5 left-3 text-cream">
-                <p className="text-[10px] leading-none font-medium">{showOriginal ? 'Original' : 'Final result'}</p>
-                <p className="mt-1.5 font-mono text-[8px] text-cream/60">
+                <p className="text-[11px] leading-none font-medium">{showOriginal ? 'Original' : 'Final result'}</p>
+                <p className="mt-1.5 font-mono text-[9px] text-cream/60">
                   {showOriginal ? image.name : `${presetLabel}${preset ? ` · ${strengthLabel}` : ''}`}
                 </p>
               </div>
@@ -151,7 +151,7 @@ export function CanvasStage({ cropOpen, onToggleCrop }: CanvasStageProps) {
               onBlur={() => holdOriginal(false)}
               aria-pressed={showOriginal}
               className={cn(
-                'pressable inline-flex items-center gap-1.5 rounded-[6px] border px-2 py-1.5 text-[9px] font-medium select-none',
+                'pressable inline-flex items-center gap-1.5 rounded-[6px] border px-2 py-1.5 text-[10px] font-medium select-none',
                 showOriginal
                   ? 'border-[#4d9bea]/60 bg-[#4d9bea]/15 text-[#a6cff6]'
                   : 'border-white/10 bg-[#141414] text-cream/55 hover:border-white/20 hover:text-cream',
@@ -167,7 +167,7 @@ export function CanvasStage({ cropOpen, onToggleCrop }: CanvasStageProps) {
               onClick={onToggleCrop}
               aria-pressed={cropOpen}
               className={cn(
-                'pressable inline-flex items-center gap-1.5 rounded-[6px] border px-2 py-1.5 text-[9px] font-medium',
+                'pressable inline-flex items-center gap-1.5 rounded-[6px] border px-2 py-1.5 text-[10px] font-medium',
                 cropOpen
                   ? 'border-[#4d9bea]/60 bg-[#4d9bea]/15 text-[#a6cff6]'
                   : 'border-white/10 bg-[#141414] text-cream/55 hover:border-white/20 hover:text-cream',
@@ -180,7 +180,7 @@ export function CanvasStage({ cropOpen, onToggleCrop }: CanvasStageProps) {
         </div>
 
         {error && (
-          <div role="alert" className="absolute inset-x-6 top-1/2 mx-auto max-w-sm -translate-y-1/2 rounded-[12px] border border-red-400/20 bg-studio/95 px-4 py-3 text-center text-[10px] leading-relaxed text-red-100/90">
+          <div role="alert" className="absolute inset-x-6 top-1/2 mx-auto max-w-sm -translate-y-1/2 rounded-[12px] border border-red-400/20 bg-studio/95 px-4 py-3 text-center text-[11px] leading-relaxed text-red-100/90">
             {error}
           </div>
         )}

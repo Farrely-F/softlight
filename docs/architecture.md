@@ -12,7 +12,7 @@
 `src/store/editor-store.ts` is a Zustand store. It imports pure `lib/` functions but never touches the DOM or WebGL.
 
 - Non-persisted: current image, view, loading/error, preset id, strength, manual deltas, crop, guide selections, show-original.
-- Persisted (`localStorage` key `softlight-preferences`): favorites, recent presets, AI config (Gemini key/model).
+- Persisted (`localStorage` key `softlight-preferences`): favorites, recent presets, AI config (endpoint base URL, API key, vision model). Legacy Gemini-shaped stored configs are normalized safely.
 - Selecting a preset sets id, recommended strength, and clears manual deltas. Clearing a preset keeps manual edits.
 - `resetAdjustments` returns manual deltas to zero and resets strength to recommended. `resetAll` also clears the preset and crop.
 
@@ -76,10 +76,11 @@ The result is reported in the export sheet. Tiled full-resolution export is inte
 
 ## AI boundary
 
-- `src/lib/ai.ts` exports `suggest(imageDataUrl, config, signal)` and `parseAiSuggestion`.
-- Gemini-only in v0.1 (Ollama is deferred). Key goes in the `x-goog-api-key` header.
+- `src/lib/ai.ts` exports `suggest(imageDataUrl, config, signal)`, `parseAiSuggestion`, `normalizeAiConfig`, `isAiConfigured`, and `resolveChatCompletionsUrl`.
+- Vendor-agnostic: requests go to any OpenAI-compatible `/chat/completions` endpoint. The body uses the standard multimodal chat format (text + `image_url` data URL), with optional `Authorization: Bearer <key>`. No provider-specific SDK or header.
+- Quick-fill presets in the UI cover OpenRouter, OpenAI, and local Ollama `/v1`; any other base URL or full chat-completions URL works too.
 - The model returns `{ photoType, vibe, note }`. `parseAiSuggestion` rejects anything outside the known enums and truncates notes.
-- `ai-assist.tsx` aborts after 8 seconds, sets the guide selections on success, and shows a toast on error. It cannot write adjustments or block local picks.
+- `ai-assist.tsx` aborts after 20 seconds, sets the guide selections on success, and shows a toast on error. It cannot write adjustments or block local picks.
 - For a public deployment, proxy the request server-side so the key is not exposed in the client.
 
 ## Motion rules

@@ -55,7 +55,7 @@ export function PresetCard({
           )}
           {!thumbnail && <span className="absolute inset-0 bg-[radial-gradient(circle_at_22%_12%,rgba(255,255,255,0.55),transparent_42%)]" />}
           <span className="absolute inset-0 bg-gradient-to-t from-black/45 via-transparent to-transparent" />
-          <span className="absolute top-1.5 left-1.5 rounded-[5px] border border-white/10 bg-black/40 px-1.5 py-1 text-[8px] leading-none font-medium text-cream/80">
+          <span className="absolute top-1.5 left-1.5 rounded-[5px] border border-white/10 bg-black/40 px-1.5 py-1 text-[9px] leading-none font-medium text-cream/80">
             {preset.familyName.split(' ')[0]}
           </span>
           {selected && (
@@ -66,8 +66,8 @@ export function PresetCard({
         </div>
 
         <div className={cn('px-1', size === 'large' ? 'pt-2 pb-1' : 'pt-1.5 pb-0.5')}>
-          <p className={cn('font-medium text-cream', size === 'large' ? 'text-[12px]' : 'text-[11px]')}>{preset.name}</p>
-          <p className={cn('mt-0.5 text-cream/35', size === 'large' ? 'line-clamp-2 text-[10px] leading-relaxed' : 'truncate text-[9.5px]')}>
+          <p className={cn('font-medium text-cream', size === 'large' ? 'text-[13px]' : 'text-[12px]')}>{preset.name}</p>
+          <p className={cn('mt-0.5 text-cream/35', size === 'large' ? 'line-clamp-2 text-[12px] leading-relaxed' : 'truncate text-[10.5px]')}>
             {size === 'large' ? preset.note : preset.familyName}
           </p>
         </div>

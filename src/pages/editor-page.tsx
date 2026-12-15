@@ -109,7 +109,7 @@ export function EditorPage() {
             <ArrowLeft className="size-3.5" />
           </button>
           <Logo tone="light" markOnly className="hidden sm:inline-flex" />
-          <span className="hidden items-center gap-1.5 rounded-[8px] border border-white/10 bg-[#1e1e1e] px-2.5 py-1.5 text-[10px] font-medium text-cream md:inline-flex">
+          <span className="hidden items-center gap-1.5 rounded-[8px] border border-white/10 bg-[#1e1e1e] px-2.5 py-1.5 text-[11px] font-medium text-cream md:inline-flex">
             <span className="size-1.5 rounded-full bg-[#4ade80]" aria-hidden="true" />
             Workflow
           </span>
@@ -117,18 +117,18 @@ export function EditorPage() {
 
         <div className="flex min-w-0 flex-col items-center gap-1">
           {image ? (
-            <div className="flex min-w-0 items-center gap-1.5 text-[10px] text-cream/55">
-              <span className="font-mono text-[11px] leading-none text-cream/30">‹</span>
+            <div className="flex min-w-0 items-center gap-1.5 text-[11px] text-cream/55">
+              <span className="font-mono text-[12px] leading-none text-cream/30">‹</span>
               <span className="inline-flex min-w-0 items-center gap-2 rounded-[8px] border border-white/10 bg-[#1e1e1e] px-2.5 py-1.5 text-cream">
                 <span className="size-3 shrink-0 rounded-[3px] border border-white/10 bg-[#141414]" aria-hidden="true" />
                 <span className="max-w-[150px] truncate font-medium sm:max-w-[240px]">{image.name}</span>
               </span>
-              <span className="font-mono text-[11px] leading-none text-cream/30">›</span>
+              <span className="font-mono text-[12px] leading-none text-cream/30">›</span>
             </div>
           ) : (
-            <p className="text-[11px] font-medium text-cream/70">Open a photo</p>
+            <p className="text-[12px] font-medium text-cream/70">Open a photo</p>
           )}
-          <p className="font-mono text-[8px] tracking-[0.02em] text-cream/25">photo preset workflow v.1</p>
+          <p className="font-mono text-[9px] tracking-[0.02em] text-cream/25">photo preset workflow v.1</p>
         </div>
 
         <div className="flex items-center justify-end gap-2">
@@ -171,7 +171,7 @@ export function EditorPage() {
               <button
                 type="button"
                 onClick={() => setExportOpen(true)}
-                className="pressable inline-flex h-8 items-center gap-1.5 rounded-[9px] bg-cream px-3 text-[10px] font-medium text-studio hover:bg-white"
+                className="pressable inline-flex h-8 items-center gap-1.5 rounded-[9px] bg-cream px-3 text-[11px] font-medium text-studio hover:bg-white"
               >
                 <Download className="size-3.5" />
                 Export
@@ -188,7 +188,7 @@ export function EditorPage() {
               <p className="text-[34px] leading-none font-medium tracking-[-0.045em] text-cream">
                 Bring a photo. <span className="text-cream/35">We&apos;ll bring the light.</span>
               </p>
-              <p className="mx-auto mt-3 max-w-[42ch] text-[11px] leading-relaxed text-cream/40">
+              <p className="mx-auto mt-3 max-w-[42ch] text-[12px] leading-relaxed text-cream/40">
                 Drop a file here or choose one from your device. It opens locally — nothing is uploaded.
               </p>
             </div>
@@ -197,7 +197,7 @@ export function EditorPage() {
               <button
                 type="button"
                 onClick={backHome}
-                className="text-[10px] font-medium text-cream/35 transition-colors hover:text-cream/80"
+                className="text-[11px] font-medium text-cream/35 transition-colors hover:text-cream/80"
               >
                 Back to home
               </button>
@@ -243,7 +243,7 @@ function MobileTab({ active, onClick, children }: { active: boolean; onClick: ()
       onClick={onClick}
       aria-pressed={active}
       className={cn(
-        'rounded-[8px] px-3 py-1.5 text-[10px] font-medium transition-colors duration-200 ease-[var(--ease-out)]',
+        'rounded-[8px] px-3 py-1.5 text-[11px] font-medium transition-colors duration-200 ease-[var(--ease-out)]',
         active ? 'border border-white/10 bg-[#2a2a2a] text-cream' : 'text-cream/40 hover:text-cream/80',
       )}
     >

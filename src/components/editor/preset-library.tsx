@@ -56,7 +56,7 @@ export function PresetLibrary() {
             onChange={(event) => setQuery(event.target.value)}
             placeholder="Search 120 presets…"
             aria-label="Search presets"
-            className="h-9 w-full rounded-[10px] border border-white/10 bg-[#141414] pr-9 pl-9 text-[11px] text-cream placeholder:text-cream/25 focus:border-white/25 focus:outline-none"
+            className="h-9 w-full rounded-[10px] border border-white/10 bg-[#141414] pr-9 pl-9 text-[12px] text-cream placeholder:text-cream/25 focus:border-white/25 focus:outline-none"
           />
           {query && (
             <button
@@ -98,7 +98,7 @@ export function PresetLibrary() {
           ))}
         </div>
 
-        <div className="flex items-center justify-between gap-3 text-[10px] text-cream/35">
+        <div className="flex items-center justify-between gap-3 text-[11px] text-cream/35">
           <span>
             {filtered.length} {filtered.length === 1 ? 'preset' : 'presets'}
             {family !== 'all' ? ` · ${FAMILIES.find((item) => item.id === family)?.name}` : ''}
@@ -114,7 +114,7 @@ export function PresetLibrary() {
       <div className="thin-scrollbar min-h-0 flex-1 overflow-y-auto px-3 pt-3 pb-5">
         {showRecent && (
           <section className="mb-5">
-            <h3 className="mb-2 font-mono text-[9px] tracking-[0.08em] text-cream/30 uppercase">Recently used</h3>
+            <h3 className="mb-2 font-mono text-[10px] tracking-[0.08em] text-cream/30 uppercase">Recently used</h3>
             <div className="grid grid-cols-2 gap-2">
               {recentPresets.map((preset) => (
                 <ThumbPresetCard
@@ -154,7 +154,7 @@ export function PresetLibrary() {
             <button
               type="button"
               onClick={clearFilters}
-              className="pressable mt-4 rounded-[8px] border border-white/10 px-3 py-1.5 text-[10px] font-medium text-cream/70 hover:border-white/20 hover:text-cream"
+              className="pressable mt-4 rounded-[8px] border border-white/10 px-3 py-1.5 text-[11px] font-medium text-cream/70 hover:border-white/20 hover:text-cream"
             >
               Show all presets
             </button>
@@ -182,7 +182,7 @@ function FilterChip({
       onClick={onClick}
       aria-pressed={active}
       className={cn(
-        'pressable inline-flex shrink-0 items-center gap-1.5 rounded-[8px] border px-2 py-1 text-[10px] font-medium whitespace-nowrap',
+        'pressable inline-flex shrink-0 items-center gap-1.5 rounded-[8px] border px-2 py-1 text-[11px] font-medium whitespace-nowrap',
         active
           ? 'border-cream bg-cream text-studio'
           : 'border-white/10 bg-[#141414] text-cream/45 hover:border-white/20 hover:text-cream/80',

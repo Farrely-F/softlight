@@ -161,7 +161,7 @@ export function ExportSheet({ open, onClose }: { open: boolean; onClose: () => v
                 <h2 id="export-title" className="font-display text-[26px] leading-none text-cream">
                   Export
                 </h2>
-                <p className="mt-1.5 text-[11px] text-cream/40">Full-resolution render · nothing is uploaded.</p>
+                <p className="mt-1.5 text-[12px] text-cream/40">Full-resolution render · nothing is uploaded.</p>
               </div>
               <button
                 type="button"
@@ -175,7 +175,7 @@ export function ExportSheet({ open, onClose }: { open: boolean; onClose: () => v
 
             <div className="mt-5 space-y-4">
               <div>
-                <p className="mb-2 text-[10px] font-bold tracking-[0.18em] text-cream/40 uppercase">Format</p>
+                <p className="mb-2 text-[11px] font-bold tracking-[0.18em] text-cream/40 uppercase">Format</p>
                 <div className="grid grid-cols-3 gap-1.5">
                   {supported.map((item) => (
                     <button
@@ -191,11 +191,11 @@ export function ExportSheet({ open, onClose }: { open: boolean; onClose: () => v
                       )}
                     >
                       <span className="block text-xs font-bold">{FORMAT_META[item].label}</span>
-                      <span className="mt-0.5 block text-[9px] text-cream/35">{item === 'image/jpeg' ? 'Sharing' : item === 'image/png' ? 'Lossless' : 'Compact'}</span>
+                      <span className="mt-0.5 block text-[10px] text-cream/35">{item === 'image/jpeg' ? 'Sharing' : item === 'image/png' ? 'Lossless' : 'Compact'}</span>
                     </button>
                   ))}
                 </div>
-                <p className="mt-1.5 text-[10px] text-cream/35">{FORMAT_META[format].blurb}</p>
+                <p className="mt-1.5 text-[12px] text-cream/40">{FORMAT_META[format].blurb}</p>
               </div>
 
               <div className="rounded-[12px] border border-white/10 bg-[#141414] p-3">
@@ -233,7 +233,7 @@ export function ExportSheet({ open, onClose }: { open: boolean; onClose: () => v
                     <p className="mt-3 text-xs font-semibold text-cream/70">
                       {busy && phase === 'rendering' ? 'Rendering your photo…' : 'Your export preview appears here.'}
                     </p>
-                    <p className="mt-1 text-[10px] leading-relaxed text-cream/35">
+                    <p className="mt-1 text-[12px] leading-relaxed text-cream/40">
                       Large photos can take a second or two on a phone.
                     </p>
                   </div>
@@ -246,7 +246,7 @@ export function ExportSheet({ open, onClose }: { open: boolean; onClose: () => v
               </div>
 
               {result && (
-                <div className="flex flex-wrap items-center gap-x-3 gap-y-1 rounded-xl border border-sage/25 bg-sage/10 px-3 py-2.5 text-[11px] text-cream/70">
+                <div className="flex flex-wrap items-center gap-x-3 gap-y-1 rounded-xl border border-sage/25 bg-sage/10 px-3 py-2.5 text-[12px] text-cream/70">
                   <span className="inline-flex items-center gap-1.5 font-semibold text-cream/85">
                     <Check className="size-3.5 text-sage" />
                     {result.width} × {result.height}
@@ -257,7 +257,7 @@ export function ExportSheet({ open, onClose }: { open: boolean; onClose: () => v
               )}
 
               {error && (
-                <p role="alert" className="rounded-xl border border-red-400/20 bg-red-400/10 px-3 py-2.5 text-[11px] leading-relaxed text-red-100/85">
+                <p role="alert" className="rounded-xl border border-red-400/20 bg-red-400/10 px-3 py-2.5 text-[12px] leading-relaxed text-red-100/85">
                   {error}
                 </p>
               )}
@@ -267,7 +267,7 @@ export function ExportSheet({ open, onClose }: { open: boolean; onClose: () => v
                   type="button"
                   onClick={handleRender}
                   disabled={!canRender}
-                  className="pressable inline-flex flex-1 items-center justify-center gap-2 rounded-[10px] border border-white/10 bg-[#141414] px-4 py-3 text-[11px] font-medium text-cream/80 hover:border-white/20 hover:text-cream disabled:opacity-40"
+                  className="pressable inline-flex flex-1 items-center justify-center gap-2 rounded-[10px] border border-white/10 bg-[#141414] px-4 py-3 text-[12px] font-medium text-cream/80 hover:border-white/20 hover:text-cream disabled:opacity-40"
                 >
                   {phase === 'rendering' ? <Loader2 className="size-4 animate-spin" /> : <HardDriveDownload className="size-4" />}
                   {phase === 'rendering' ? 'Rendering…' : result ? 'Render again' : 'Render preview'}
@@ -276,13 +276,13 @@ export function ExportSheet({ open, onClose }: { open: boolean; onClose: () => v
                   type="button"
                   onClick={handleSave}
                   disabled={!canSave}
-                  className="pressable inline-flex flex-1 items-center justify-center gap-2 rounded-[10px] bg-cream px-4 py-3 text-[11px] font-medium text-studio hover:bg-white disabled:opacity-40"
+                  className="pressable inline-flex flex-1 items-center justify-center gap-2 rounded-[10px] bg-cream px-4 py-3 text-[12px] font-medium text-studio hover:bg-white disabled:opacity-40"
                 >
                   {phase === 'saving' ? <Loader2 className="size-4 animate-spin" /> : result ? <Share2 className="size-4" /> : <Download className="size-4" />}
                   {phase === 'saving' ? 'Preparing…' : 'Save image'}
                 </button>
               </div>
-              <p className="text-center text-[10px] leading-relaxed text-cream/30">
+              <p className="text-center text-[12px] leading-relaxed text-cream/35">
                 On iPhone, “Save image” opens the share sheet so you can save directly to Photos.
               </p>
             </div>

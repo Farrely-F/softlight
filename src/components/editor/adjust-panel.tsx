@@ -33,13 +33,13 @@ export function AdjustPanel() {
       <div className="flex items-center justify-between gap-3 px-3.5 pt-3.5 pb-2.5">
         <div className="flex items-center gap-2">
           <span className="size-1.5 rounded-full bg-[#4d9bea]" aria-hidden="true" />
-          <p className="text-[12px] font-medium leading-none text-cream">Adjust</p>
+          <p className="text-[13px] font-medium leading-none text-cream">Adjust</p>
         </div>
         <button
           type="button"
           onClick={resetAdjustments}
           disabled={!canReset}
-          className="pressable inline-flex items-center gap-1.5 rounded-[8px] border border-white/15 bg-[#242424] px-2 py-1.5 text-[9px] font-medium text-cream/65 hover:border-white/25 hover:text-cream disabled:opacity-50"
+          className="pressable inline-flex items-center gap-1.5 rounded-[8px] border border-white/15 bg-[#242424] px-2 py-1.5 text-[10px] font-medium text-cream/65 hover:border-white/25 hover:text-cream disabled:opacity-50"
         >
           <RotateCcw className="size-3" />
           Reset
@@ -58,8 +58,8 @@ export function AdjustPanel() {
               <div className="min-w-0 flex-1">
                 <div className="flex items-start justify-between gap-2">
                   <div className="min-w-0">
-                    <p className="truncate text-[12px] font-medium text-cream">{preset.name}</p>
-                    <p className="mt-0.5 truncate font-mono text-[8px] tracking-[0.04em] text-cream/35 uppercase">{preset.familyName}</p>
+                    <p className="truncate text-[13px] font-medium text-cream">{preset.name}</p>
+                    <p className="mt-0.5 truncate font-mono text-[9px] tracking-[0.04em] text-cream/35 uppercase">{preset.familyName}</p>
                   </div>
                   <button
                     type="button"
@@ -76,7 +76,7 @@ export function AdjustPanel() {
                     <Heart className="size-3.5" fill={favorite ? 'currentColor' : 'none'} />
                   </button>
                 </div>
-                <p className="mt-2 text-[10px] leading-relaxed text-cream/40">{preset.note}</p>
+                <p className="mt-2 text-[12px] leading-relaxed text-cream/45">{preset.note}</p>
               </div>
             </div>
             <Slider
@@ -94,17 +94,17 @@ export function AdjustPanel() {
               <button
                 type="button"
                 onClick={() => useEditorStore.getState().clearPreset()}
-                className="text-[9px] font-medium text-cream/30 transition-colors hover:text-cream/75"
+                className="text-[10px] font-medium text-cream/30 transition-colors hover:text-cream/75"
               >
                 Remove preset
               </button>
-              {custom && <span className="font-mono text-[8px] tracking-[0.04em] text-[#4ade80]">Custom tweaks</span>}
+              {custom && <span className="font-mono text-[9px] tracking-[0.04em] text-[#4ade80]">Custom tweaks</span>}
             </div>
           </div>
         ) : (
           <div className="rounded-[12px] border border-dashed border-white/10 bg-[#141414] p-3">
-            <p className="text-[11px] font-medium text-cream/80">No preset selected</p>
-            <p className="mt-1 text-[10px] leading-relaxed text-cream/40">
+            <p className="text-[12px] font-medium text-cream/80">No preset selected</p>
+            <p className="mt-1 text-[12px] leading-relaxed text-cream/45">
               Pick a look from the panel on the left, or shape this photo by hand with the sliders below.
             </p>
           </div>
@@ -113,7 +113,7 @@ export function AdjustPanel() {
         <div className="space-y-5">
           {ADJUSTMENT_GROUPS.map((group) => (
             <section key={group.id}>
-              <h3 className="mb-2 font-mono text-[9px] tracking-[0.08em] text-cream/30 uppercase">{group.label}</h3>
+              <h3 className="mb-2 font-mono text-[10px] tracking-[0.08em] text-cream/30 uppercase">{group.label}</h3>
               <div className="space-y-3.5">
                 {group.keys.map((key) => {
                   const meta = ADJUSTMENT_META[key]
@@ -137,11 +137,11 @@ export function AdjustPanel() {
         </div>
 
         <div className="flex flex-col items-start gap-2 border-t border-white/10 pt-3">
-          <p className="text-[9px] leading-relaxed text-cream/35">Edits are non-destructive. The original stays untouched.</p>
+          <p className="text-[11px] leading-relaxed text-cream/40">Edits are non-destructive. The original stays untouched.</p>
           <button
             type="button"
             onClick={resetAll}
-            className="shrink-0 text-[9px] font-medium text-cream/40 transition-colors hover:text-cream"
+            className="shrink-0 text-[11px] font-medium text-cream/45 transition-colors hover:text-cream"
           >
             Reset everything
           </button>

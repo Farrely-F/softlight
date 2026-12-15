@@ -14,9 +14,9 @@ export function PresetPanel() {
       <div className="flex items-center justify-between gap-3 px-3.5 pt-3.5 pb-2.5">
         <div className="flex items-center gap-2">
           <span className="size-1.5 rounded-full bg-[#4ade80]" aria-hidden="true" />
-          <p className="text-[12px] font-medium leading-none text-cream">Presets</p>
+          <p className="text-[13px] font-medium leading-none text-cream">Presets</p>
         </div>
-        <span className="font-mono text-[9px] tracking-[0.03em] text-cream/30">120 / 10</span>
+        <span className="font-mono text-[10px] tracking-[0.03em] text-cream/30">120 / 10</span>
       </div>
 
       <div className="mx-3 mb-2 grid grid-cols-2 gap-1 rounded-[10px] border border-white/10 bg-[#141414] p-1">
@@ -56,7 +56,7 @@ function TabButton({
       onClick={onClick}
       aria-pressed={active}
       className={cn(
-        'flex items-center justify-center gap-1.5 rounded-[8px] px-3 py-1.5 text-[10px] font-medium transition-colors duration-200 ease-[var(--ease-out)]',
+        'flex items-center justify-center gap-1.5 rounded-[8px] px-3 py-1.5 text-[11px] font-medium transition-colors duration-200 ease-[var(--ease-out)]',
         active ? 'border border-white/10 bg-[#2a2a2a] text-cream' : 'text-cream/40 hover:text-cream/80',
       )}
     >

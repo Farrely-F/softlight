@@ -21,7 +21,7 @@ Drop a photo → answer two small questions → get three looks that suit it →
 - **Export sheet** — JPG, PNG, and WebP (detected from real encoder support), quality control, dimensions and file size preview. Exports are capped to 16.7M pixels so 48MP iPhone photos do not crash the canvas.
 - **iPhone-friendly** — HEIC fallback via on-demand `heic2any`, `viewport-fit=cover`, safe-area padding, and the Web Share API so “Save image” can open the iOS share sheet (Save to Photos) instead of dropping a file into Files.
 - **PWA** — installable, offline shell, update prompt, sample photos cached at runtime. The HEIC decoder is cached on first use and kept out of the install precache.
-- **Optional AI assist** — bring a free Gemini API key and a vision model can read the photo to set the photo type and vibe. It has an 8-second timeout, validates the answer against known enums, and never writes adjustments. The local flow never waits for it.
+- **Optional, vendor-agnostic AI assist** — point Softlight at any OpenAI-compatible `/chat/completions` vision endpoint (OpenRouter, OpenAI, Ollama `/v1`, vLLM, LiteLLM, or your own proxy) and a model can read the photo to set the photo type and vibe. It has a 20-second timeout, validates the answer against known enums, and never writes adjustments. The local flow never waits for it.
 - **Editorial landing page** — Fraunces + Manrope, paper/ink/tangerine palette, layered sample cards, CSS micro-interactions, and a Motion page transition between landing and editor.
 - **Accessibility and motion** — keyboard focus rings, labelled controls, `prefers-reduced-motion` handling, pointer-gated hover motion, and reduced-motion page transitions.
 - **Open-source scaffold** — MIT license, unit tests with Vitest, CI workflow, GitHub Pages deploy workflow, issue templates, and contribution docs.
@@ -33,7 +33,7 @@ Drop a photo → answer two small questions → get three looks that suit it →
 - RAW files
 - Text, stickers, collages, or layered compositing
 - Tiled full-resolution export over the iOS canvas cap
-- Undo/redo history, LUT file import, and local Ollama vision models (roadmap)
+- Undo/redo history, LUT file import, and streaming AI responses (roadmap)
 
 ## Quick start
 
@@ -71,13 +71,15 @@ Everything happens in the browser. There is no server component and no upload.
 
 ## Optional AI assist
 
-Local recommendations always work. AI is an optional second opinion:
+Local recommendations always work. AI is an optional second opinion through **any OpenAI-compatible endpoint**:
 
-- In the Guided panel, open **Set up optional AI** and paste a free [Gemini API key](https://aistudio.google.com/app/apikey).
-- The key is stored only in your browser’s `localStorage` and sent in the `x-goog-api-key` header (never in the URL).
+- In the Guided panel, open **Set up optional AI**. Fill in the endpoint base URL (or full `/chat/completions` URL), a vision-capable model, and an API key if your provider needs one.
+- Quick fills are included for **OpenRouter** (`https://openrouter.ai/api/v1`), **OpenAI** (`https://api.openai.com/v1`), and a local **Ollama** `/v1` endpoint (`http://localhost:11434/v1`). The same fields work for vLLM, LiteLLM, a self-hosted gateway, or any OpenAI-compatible proxy.
+- The request uses the standard chat-completions multimodal format: a text instruction plus an `image_url` data URL. Nothing is provider-specific.
+- The key is stored only in your browser’s `localStorage` and sent as `Authorization: Bearer <key>`; use a server proxy for public deployments.
 - The model is asked for a **photo type** and **vibe** only. The local recommendation engine still picks the presets.
-- Requests time out after 8 seconds. Errors show a toast and leave the local picks untouched.
-- For a public deployment, proxy the Gemini request through your own server instead of shipping a key in the client.
+- Requests time out after 20 seconds. Errors show a toast and leave the local picks untouched.
+- For OpenRouter, use a vision-capable model (including free models where available). For local endpoints, the exact model tag depends on what you have pulled.
 
 ## How presets work
 
@@ -142,7 +144,7 @@ Pull requests are welcome. Read [`CONTRIBUTING.md`](CONTRIBUTING.md), follow the
 
 ## Privacy
 
-Softlight has no backend. Photos are decoded, previewed, and exported in the browser. No analytics or telemetry is included. The optional Gemini key is stored locally and only sent directly to Google when you press the AI button.
+Softlight has no backend. Photos are decoded, previewed, and exported in the browser. No analytics or telemetry is included. The optional AI endpoint config and key are stored locally and sent only to the endpoint you configure when you press the AI button.
 
 ## Credits
 

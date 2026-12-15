@@ -33,7 +33,7 @@ export function GuidedPanel() {
 
   return (
     <div className="space-y-4 p-3.5">
-      <p className="text-[11px] leading-relaxed text-cream/45">
+      <p className="text-[13px] leading-relaxed text-cream/50">
         Answer two small questions and we&apos;ll choose three different starting points for this photo. You can still change everything after.
       </p>
 
@@ -58,13 +58,13 @@ export function GuidedPanel() {
             </ChoiceChip>
           ))}
         </div>
-        {vibeMeta && <p className="mt-2 text-[10px] text-cream/35">{vibeMeta.description}</p>}
+        {vibeMeta && <p className="mt-2 text-[12px] text-cream/40">{vibeMeta.description}</p>}
       </section>
 
       <section>
         <div className="flex items-center justify-between gap-3">
           <StepLabel label="Three starts" tone="pink" />
-          <span className="font-mono text-[9px] uppercase tracking-[0.04em] text-cream/30">
+          <span className="font-mono text-[10px] uppercase tracking-[0.04em] text-cream/30">
             {photoTypeLabel} · {vibeMeta?.label}
           </span>
         </div>
@@ -81,7 +81,7 @@ export function GuidedPanel() {
             />
           ))}
         </div>
-        <p className="mt-2.5 text-[10px] leading-relaxed text-cream/30">
+        <p className="mt-2.5 text-[12px] leading-relaxed text-cream/35">
           Start with the first one, then lower its strength if it feels like too much.
         </p>
       </section>
@@ -102,7 +102,7 @@ function StepLabel({ label, tone }: { label: string; tone: 'yellow' | 'green' | 
           tone === 'pink' && 'bg-[#f472d0]',
         )}
       />
-      <h3 className="font-mono text-[9px] uppercase tracking-[0.08em] text-cream/45">{label}</h3>
+      <h3 className="font-mono text-[10px] uppercase tracking-[0.08em] text-cream/45">{label}</h3>
     </div>
   )
 }
@@ -122,7 +122,7 @@ function ChoiceChip({
       onClick={onClick}
       aria-pressed={active}
       className={cn(
-        'pressable inline-flex items-center gap-1.5 rounded-[8px] border px-2 py-1.5 text-[10px] font-medium',
+        'pressable inline-flex items-center gap-1.5 rounded-[8px] border px-2 py-1.5 text-[11px] font-medium',
         active
           ? 'border-cream bg-cream text-studio'
           : 'border-white/10 bg-[#141414] text-cream/55 hover:border-white/20 hover:text-cream',

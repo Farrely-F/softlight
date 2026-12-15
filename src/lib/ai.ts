@@ -1,14 +1,21 @@
 import { PHOTO_TYPES, VIBES } from './recommendations'
 import type { PhotoType, Vibe } from '../types'
 
+/**
+ * Vendor-agnostic AI config: any endpoint that speaks the OpenAI
+ * /chat/completions protocol (OpenRouter, OpenAI, Ollama /v1, vLLM, LiteLLM,
+ * a self-hosted proxy, etc.).
+ */
 export interface AiConfig {
-  geminiKey: string
-  geminiModel: string
+  baseUrl: string
+  apiKey: string
+  model: string
 }
 
 export const DEFAULT_AI_CONFIG: AiConfig = {
-  geminiKey: '',
-  geminiModel: 'gemini-2.5-flash',
+  baseUrl: 'https://openrouter.ai/api/v1',
+  apiKey: '',
+  model: '',
 }
 
 export interface AiSuggestion {
@@ -32,6 +39,29 @@ Return ONLY JSON in this exact shape, with no markdown:
 Rules:
 - Use only the values listed above.
 - The note must be under 24 words and should not mention AI.`
+
+/** Migrates older persisted configs (including the old Gemini-only shape) safely. */
+export function normalizeAiConfig(value: unknown): AiConfig {
+  if (!value || typeof value !== 'object') return { ...DEFAULT_AI_CONFIG }
+  const record = value as Record<string, unknown>
+  const rawBaseUrl = typeof record.baseUrl === 'string' ? record.baseUrl : typeof record.endpoint === 'string' ? record.endpoint : ''
+  const baseUrl = rawBaseUrl.trim() || DEFAULT_AI_CONFIG.baseUrl
+  const apiKey = typeof record.apiKey === 'string' ? record.apiKey : typeof record.key === 'string' ? record.key : ''
+  const model = typeof record.model === 'string' ? record.model : ''
+  return { baseUrl, apiKey, model }
+}
+
+export function isAiConfigured(config: AiConfig): boolean {
+  return Boolean(config.baseUrl.trim() && config.model.trim())
+}
+
+/** Normalizes a base URL or a full /chat/completions URL into one endpoint. */
+export function resolveChatCompletionsUrl(baseUrl: string): string {
+  const trimmed = baseUrl.trim().replace(/\/+$/, '')
+  if (!trimmed) return ''
+  if (/\/chat\/completions$/i.test(trimmed)) return trimmed
+  return `${trimmed}/chat/completions`
+}
 
 function extractJson(text: string): unknown {
   const trimmed = text.trim().replace(/^```(?:json)?/i, '').replace(/```$/i, '').trim()
@@ -60,14 +90,31 @@ export function parseAiSuggestion(raw: unknown): AiSuggestion {
 
 async function readErrorMessage(response: Response): Promise<string> {
   try {
-    const data = (await response.json()) as { error?: { message?: string } | string; message?: string }
+    const data = (await response.json()) as {
+      error?: { message?: string } | string
+      message?: string
+      detail?: string
+    }
     if (typeof data.error === 'string') return data.error
     if (data.error && typeof data.error === 'object' && data.error.message) return data.error.message
     if (data.message) return data.message
+    if (data.detail) return data.detail
   } catch {
     // Ignore parsing failures and use the status text.
   }
   return response.statusText || `Request failed with ${response.status}`
+}
+
+function readAssistantText(content: unknown): string {
+  if (typeof content === 'string') return content
+  if (!Array.isArray(content)) return ''
+  return content
+    .map((part) => {
+      if (typeof part === 'string') return part
+      if (part && typeof part === 'object' && 'text' in part && typeof part.text === 'string') return part.text
+      return ''
+    })
+    .join('')
 }
 
 export async function suggest(
@@ -75,39 +122,39 @@ export async function suggest(
   config: AiConfig,
   signal?: AbortSignal,
 ): Promise<AiSuggestion> {
-  const key = config.geminiKey.trim()
-  if (!key) throw new Error('Add a free Gemini API key first, or leave AI off.')
-  const model = config.geminiModel.trim() || DEFAULT_AI_CONFIG.geminiModel
-  const base64 = imageDataUrl.split(',')[1]
-  if (!base64) throw new Error('Could not prepare the image for AI analysis.')
+  const endpoint = resolveChatCompletionsUrl(config.baseUrl)
+  if (!endpoint) throw new Error('Add an OpenAI-compatible endpoint URL first, or leave AI off.')
+  const model = config.model.trim()
+  if (!model) throw new Error('Add a vision-capable model name first, or leave AI off.')
 
-  // The key goes in a header, never the URL, so it does not leak into logs/history.
-  const response = await fetch(
-    `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`,
-    {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        'x-goog-api-key': key,
-      },
-      body: JSON.stringify({
-        contents: [
-          {
-            role: 'user',
-            parts: [{ text: PROMPT }, { inline_data: { mime_type: 'image/jpeg', data: base64 } }],
-          },
-        ],
-        generationConfig: { temperature: 0.3, responseMimeType: 'application/json' },
-      }),
-      signal,
-    },
-  )
+  const headers: Record<string, string> = { 'Content-Type': 'application/json' }
+  const key = config.apiKey.trim()
+  if (key) headers.Authorization = `Bearer ${key}`
+
+  const response = await fetch(endpoint, {
+    method: 'POST',
+    headers,
+    body: JSON.stringify({
+      model,
+      messages: [
+        {
+          role: 'user',
+          content: [
+            { type: 'text', text: PROMPT },
+            { type: 'image_url', image_url: { url: imageDataUrl } },
+          ],
+        },
+      ],
+      temperature: 0.3,
+    }),
+    signal,
+  })
 
   if (!response.ok) throw new Error(await readErrorMessage(response))
   const data = (await response.json()) as {
-    candidates?: { content?: { parts?: { text?: string }[] } }[]
+    choices?: { message?: { content?: unknown } }[]
   }
-  const text = data.candidates?.[0]?.content?.parts?.map((part) => part.text ?? '').join('') ?? ''
+  const text = readAssistantText(data.choices?.[0]?.message?.content)
   if (!text) throw new Error('The AI returned an empty response.')
   return parseAiSuggestion(extractJson(text))
 }
