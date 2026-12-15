@@ -5,6 +5,7 @@ import { cn } from '../../lib/cn'
 import type { PhotoType, Vibe } from '../../types'
 import { ThumbPresetCard } from './thumb-preset-card'
 import { AiAssist } from './ai-assist'
+import { ReferenceMatchCard } from './reference-match'
 
 const VIBE_DOTS: Record<Vibe, string> = {
   clean: '#c9d8d2',
@@ -33,8 +34,10 @@ export function GuidedPanel() {
 
   return (
     <div className="space-y-4 p-3.5">
+      <ReferenceMatchCard />
+
       <p className="text-[13px] leading-relaxed text-cream/50">
-        Answer two small questions and we&apos;ll choose three different starting points for this photo. You can still change everything after.
+        Or answer two small questions and we&apos;ll choose three different starting points for this photo. You can still change everything after.
       </p>
 
       <section>

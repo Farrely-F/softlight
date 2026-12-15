@@ -122,4 +122,31 @@ describe('agent loop', () => {
     expect((init.headers as Record<string, string>).Authorization).toBeUndefined()
     expect(JSON.parse(String(init.body)).model).toBeUndefined()
   })
+
+  it('sends both images, the matcher notes and the reference rules when a reference is attached', async () => {
+    const fetchMock = vi.fn().mockResolvedValue(reply({ content: 'Already close.' }))
+    vi.stubGlobal('fetch', fetchMock)
+    await runAgent({
+      config, history: [], prompt: 'match it', imageDataUrl: 'data:image/jpeg;base64,PHOTO', ui,
+      reference: { dataUrl: 'data:image/jpeg;base64,REF', notes: 'On-device match already applied: closest preset "Dream".' },
+    })
+    const body = JSON.parse(String((fetchMock.mock.calls[0] as [string, RequestInit])[1].body)) as {
+      messages: { role: string; content: string | { type: string; text?: string; image_url?: { url: string } }[] }[]
+    }
+    expect(String(body.messages[0].content)).toMatch(/Reference matching/)
+    const parts = body.messages[1].content as { type: string; text?: string; image_url?: { url: string } }[]
+    expect(parts.filter((part) => part.type === 'image_url').map((part) => part.image_url?.url)).toEqual([
+      'data:image/jpeg;base64,PHOTO',
+      'data:image/jpeg;base64,REF',
+    ])
+    expect(parts[0].text).toMatch(/closest preset "Dream"/)
+  })
+
+  it('does not mention references when none is attached', async () => {
+    const fetchMock = vi.fn().mockResolvedValue(reply({ content: 'ok' }))
+    vi.stubGlobal('fetch', fetchMock)
+    await runAgent({ config, history: [], prompt: 'hi', imageDataUrl: 'd', ui })
+    const body = JSON.parse(String((fetchMock.mock.calls[0] as [string, RequestInit])[1].body)) as { messages: { content: string }[] }
+    expect(body.messages[0].content).not.toMatch(/Reference matching/)
+  })
 })

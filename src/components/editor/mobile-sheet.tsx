@@ -1,22 +1,24 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { animate, motion, useDragControls, useMotionValue, useMotionValueEvent, type PanInfo } from 'motion/react'
-import { SlidersHorizontal, SwatchBook } from 'lucide-react'
+import { History, SlidersHorizontal, SwatchBook } from 'lucide-react'
 import { cn } from '../../lib/cn'
 import { LensIcon } from '../ui/lens-icon'
 import type { AgentUi } from '../../lib/ai-agent'
 import { AdjustPanel } from './adjust-panel'
 import { AiChatPanel } from './ai-chat-drawer'
+import { HistoryPanel } from './history-panel'
 import { PresetPanel } from './preset-panel'
 
-export type SheetTab = 'presets' | 'adjust' | 'ai'
+export type SheetTab = 'presets' | 'adjust' | 'ai' | 'history'
 
 import { DOCK_HEIGHT, SHEET_SNAPS } from './sheet-constants'
-const SHEET_CHROME_PX = 96 // handle + tab row + margins above the scrolling body
+const SHEET_CHROME_PX = 104 // handle + tab row + margins above the scrolling body
 
 const TABS: { id: SheetTab; label: string; icon: ReactNode }[] = [
   { id: 'presets', label: 'Presets', icon: <SwatchBook className="size-4" /> },
   { id: 'adjust', label: 'Adjust', icon: <SlidersHorizontal className="size-4" /> },
-  { id: 'ai', label: 'AI agent', icon: <LensIcon className="size-4" /> },
+  { id: 'ai', label: 'AI', icon: <LensIcon className="size-4" /> },
+  { id: 'history', label: 'History', icon: <History className="size-4" /> },
 ]
 
 /** Bottom dock that reopens the sheet; hidden behind the sheet while it is open. */
@@ -25,7 +27,7 @@ export function MobileDock({ onOpen }: { onOpen: (tab: SheetTab) => void }) {
     <nav
       aria-label="Editor tools"
       style={{ height: `calc(${DOCK_HEIGHT} + env(safe-area-inset-bottom, 0px))` }}
-      className="grid shrink-0 grid-cols-3 gap-2 border-t border-white/10 bg-[#0d0c0c] px-3 pt-2 pb-[env(safe-area-inset-bottom,0px)]"
+      className="grid shrink-0 grid-cols-4 gap-1 border-t border-white/10 bg-[#0d0c0c] px-3 pt-2 pb-[env(safe-area-inset-bottom,0px)]"
     >
       {TABS.map((tab) => (
         <button
@@ -140,7 +142,7 @@ export function MobileSheet({
         <span className="h-1.5 w-10 rounded-full bg-white/25" />
       </div>
 
-      <div className="mx-3 mb-2 grid shrink-0 grid-cols-3 gap-1 rounded-[12px] border border-white/10 bg-[#141414] p-1" role="tablist">
+      <div className="mx-3 mb-2 grid shrink-0 grid-cols-4 gap-1 rounded-[12px] border border-white/10 bg-[#141414] p-1" role="tablist">
         {TABS.map((item) => (
           <button
             key={item.id}
@@ -153,7 +155,7 @@ export function MobileSheet({
               if (item.id === 'ai') onSnap(SHEET_SNAPS[1])
             }}
             className={cn(
-              'flex min-h-10 items-center justify-center gap-1.5 rounded-[9px] px-2 text-[12px] font-medium transition-colors',
+              'flex min-h-12 flex-col items-center justify-center gap-0.5 rounded-[9px] px-1 text-[11px] font-medium transition-colors',
               tab === item.id ? 'border border-white/10 bg-[#2a2a2a] text-cream' : 'text-cream/45',
             )}
           >
@@ -167,6 +169,7 @@ export function MobileSheet({
         {tab === 'presets' && <PresetPanel />}
         {tab === 'adjust' && <AdjustPanel />}
         {tab === 'ai' && <AiChatPanel ui={ui} embedded />}
+        {tab === 'history' && <HistoryPanel />}
       </div>
     </motion.section>
   )

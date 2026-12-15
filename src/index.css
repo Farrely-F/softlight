@@ -77,6 +77,31 @@ button:disabled {
   outline-offset: 3px;
 }
 
+/* Text fields draw their own ring (see ui/input.tsx); no outline box, no mobile tap flash. */
+input:not([type='checkbox'], [type='radio'], [type='range']):focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+  outline: none;
+}
+
+html {
+  -webkit-tap-highlight-color: transparent;
+}
+
+input,
+textarea {
+  -webkit-tap-highlight-color: transparent;
+  caret-color: var(--color-cream);
+}
+
+/* Autofill/password managers paint a bright blue-white box; keep the dark field. */
+input:-webkit-autofill,
+textarea:-webkit-autofill {
+  -webkit-text-fill-color: var(--color-cream);
+  -webkit-box-shadow: 0 0 0 100px #141414 inset;
+  caret-color: var(--color-cream);
+}
+
 /* ---------- Texture ---------- */
 
 .grain-overlay {

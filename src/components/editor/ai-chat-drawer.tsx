@@ -3,8 +3,10 @@ import { AlertCircle, Check, Loader2, SendHorizontal, Settings2, Trash2, X } fro
 import type { AgentUi } from '../../lib/ai-agent'
 import { cn } from '../../lib/cn'
 import { LensIcon } from '../ui/lens-icon'
+import { Textarea } from '../ui/input'
 import { AiSettings } from './ai-settings'
 import { useAgentChat, type ChatItem } from './use-agent-chat'
+import { ReferenceChip } from './reference-match'
 
 const SUGGESTIONS = [
   'Make it look warm and golden for Instagram',
@@ -134,8 +136,11 @@ export function AiChatPanel({ ui, onClose, embedded = false }: { ui: AgentUi; on
       </div>
 
       <form onSubmit={send} className="shrink-0 border-t border-white/10 bg-[#111] p-3 pb-[max(0.75rem,env(safe-area-inset-bottom))]">
+        <div className="mb-2 flex empty:hidden">
+          <ReferenceChip />
+        </div>
         <div className="flex items-end gap-2">
-          <textarea
+          <Textarea
             ref={inputRef}
             value={draft}
             onChange={(event) => setDraft(event.target.value)}
@@ -150,7 +155,7 @@ export function AiChatPanel({ ui, onClose, embedded = false }: { ui: AgentUi; on
             disabled={!usable || !hasImage}
             placeholder={usable ? 'e.g. warmer, softer, crop to 4:5' : 'Set up AI above first'}
             aria-label="Message the AI agent"
-            className="max-h-32 min-h-11 flex-1 resize-none rounded-[12px] border border-white/10 bg-[#1a1a1a] px-3 py-2.5 text-[16px] leading-snug text-cream placeholder:text-cream/30 focus:border-white/25 focus:outline-none disabled:opacity-50"
+            className="max-h-32 flex-1 rounded-[12px] bg-[#1a1a1a]"
           />
           <button
             type="submit"

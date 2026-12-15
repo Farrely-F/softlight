@@ -4,6 +4,7 @@ import { toast } from 'sonner'
 import { cn } from '../../lib/cn'
 import { canEncrypt, clearAllKeys, clearVault, hasVault, saveVault, unlockVault } from '../../lib/secure-key'
 import { useEditorStore } from '../../store/editor-store'
+import { Input } from '../ui/input'
 import { usePlatformStatus } from './use-platform-status'
 
 const ENDPOINT_PRESETS = [
@@ -12,9 +13,6 @@ const ENDPOINT_PRESETS = [
   { id: 'local', label: 'Local / Ollama', baseUrl: 'http://localhost:11434/v1', model: 'qwen2.5vl' },
 ] as const
 
-// 16px on touch screens stops iOS Safari from zooming the page when an input is focused.
-const inputClass =
-  'h-10 w-full rounded-[8px] border border-white/10 bg-[#141414] px-2.5 text-[16px] text-cream placeholder:text-cream/25 focus:border-white/25 focus:outline-none sm:h-8 sm:text-[12px]'
 const labelClass = 'mb-1.5 block font-mono text-[10px] tracking-[0.06em] text-cream/40 uppercase'
 const smallButton =
   'pressable inline-flex min-h-9 items-center justify-center gap-1.5 rounded-[8px] border border-white/10 px-2.5 py-1.5 text-[12px] font-medium text-cream/75 hover:border-white/20 hover:text-cream disabled:opacity-50 sm:min-h-0'
@@ -110,7 +108,7 @@ export function AiSettings({ onDone }: { onDone?: () => void }) {
 
           <label className="block">
             <span className={labelClass}>Endpoint URL</span>
-            <input
+            <Input
               type="url"
               inputMode="url"
               autoCapitalize="none"
@@ -120,13 +118,13 @@ export function AiSettings({ onDone }: { onDone?: () => void }) {
               placeholder="https://openrouter.ai/api/v1"
               autoComplete="off"
               spellCheck={false}
-              className={inputClass}
+              
             />
           </label>
 
           <label className="block">
             <span className={labelClass}>Model (needs vision + tool calling for the agent)</span>
-            <input
+            <Input
               type="text"
               autoCapitalize="none"
               autoCorrect="off"
@@ -134,7 +132,7 @@ export function AiSettings({ onDone }: { onDone?: () => void }) {
               onChange={(event) => setAiConfig({ model: event.target.value })}
               placeholder="e.g. openai/gpt-4o-mini"
               spellCheck={false}
-              className={inputClass}
+              
             />
           </label>
 
@@ -143,13 +141,13 @@ export function AiSettings({ onDone }: { onDone?: () => void }) {
               <p className="flex items-center gap-1.5 text-[12px] font-medium text-cream/80">
                 <Lock className="size-3.5" /> Encrypted key saved on this device
               </p>
-              <input
+              <Input
                 type="password"
                 value={passphrase}
                 onChange={(event) => setPassphrase(event.target.value)}
                 placeholder="Passphrase"
                 autoComplete="current-password"
-                className={inputClass}
+                
               />
               <div className="flex gap-2">
                 <button type="button" onClick={handleUnlock} disabled={busy || !passphrase} className={cn(smallButton, 'bg-cream text-studio hover:bg-white hover:text-studio')}>
@@ -171,7 +169,7 @@ export function AiSettings({ onDone }: { onDone?: () => void }) {
             <div className="space-y-2">
               <label className="block">
                 <span className={labelClass}>API key (optional for local)</span>
-                <input
+                <Input
                   type="password"
                   autoCapitalize="none"
                   autoCorrect="off"
@@ -180,7 +178,7 @@ export function AiSettings({ onDone }: { onDone?: () => void }) {
                   placeholder="sk-or-…"
                   autoComplete="off"
                   spellCheck={false}
-                  className={inputClass}
+                  
                 />
               </label>
               {config.apiKey && canEncrypt() && (
@@ -191,13 +189,13 @@ export function AiSettings({ onDone }: { onDone?: () => void }) {
                   </label>
                   {remember && (
                     <div className="mt-2 flex gap-2">
-                      <input
+                      <Input
                         type="password"
                         value={passphrase}
                         onChange={(event) => setPassphrase(event.target.value)}
                         placeholder="Passphrase (8+ characters)"
                         autoComplete="new-password"
-                        className={inputClass}
+                        
                       />
                       <button type="button" onClick={handleSaveVault} disabled={busy || passphrase.length < 8} className={cn(smallButton, 'shrink-0')}>
                         {busy ? <Loader2 className="size-3.5 animate-spin" /> : <KeyRound className="size-3.5" />} Save

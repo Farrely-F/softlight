@@ -9,6 +9,7 @@ import { PresetPanel } from '../components/editor/preset-panel'
 import { CanvasStage } from '../components/editor/canvas-stage'
 import { AdjustPanel } from '../components/editor/adjust-panel'
 import { ExportSheet } from '../components/editor/export-sheet'
+import { HistoryPopover } from '../components/editor/history-panel'
 import { CanvasPromptBar } from '../components/editor/canvas-prompt-bar'
 import { AiChatDrawer } from '../components/editor/ai-chat-drawer'
 import { MobileDock, MobileSheet, type SheetTab } from '../components/editor/mobile-sheet'
@@ -185,6 +186,7 @@ export function EditorPage() {
               >
                 {loading ? <Loader2 className="size-3.5 animate-spin" /> : <ImagePlus className="size-3.5" />}
               </button>
+              {isDesktop && <HistoryPopover />}
               <button
                 type="button"
                 onClick={openChat}

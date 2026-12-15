@@ -273,7 +273,7 @@ export function executeTool(name: string, rawArgs: unknown, ui: AgentUi): ToolRe
   }
 }
 
-export function buildSystemPrompt(): string {
+export function buildSystemPrompt(withReference = false): string {
   const families = FAMILIES.map((family) => `- ${family.id}: ${family.name} — ${family.blurb}`).join('\n')
   const sliders = ADJUSTMENT_KEYS.map((key) => `${key} (${ADJUSTMENT_META[key].min} to ${ADJUSTMENT_META[key].max})`).join(', ')
   return `You are the Softlight editing agent. Softlight helps people with no color-grading skills make photos look good for Instagram and Pinterest. You edit the photo the user has open by calling tools.
@@ -290,8 +290,15 @@ How to work:
 Preset families:
 ${families}
 
-Sliders: ${sliders}. Crop aspects: ${ASPECTS.join(', ')}.`
+Sliders: ${sliders}. Crop aspects: ${ASPECTS.join(', ')}.${withReference ? REFERENCE_RULES : ''}`
 }
+
+const REFERENCE_RULES = `
+
+Reference matching: the user attached a reference photo whose colour grade they want on their own photo. Image 1 is their photo, image 2 is the reference.
+- Copy only the grade (white balance, tone curve, contrast, saturation, fade, grain, vignette, mood). Never copy the reference's subject or composition, and never change the crop.
+- An on-device matcher has already applied a first pass and its numbers are in the message. If the photo already looks like it was graded the same way, change nothing and say so.
+- Otherwise refine with small adjust_settings steps, or swap the preset via search_presets if the mood is clearly different. Add grain or vignette only if the reference visibly has them.`
 
 export interface AgentTurn {
   role: 'user' | 'assistant'
@@ -303,6 +310,8 @@ export interface AgentRunOptions {
   history: AgentTurn[]
   prompt: string
   imageDataUrl: string
+  /** Optional look to replicate: image plus measured notes from the on-device matcher. */
+  reference?: { dataUrl: string; notes: string }
   ui: AgentUi
   signal?: AbortSignal
   onToolResult?: (name: string, result: ToolResult) => void
@@ -310,16 +319,23 @@ export interface AgentRunOptions {
 
 /** Runs the tool-calling loop and returns the assistant's final text. */
 export async function runAgent(options: AgentRunOptions): Promise<string> {
-  const { config, history, prompt, imageDataUrl, ui, signal, onToolResult } = options
+  const { config, history, prompt, imageDataUrl, reference, ui, signal, onToolResult } = options
   const messages: ChatMessage[] = [
-    { role: 'system', content: buildSystemPrompt() },
+    { role: 'system', content: buildSystemPrompt(Boolean(reference)) },
     ...history.slice(-12).map((turn) => ({ role: turn.role, content: turn.text }) as ChatMessage),
     {
       role: 'user',
-      content: [
-        { type: 'text', text: `Current editor state:\n${describeEditorState()}\n\nRequest: ${prompt}` },
-        { type: 'image_url', image_url: { url: imageDataUrl } },
-      ],
+      content: reference
+        ? [
+            { type: 'text', text: `Current editor state:\n${describeEditorState()}\n\n${reference.notes}\n\nRequest: ${prompt}\n\nImage 1 is the user's photo:` },
+            { type: 'image_url', image_url: { url: imageDataUrl } },
+            { type: 'text', text: 'Image 2 is the reference look:' },
+            { type: 'image_url', image_url: { url: reference.dataUrl } },
+          ]
+        : [
+            { type: 'text', text: `Current editor state:\n${describeEditorState()}\n\nRequest: ${prompt}` },
+            { type: 'image_url', image_url: { url: imageDataUrl } },
+          ],
     },
   ]
 

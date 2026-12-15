@@ -77,6 +77,15 @@ Local recommendations always work. AI is optional and speaks the **OpenAI-compat
 
 **AI agent** (prompt bar under the canvas, or the agent tab / panel): describe the look in words and the model edits the open photo through tools — `search_presets`, `apply_preset`, `set_preset_strength`, `adjust_settings`, `set_crop`, `remove_preset`, `reset_adjustments`, `reset_edits`, `open_export`. Tools run against the real editor store, are validated and clamped, and the loop stops after 6 steps. The model must support vision **and** tool calling.
 
+### Copy a look from another photo
+
+Found a photo whose colors you love? Add it as a **reference** (Guided panel → *Copy a look from another photo*, or the eyedropper button in the prompt bar) and Softlight recreates its grade on your photo.
+
+- **Match instantly** works offline: it measures both photos (tone curve, white-balance cast read from near-neutral areas, saturation, vignette), picks the closest of the 120 presets, then fine-tunes the sliders against a CPU copy of the editor's shader. It runs in a Web Worker, caps every slider, and penalises clipping and big drift, so a bright reference can't burn out a dark photo.
+- **Match with AI** runs that first, then sends both images plus the measured numbers to your model, which can refine with the same editing tools (grain, vignette, mood). The reference only ever informs the *grade* — never composition or crop.
+- Every step lands in **History**, so you can revert to any earlier point. Reference photos stay in memory and are never uploaded unless you press *Match with AI* (a small preview of each goes to your model).
+- You need to download the reference first: browsers can't fetch Unsplash/Pinterest images directly.
+
 ### Two ways to power it
 
 - **Bring your own key** — enter endpoint, model and key in AI settings. The key is kept in `sessionStorage` (this tab only). Optionally tick *Remember on this device*: it is stored as AES-256-GCM ciphertext, with the key derived from **your passphrase** (PBKDF2-SHA-512, 310k iterations, random salt/IV). There is no built-in encryption key; forget the passphrase and the saved key is unrecoverable. Requests go from the browser straight to your endpoint.

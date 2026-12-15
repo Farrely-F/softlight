@@ -120,7 +120,7 @@ export function CanvasStage({ cropOpen, onToggleCrop, footer }: CanvasStageProps
               <canvas
                 ref={canvasRef}
                 className={cn(
-                  'block w-auto max-h-[min(33vh,360px)] max-w-full object-contain sm:max-h-[min(58vh,620px)]',
+                  'block w-auto max-h-[min(28vh,340px)] max-w-full object-contain sm:max-h-[min(58vh,620px)]',
                   canDrag && 'cursor-grab active:cursor-grabbing',
                 )}
                 style={{ touchAction: canDrag ? 'none' : 'auto' }}
