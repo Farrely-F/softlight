@@ -22,7 +22,12 @@ Drop a photo → answer two small questions → get three looks that suit it →
 - **iPhone-friendly** — HEIC fallback via on-demand `heic2any`, `viewport-fit=cover`, safe-area padding, and the Web Share API so “Save image” can open the iOS share sheet (Save to Photos) instead of dropping a file into Files.
 - **PWA** — installable, offline shell, update prompt, sample photos cached at runtime. The HEIC decoder is cached on first use and kept out of the install precache.
 - **Optional, vendor-agnostic AI assist** — point Softlight at any OpenAI-compatible `/chat/completions` vision endpoint (OpenRouter, OpenAI, Ollama `/v1`, vLLM, LiteLLM, or your own proxy) and a model can read the photo to set the photo type and vibe. It has a 20-second timeout, validates the answer against known enums, and never writes adjustments. The local flow never waits for it.
-- **Editorial landing page** — Fraunces + Manrope, paper/ink/tangerine palette, layered sample cards, CSS micro-interactions, and a Motion page transition between landing and editor.
+- **Scroll-driven landing page** — a dark studio page in Outfit, built to be scrubbed rather than read:
+  - the hero is a miniature of the real editor (the app's own Logo, preset card and slider components, the real recommendation engine, and photos graded once by the real WebGL shader), with its panels on separate depth planes;
+  - a pinned "eleven numbers" stage lets scroll drive the editor's `WebGLRenderer` and the real preset values, with a before/after divider that sweeps across three sample photos;
+  - the looks cards settle in as they enter, the privacy statement brightens word by word, and an engraved canyon-and-sunrise footer ends the page.
+
+  With `prefers-reduced-motion` nothing is pinned and no scroll height is added: the stage shows one graded photo with the divider at the midpoint. The design reasoning is in [`docs/scroll-brief.md`](docs/scroll-brief.md).
 - **Accessibility and motion** — keyboard focus rings, labelled controls, `prefers-reduced-motion` handling, pointer-gated hover motion, and reduced-motion page transitions.
 - **Open-source scaffold** — MIT license, unit tests with Vitest, CI workflow, GitHub Pages deploy workflow, issue templates, and contribution docs.
 
@@ -128,6 +133,7 @@ The effective look is `preset.params * strength + manual`, clamped to slider ran
 
 - `src/app.tsx` — only the view switch, history mirroring, page transition, PWA update toast, and Sonner toaster.
 - `src/pages/` — `landing-page.tsx` and the lazily loaded `editor-page.tsx`.
+- `src/components/landing/` — the scroll-driven landing pieces: editor preview hero, pinned grade stage, scroll-scrubbed reveals, the privacy word-read, and the scene footer.
 - `src/components/editor/` — preset panel, guided panel, library, AI assist, canvas stage, crop bar, adjust panel, export sheet.
 - `src/components/ui/` — shared primitives (slider, logo, preset card, file drop zone).
 - `src/lib/imaging/` — crop geometry, GLSL shaders, `WebGLRenderer`, batched preview hook, and the thumbnail service.
@@ -143,7 +149,7 @@ Copy `.env.example` to `.env` if needed:
 
 | Variable | Purpose |
 | --- | --- |
-| `VITE_REPO_URL` | Optional source repository URL shown in the landing footer |
+| `VITE_REPO_URL` | Optional source repository URL used by the landing footer's Project links (defaults to this repo) |
 | `VITE_BASE` | Subpath for deployments such as GitHub Pages (`/softlight/`) |
 | `VITE_SITE_URL` | Absolute public URL (with trailing slash) used for `og:image`, canonical and `og:url` |
 

@@ -4,7 +4,7 @@ import { ArrowUpRight } from 'lucide-react'
 import { Logo } from '../ui/logo'
 import { assetUrl } from '../../lib/samples'
 
-const REPO = 'https://github.com/Farrely-F/softlight'
+const REPO = ((import.meta.env.VITE_REPO_URL as string | undefined) || 'https://github.com/Farrely-F/softlight').replace(/\/$/, '')
 
 interface SceneFooterProps {
   hasPhoto: boolean
