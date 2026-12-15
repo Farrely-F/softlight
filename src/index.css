@@ -54,8 +54,8 @@ body {
 }
 
 ::selection {
-  background: var(--color-tangerine);
-  color: #fff;
+  background: rgb(244 241 239 / 0.28);
+  color: inherit;
 }
 
 button,

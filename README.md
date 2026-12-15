@@ -143,6 +143,7 @@ Copy `.env.example` to `.env` if needed:
 | --- | --- |
 | `VITE_REPO_URL` | Optional source repository URL shown in the landing footer |
 | `VITE_BASE` | Subpath for deployments such as GitHub Pages (`/softlight/`) |
+| `VITE_SITE_URL` | Absolute public URL (with trailing slash) used for `og:image`, canonical and `og:url` |
 
 ## Deployment
 
