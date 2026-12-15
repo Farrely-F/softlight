@@ -1,11 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <defs>
-    <radialGradient id="o" cx="50%" cy="50%" r="55%">
-      <stop offset="0" stop-color="#f4f1ef"/>
-      <stop offset="1" stop-color="#f472d0"/>
-    </radialGradient>
-  </defs>
-  <rect width="64" height="64" rx="14.4" fill="#0d0c0c"/>
-  <circle cx="32" cy="32" r="19.2" fill="none" stroke="#f4f1ef" stroke-width="4.5"/>
-  <circle cx="32" cy="32" r="9.9" fill="url(#o)"/>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14.4" fill="#090808"/><g transform="translate(32 32)"><clipPath id="c"><circle r="25"/></clipPath><circle r="25" fill="#f4f1ef"/><g clip-path="url(#c)"><line x1="0.00" y1="-9.00" x2="-25.98" y2="-24.00" stroke="#090808" stroke-width="2.6" stroke-linecap="butt"/><line x1="7.79" y1="-4.50" x2="7.79" y2="-34.50" stroke="#090808" stroke-width="2.6" stroke-linecap="butt"/><line x1="7.79" y1="4.50" x2="33.77" y2="-10.50" stroke="#090808" stroke-width="2.6" stroke-linecap="butt"/><line x1="0.00" y1="9.00" x2="25.98" y2="24.00" stroke="#090808" stroke-width="2.6" stroke-linecap="butt"/><line x1="-7.79" y1="4.50" x2="-7.79" y2="34.50" stroke="#090808" stroke-width="2.6" stroke-linecap="butt"/><line x1="-7.79" y1="-4.50" x2="-33.77" y2="10.50" stroke="#090808" stroke-width="2.6" stroke-linecap="butt"/></g><circle r="25" fill="none" stroke="#090808" stroke-width="0"/><path d="M0 -9 L7.8 -4.5 L7.8 4.5 L0 9 L-7.8 4.5 L-7.8 -4.5 Z" fill="#090808"/></g></svg>
