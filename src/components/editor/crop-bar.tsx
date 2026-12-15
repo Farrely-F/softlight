@@ -24,7 +24,7 @@ export function CropBar({ onClose }: { onClose: () => void }) {
   }
 
   return (
-    <div className="absolute inset-x-3 bottom-3 z-20 mx-auto max-w-[760px] rounded-2xl border border-white/10 bg-studio/88 p-3 shadow-[0_24px_60px_-20px_rgba(0,0,0,0.8)] backdrop-blur-strong">
+    <div className="absolute inset-x-3 bottom-3 z-20 mx-auto max-w-[760px] rounded-[12px] border border-white/10 bg-[#141414]/95 p-3 shadow-[0_24px_60px_-20px_rgba(0,0,0,0.8)] backdrop-blur-strong">
       <div className="flex flex-wrap items-center gap-x-4 gap-y-3">
         <div className="flex flex-wrap items-center gap-1.5">
           {ASPECTS.map((aspect) => (
@@ -34,10 +34,10 @@ export function CropBar({ onClose }: { onClose: () => void }) {
               onClick={() => setAspect(aspect.id)}
               aria-pressed={crop.aspect === aspect.id}
               className={cn(
-                'pressable rounded-full border px-2.5 py-1 text-[10px] font-semibold',
+                'pressable rounded-[7px] border px-2 py-1 text-[10px] font-medium',
                 crop.aspect === aspect.id
-                  ? 'border-tangerine/70 bg-tangerine text-white'
-                  : 'border-studio-line text-cream/55 hover:border-cream/20 hover:text-cream',
+                  ? 'border-cream bg-cream text-studio'
+                  : 'border-white/10 bg-[#1e1e1e] text-cream/50 hover:border-white/20 hover:text-cream',
               )}
             >
               {aspect.label}
@@ -84,7 +84,7 @@ export function CropBar({ onClose }: { onClose: () => void }) {
           <button
             type="button"
             onClick={resetCrop}
-            className="pressable inline-flex items-center gap-1.5 rounded-full border border-studio-line px-2.5 py-1.5 text-[10px] font-semibold text-cream/60 hover:border-cream/20 hover:text-cream"
+            className="pressable inline-flex items-center gap-1.5 rounded-[7px] border border-white/10 bg-[#1e1e1e] px-2 py-1.5 text-[10px] font-medium text-cream/55 hover:border-white/20 hover:text-cream"
           >
             <RotateCcw className="size-3" />
             Reset crop
@@ -93,13 +93,13 @@ export function CropBar({ onClose }: { onClose: () => void }) {
             type="button"
             onClick={onClose}
             aria-label="Close crop controls"
-            className="pressable grid size-7 place-items-center rounded-full border border-studio-line text-cream/55 hover:border-cream/20 hover:text-cream"
+            className="pressable grid size-7 place-items-center rounded-[7px] border border-white/10 bg-[#1e1e1e] text-cream/50 hover:border-white/20 hover:text-cream"
           >
             <X className="size-3.5" />
           </button>
         </div>
       </div>
-      <p className="mt-2.5 text-[10px] text-cream/35">Tip: zoom in, then drag the photo to compose the frame.</p>
+      <p className="mt-2.5 text-[10px] text-cream/30">Tip: zoom in, then drag the photo to compose the frame.</p>
     </div>
   )
 }
@@ -123,10 +123,10 @@ function ToolButton({
       title={label}
       aria-pressed={active}
       className={cn(
-        'pressable grid size-8 place-items-center rounded-full border',
+        'pressable grid size-7 place-items-center rounded-[7px] border',
         active
-          ? 'border-tangerine/70 bg-tangerine text-white'
-          : 'border-studio-line text-cream/60 hover:border-cream/20 hover:text-cream',
+          ? 'border-[#4d9bea]/60 bg-[#4d9bea]/15 text-[#a6cff6]'
+          : 'border-white/10 bg-[#1e1e1e] text-cream/50 hover:border-white/20 hover:text-cream',
       )}
     >
       {children}

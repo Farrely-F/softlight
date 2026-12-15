@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, type PointerEvent as ReactPointerEvent } from 'react'
+import { useEffect, useMemo, useRef, type PointerEvent as ReactPointerEvent, type ReactNode } from 'react'
 import { Crop, Eye } from 'lucide-react'
 import { NEUTRAL_ADJUSTMENTS, effectiveForPreset } from '../../lib/adjustments'
 import { cn } from '../../lib/cn'
@@ -11,6 +11,8 @@ import { CropBar } from './crop-bar'
 interface CanvasStageProps {
   cropOpen: boolean
   onToggleCrop: () => void
+  /** Rendered under the preview, e.g. the AI prompt bar. */
+  footer?: ReactNode
 }
 
 interface DragState {
@@ -27,7 +29,7 @@ interface DragState {
   height: number
 }
 
-export function CanvasStage({ cropOpen, onToggleCrop }: CanvasStageProps) {
+export function CanvasStage({ cropOpen, onToggleCrop, footer }: CanvasStageProps) {
   const canvasRef = useRef<HTMLCanvasElement>(null)
   const dragRef = useRef<DragState | null>(null)
 
@@ -54,9 +56,7 @@ export function CanvasStage({ cropOpen, onToggleCrop }: CanvasStageProps) {
 
   if (!image || !geometry) return null
 
-  const holdOriginal = (active: boolean) => {
-    setShowOriginal(active)
-  }
+  const holdOriginal = (active: boolean) => setShowOriginal(active)
 
   const handlePointerDown = (event: ReactPointerEvent<HTMLCanvasElement>) => {
     if (!canDrag || !geometry) return
@@ -101,84 +101,95 @@ export function CanvasStage({ cropOpen, onToggleCrop }: CanvasStageProps) {
   const strengthLabel = preset ? `${Math.round(strength * 100)}%` : 'Manual'
 
   return (
-    <section className="studio-texture relative flex min-h-0 flex-1 flex-col overflow-hidden">
-      <div className="relative z-10 flex items-center justify-between gap-3 px-4 pt-3.5 sm:px-6">
-        <div className="min-w-0">
-          <p className="truncate text-[12px] font-semibold text-cream/85">{presetLabel}</p>
-          <p className="mt-0.5 truncate text-[10px] text-cream/35">
-            {image.width} × {image.height}
-            {image.width * image.height > 20_000_000 ? ' · large photo' : ''} · {strengthLabel}
-          </p>
-        </div>
-        <div className="flex shrink-0 items-center gap-1.5">
-          <button
-            type="button"
-            onPointerDown={(event) => {
-              event.currentTarget.setPointerCapture(event.pointerId)
-              holdOriginal(true)
-            }}
-            onPointerUp={() => holdOriginal(false)}
-            onPointerCancel={() => holdOriginal(false)}
-            onLostPointerCapture={() => holdOriginal(false)}
-            onBlur={() => holdOriginal(false)}
-            aria-pressed={showOriginal}
-            className={cn(
-              'pressable inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1.5 text-[10px] font-semibold select-none',
-              showOriginal
-                ? 'border-tangerine/70 bg-tangerine text-white'
-                : 'border-white/10 bg-white/[0.04] text-cream/65 hover:border-white/20 hover:text-cream',
-            )}
-          >
-            <Eye className="size-3.5" />
-            <span className="hidden sm:inline">{showOriginal ? 'Showing original' : 'Hold to compare'}</span>
-            <span className="sm:hidden">{showOriginal ? 'Original' : 'Compare'}</span>
-          </button>
-          <button
-            type="button"
-            onClick={onToggleCrop}
-            aria-pressed={cropOpen}
-            className={cn(
-              'pressable inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1.5 text-[10px] font-semibold',
-              cropOpen
-                ? 'border-tangerine/70 bg-tangerine text-white'
-                : 'border-white/10 bg-white/[0.04] text-cream/65 hover:border-white/20 hover:text-cream',
-            )}
-          >
-            <Crop className="size-3.5" />
-            Crop
-          </button>
-        </div>
+    <section className="relative flex min-h-0 flex-1 flex-col overflow-hidden">
+      <div className="flex items-center justify-between gap-2 px-2 pt-2 pb-1 font-mono text-[10px] tracking-[0.05em] text-cream/35 uppercase">
+        <span className="inline-flex items-center gap-1.5">
+          <span className="size-1.5 rounded-full bg-[#f472d0]" aria-hidden="true" />
+          Preview
+        </span>
+        <span className="truncate text-cream/25">
+          {image.width} × {image.height}
+          {image.width * image.height > 20_000_000 ? ' · large' : ''}
+        </span>
       </div>
 
-      <div className="relative flex min-h-0 flex-1 items-center justify-center p-4 pb-6 sm:p-6">
-        <canvas
-          ref={canvasRef}
-          className={cn(
-            'mx-auto max-h-[min(46vh,420px)] w-auto max-w-full rounded-[2px] object-contain shadow-[0_36px_90px_-26px_rgba(0,0,0,0.9)] sm:max-h-[min(62vh,680px)]',
-            canDrag && 'cursor-grab active:cursor-grabbing',
-          )}
-          style={{ touchAction: canDrag ? 'none' : 'auto' }}
-          onPointerDown={handlePointerDown}
-          onPointerMove={handlePointerMove}
-          onPointerUp={endDrag}
-          onPointerCancel={endDrag}
-          aria-label={`Preview of ${image.name} with ${showOriginal ? 'the original look' : presetLabel}`}
-        />
+      <div className="relative flex min-h-0 flex-1 items-center justify-center p-2 sm:p-4">
+        <div className="flex min-h-0 max-h-full flex-col items-center">
+          <div className="relative rounded-[18px] border border-white/10 bg-[#1e1e1e] p-2 shadow-[0_26px_60px_-28px_rgba(199,90,80,.42),0_18px_40px_-24px_rgba(77,155,234,.34)]">
+            <div className="relative overflow-hidden rounded-[14px] bg-[#141414]">
+              <canvas
+                ref={canvasRef}
+                className={cn(
+                  'block w-auto max-h-[min(28vh,340px)] max-w-full object-contain sm:max-h-[min(58vh,620px)]',
+                  canDrag && 'cursor-grab active:cursor-grabbing',
+                )}
+                style={{ touchAction: canDrag ? 'none' : 'auto' }}
+                onPointerDown={handlePointerDown}
+                onPointerMove={handlePointerMove}
+                onPointerUp={endDrag}
+                onPointerCancel={endDrag}
+                aria-label={`Preview of ${image.name} with ${showOriginal ? 'the original look' : presetLabel}`}
+              />
+              <div className="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-black/65 to-transparent" aria-hidden="true" />
+              <div className="pointer-events-none absolute bottom-2.5 left-3 text-cream">
+                <p className="text-[11px] leading-none font-medium">{showOriginal ? 'Original' : 'Final result'}</p>
+                <p className="mt-1.5 font-mono text-[9px] text-cream/60">
+                  {showOriginal ? image.name : `${presetLabel}${preset ? ` · ${strengthLabel}` : ''}`}
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div className="mt-2 flex items-center gap-1.5 rounded-[10px] border border-white/10 bg-[#1e1e1e] p-1.5">
+            <button
+              type="button"
+              onPointerDown={(event) => {
+                event.currentTarget.setPointerCapture(event.pointerId)
+                holdOriginal(true)
+              }}
+              onPointerUp={() => holdOriginal(false)}
+              onPointerCancel={() => holdOriginal(false)}
+              onLostPointerCapture={() => holdOriginal(false)}
+              onBlur={() => holdOriginal(false)}
+              aria-pressed={showOriginal}
+              className={cn(
+                'pressable inline-flex items-center gap-1.5 rounded-[6px] border px-2 py-1.5 text-[10px] font-medium select-none',
+                showOriginal
+                  ? 'border-[#4d9bea]/60 bg-[#4d9bea]/15 text-[#a6cff6]'
+                  : 'border-white/10 bg-[#141414] text-cream/55 hover:border-white/20 hover:text-cream',
+              )}
+            >
+              <Eye className="size-3" />
+              <span className="hidden sm:inline">{showOriginal ? 'Showing original' : 'Hold to compare'}</span>
+              <span className="sm:hidden">{showOriginal ? 'Original' : 'Compare'}</span>
+            </button>
+            <span className="h-4 w-px bg-white/10" aria-hidden="true" />
+            <button
+              type="button"
+              onClick={onToggleCrop}
+              aria-pressed={cropOpen}
+              className={cn(
+                'pressable inline-flex items-center gap-1.5 rounded-[6px] border px-2 py-1.5 text-[10px] font-medium',
+                cropOpen
+                  ? 'border-[#4d9bea]/60 bg-[#4d9bea]/15 text-[#a6cff6]'
+                  : 'border-white/10 bg-[#141414] text-cream/55 hover:border-white/20 hover:text-cream',
+              )}
+            >
+              <Crop className="size-3" />
+              Crop
+            </button>
+          </div>
+        </div>
 
         {error && (
-          <div role="alert" className="absolute inset-x-6 top-1/2 mx-auto max-w-sm -translate-y-1/2 rounded-2xl border border-red-400/20 bg-studio/92 px-4 py-3 text-center text-xs leading-relaxed text-red-100/90 backdrop-blur-strong">
+          <div role="alert" className="absolute inset-x-6 top-1/2 mx-auto max-w-sm -translate-y-1/2 rounded-[12px] border border-red-400/20 bg-studio/95 px-4 py-3 text-center text-[11px] leading-relaxed text-red-100/90">
             {error}
           </div>
-        )}
-
-        {showOriginal && (
-          <span className="pointer-events-none absolute top-5 left-5 rounded-full border border-white/15 bg-black/55 px-2.5 py-1 text-[10px] font-bold tracking-[0.16em] text-cream/80 uppercase backdrop-blur-sm">
-            Before
-          </span>
         )}
       </div>
 
       {cropOpen && <CropBar onClose={onToggleCrop} />}
+      {footer}
     </section>
   )
 }

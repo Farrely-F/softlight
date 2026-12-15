@@ -21,7 +21,7 @@ Drop a photo → answer two small questions → get three looks that suit it →
 - **Export sheet** — JPG, PNG, and WebP (detected from real encoder support), quality control, dimensions and file size preview. Exports are capped to 16.7M pixels so 48MP iPhone photos do not crash the canvas.
 - **iPhone-friendly** — HEIC fallback via on-demand `heic2any`, `viewport-fit=cover`, safe-area padding, and the Web Share API so “Save image” can open the iOS share sheet (Save to Photos) instead of dropping a file into Files.
 - **PWA** — installable, offline shell, update prompt, sample photos cached at runtime. The HEIC decoder is cached on first use and kept out of the install precache.
-- **Optional AI assist** — bring a free Gemini API key and a vision model can read the photo to set the photo type and vibe. It has an 8-second timeout, validates the answer against known enums, and never writes adjustments. The local flow never waits for it.
+- **Optional, vendor-agnostic AI assist** — point Softlight at any OpenAI-compatible `/chat/completions` vision endpoint (OpenRouter, OpenAI, Ollama `/v1`, vLLM, LiteLLM, or your own proxy) and a model can read the photo to set the photo type and vibe. It has a 20-second timeout, validates the answer against known enums, and never writes adjustments. The local flow never waits for it.
 - **Editorial landing page** — Fraunces + Manrope, paper/ink/tangerine palette, layered sample cards, CSS micro-interactions, and a Motion page transition between landing and editor.
 - **Accessibility and motion** — keyboard focus rings, labelled controls, `prefers-reduced-motion` handling, pointer-gated hover motion, and reduced-motion page transitions.
 - **Open-source scaffold** — MIT license, unit tests with Vitest, CI workflow, GitHub Pages deploy workflow, issue templates, and contribution docs.
@@ -33,7 +33,7 @@ Drop a photo → answer two small questions → get three looks that suit it →
 - RAW files
 - Text, stickers, collages, or layered compositing
 - Tiled full-resolution export over the iOS canvas cap
-- Undo/redo history, LUT file import, and local Ollama vision models (roadmap)
+- Undo/redo history, LUT file import, and streaming AI responses (roadmap)
 
 ## Quick start
 
@@ -69,15 +69,29 @@ Open the URL Vite prints, then choose a photo or click one of the coast/brunch/p
 
 Everything happens in the browser. There is no server component and no upload.
 
-## Optional AI assist
+## Optional AI
 
-Local recommendations always work. AI is an optional second opinion:
+Local recommendations always work. AI is optional and speaks the **OpenAI-compatible `/chat/completions`** protocol, so OpenRouter, OpenAI, Ollama `/v1`, vLLM, LiteLLM or your own gateway all work.
 
-- In the Guided panel, open **Set up optional AI** and paste a free [Gemini API key](https://aistudio.google.com/app/apikey).
-- The key is stored only in your browser’s `localStorage` and sent in the `x-goog-api-key` header (never in the URL).
-- The model is asked for a **photo type** and **vibe** only. The local recommendation engine still picks the presets.
-- Requests time out after 8 seconds. Errors show a toast and leave the local picks untouched.
-- For a public deployment, proxy the Gemini request through your own server instead of shipping a key in the client.
+**Vibe read** (Guided panel): a vision model picks a photo type + vibe; the local engine still ranks presets. 20-second timeout.
+
+**AI agent** (prompt bar under the canvas, or the agent tab / panel): describe the look in words and the model edits the open photo through tools — `search_presets`, `apply_preset`, `set_preset_strength`, `adjust_settings`, `set_crop`, `remove_preset`, `reset_adjustments`, `reset_edits`, `open_export`. Tools run against the real editor store, are validated and clamped, and the loop stops after 6 steps. The model must support vision **and** tool calling.
+
+### Copy a look from another photo
+
+Found a photo whose colors you love? Add it as a **reference** (Guided panel → *Copy a look from another photo*, or the eyedropper button in the prompt bar) and Softlight recreates its grade on your photo.
+
+- **Match instantly** works offline: it measures both photos (tone curve, white-balance cast read from near-neutral areas, saturation, vignette), picks the closest of the 120 presets, then fine-tunes the sliders against a CPU copy of the editor's shader. It runs in a Web Worker, caps every slider, and penalises clipping and big drift, so a bright reference can't burn out a dark photo.
+- **Match with AI** runs that first, then sends both images plus the measured numbers to your model, which can refine with the same editing tools (grain, vignette, mood). The reference only ever informs the *grade* — never composition or crop.
+- Every step lands in **History**, so you can revert to any earlier point. Reference photos stay in memory and are never uploaded unless you press *Match with AI* (a small preview of each goes to your model).
+- You need to download the reference first: browsers can't fetch Unsplash/Pinterest images directly.
+
+### Two ways to power it
+
+- **Bring your own key** — enter endpoint, model and key in AI settings. The key is kept in `sessionStorage` (this tab only). Optionally tick *Remember on this device*: it is stored as AES-256-GCM ciphertext, with the key derived from **your passphrase** (PBKDF2-SHA-512, 310k iterations, random salt/IV). There is no built-in encryption key; forget the passphrase and the saved key is unrecoverable. Requests go from the browser straight to your endpoint.
+- **Platform AI (optional, server-side)** — set `AI_BASE_URL`, `AI_MODEL` (and `AI_API_KEY` if needed) in `.env`, then run `npm run dev` or `npm run build && npm run server`. The browser then talks only to `/api/ai/*`; the server owns the key and model, allow-lists request fields, caps body size, and rate-limits per IP (`AI_RATE_LIMIT_PER_MINUTE`, default 20). Leave them blank to disable; users can still bring their own key. Static hosts without the server simply don't offer platform mode.
+
+> **Public deployments:** the platform proxy has no user accounts, so anyone who can reach it can spend your key within the limits. It rejects cross-origin browser requests, non-JSON bodies, non-`data:` images and unknown message shapes, and applies per-client plus global rate limits (`AI_GLOBAL_RATE_LIMIT_PER_MINUTE`). Behind a reverse proxy set `TRUSTED_PROXY=1` so limits key on the real client IP. For anything beyond a demo, put authentication in front of `/api/ai/` and set a spend cap at your provider.
 
 ## How presets work
 
@@ -131,6 +145,7 @@ Copy `.env.example` to `.env` if needed:
 | --- | --- |
 | `VITE_REPO_URL` | Optional source repository URL shown in the landing footer |
 | `VITE_BASE` | Subpath for deployments such as GitHub Pages (`/softlight/`) |
+| `VITE_SITE_URL` | Absolute public URL (with trailing slash) used for `og:image`, canonical and `og:url` |
 
 ## Deployment
 
@@ -142,7 +157,7 @@ Pull requests are welcome. Read [`CONTRIBUTING.md`](CONTRIBUTING.md), follow the
 
 ## Privacy
 
-Softlight has no backend. Photos are decoded, previewed, and exported in the browser. No analytics or telemetry is included. The optional Gemini key is stored locally and only sent directly to Google when you press the AI button.
+Photos are decoded, previewed, and exported in the browser; the optional Node server only proxies AI requests and never receives your photo unless you use platform AI (then a small preview of it is sent to the configured model). No analytics or telemetry is included. With your own key, config stays in the browser and requests go only to the endpoint you set.
 
 ## Credits
 

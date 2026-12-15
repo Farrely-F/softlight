@@ -61,7 +61,7 @@ export function FileDropZone({ onFile, loading = false, variant = 'hero', childr
         <span className="mt-1 block text-xs leading-relaxed text-cream/45">
           or <span className="font-semibold text-cream/80 underline decoration-cream/25 underline-offset-4">choose one from your device</span>
         </span>
-        <span className="mt-2 block text-[10px] tracking-wide text-cream/30">JPG · PNG · WebP · HEIC · stays on this device</span>
+        <span className="mt-2 block text-[11px] tracking-wide text-cream/30">JPG · PNG · WebP · HEIC · stays on this device</span>
       </span>
       {children}
     </label>

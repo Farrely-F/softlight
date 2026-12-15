@@ -37,11 +37,11 @@ export function Slider({
 
   return (
     <div className={cn('group/slider', className)}>
-      <div className="mb-1.5 flex items-baseline justify-between gap-3">
-        <label htmlFor={id} className="text-[11px] font-semibold tracking-[0.16em] text-cream/55 uppercase">
+      <div className="mb-1 flex items-baseline justify-between gap-3">
+        <label htmlFor={id} className="text-[11px] font-normal text-cream/45">
           {label}
         </label>
-        <output htmlFor={id} className="font-mono text-[11px] tabular-nums text-cream/80">
+        <output htmlFor={id} className="font-mono text-[10px] tabular-nums text-cream/70">
           {displayValue}
         </output>
       </div>

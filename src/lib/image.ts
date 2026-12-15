@@ -168,3 +168,26 @@ export function formatFileSize(bytes: number): string {
 export function stripExtension(name: string): string {
   return name.replace(/\.[^/.]+$/, '')
 }
+
+/** Small RGB sample (0..1) of a canvas, used by the look matcher. */
+export function samplePixels(source: CanvasImageSource, width: number, height: number, size = 64): { data: Float32Array; width: number; height: number } {
+  const scale = Math.min(1, size / Math.max(width, height))
+  const w = Math.max(8, Math.round(width * scale))
+  const h = Math.max(8, Math.round(height * scale))
+  const canvas = document.createElement('canvas')
+  canvas.width = w
+  canvas.height = h
+  const context = canvas.getContext('2d', { willReadFrequently: true })
+  if (!context) throw new Error('Could not read the photo to compare looks.')
+  context.imageSmoothingEnabled = true
+  context.imageSmoothingQuality = 'high'
+  context.drawImage(source, 0, 0, w, h)
+  const rgba = context.getImageData(0, 0, w, h).data
+  const data = new Float32Array(w * h * 3)
+  for (let i = 0, j = 0; i < rgba.length; i += 4, j += 3) {
+    data[j] = rgba[i] / 255
+    data[j + 1] = rgba[i + 1] / 255
+    data[j + 2] = rgba[i + 2] / 255
+  }
+  return { data, width: w, height: h }
+}
