@@ -1,0 +1,393 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`local recommendations > returns three deterministic, diverse picks for every type/vibe pair > any-bw 1`] = `
+[
+  "bw-charcoal",
+  "clean-clean-slate",
+  "film-35mm",
+]
+`;
+
+exports[`local recommendations > returns three deterministic, diverse picks for every type/vibe pair > any-clean 1`] = `
+[
+  "clean-clean-slate",
+  "pastel-cotton-candy",
+  "film-35mm",
+]
+`;
+
+exports[`local recommendations > returns three deterministic, diverse picks for every type/vibe pair > any-film 1`] = `
+[
+  "film-35mm",
+  "clean-clean-slate",
+  "moody-after-hours",
+]
+`;
+
+exports[`local recommendations > returns three deterministic, diverse picks for every type/vibe pair > any-moody 1`] = `
+[
+  "moody-after-hours",
+  "night-after-dark",
+  "bw-charcoal",
+]
+`;
+
+exports[`local recommendations > returns three deterministic, diverse picks for every type/vibe pair > any-pastel 1`] = `
+[
+  "pastel-cotton-candy",
+  "clean-clean-slate",
+  "film-35mm",
+]
+`;
+
+exports[`local recommendations > returns three deterministic, diverse picks for every type/vibe pair > any-vivid 1`] = `
+[
+  "food-appetite",
+  "travel-atlas",
+  "clean-clean-slate",
+]
+`;
+
+exports[`local recommendations > returns three deterministic, diverse picks for every type/vibe pair > any-warm 1`] = `
+[
+  "warm-amber",
+  "film-35mm",
+  "portrait-backlit",
+]
+`;
+
+exports[`local recommendations > returns three deterministic, diverse picks for every type/vibe pair > food-bw 1`] = `
+[
+  "bw-charcoal",
+  "food-appetite",
+  "warm-amber",
+]
+`;
+
+exports[`local recommendations > returns three deterministic, diverse picks for every type/vibe pair > food-clean 1`] = `
+[
+  "clean-clean-slate",
+  "food-appetite",
+  "pastel-cotton-candy",
+]
+`;
+
+exports[`local recommendations > returns three deterministic, diverse picks for every type/vibe pair > food-film 1`] = `
+[
+  "film-35mm",
+  "food-appetite",
+  "warm-amber",
+]
+`;
+
+exports[`local recommendations > returns three deterministic, diverse picks for every type/vibe pair > food-moody 1`] = `
+[
+  "moody-after-hours",
+  "food-appetite",
+  "warm-amber",
+]
+`;
+
+exports[`local recommendations > returns three deterministic, diverse picks for every type/vibe pair > food-pastel 1`] = `
+[
+  "pastel-cotton-candy",
+  "food-appetite",
+  "clean-clean-slate",
+]
+`;
+
+exports[`local recommendations > returns three deterministic, diverse picks for every type/vibe pair > food-vivid 1`] = `
+[
+  "food-appetite",
+  "travel-atlas",
+  "warm-amber",
+]
+`;
+
+exports[`local recommendations > returns three deterministic, diverse picks for every type/vibe pair > food-warm 1`] = `
+[
+  "warm-amber",
+  "food-appetite",
+  "film-35mm",
+]
+`;
+
+exports[`local recommendations > returns three deterministic, diverse picks for every type/vibe pair > indoor-bw 1`] = `
+[
+  "bw-charcoal",
+  "clean-clean-slate",
+  "warm-amber",
+]
+`;
+
+exports[`local recommendations > returns three deterministic, diverse picks for every type/vibe pair > indoor-clean 1`] = `
+[
+  "clean-clean-slate",
+  "pastel-cotton-candy",
+  "film-35mm",
+]
+`;
+
+exports[`local recommendations > returns three deterministic, diverse picks for every type/vibe pair > indoor-film 1`] = `
+[
+  "film-35mm",
+  "clean-clean-slate",
+  "warm-amber",
+]
+`;
+
+exports[`local recommendations > returns three deterministic, diverse picks for every type/vibe pair > indoor-moody 1`] = `
+[
+  "moody-after-hours",
+  "clean-clean-slate",
+  "film-35mm",
+]
+`;
+
+exports[`local recommendations > returns three deterministic, diverse picks for every type/vibe pair > indoor-pastel 1`] = `
+[
+  "pastel-cotton-candy",
+  "clean-clean-slate",
+  "film-35mm",
+]
+`;
+
+exports[`local recommendations > returns three deterministic, diverse picks for every type/vibe pair > indoor-vivid 1`] = `
+[
+  "food-appetite",
+  "clean-clean-slate",
+  "travel-atlas",
+]
+`;
+
+exports[`local recommendations > returns three deterministic, diverse picks for every type/vibe pair > indoor-warm 1`] = `
+[
+  "warm-amber",
+  "film-35mm",
+  "clean-clean-slate",
+]
+`;
+
+exports[`local recommendations > returns three deterministic, diverse picks for every type/vibe pair > landscape-bw 1`] = `
+[
+  "bw-charcoal",
+  "travel-atlas",
+  "clean-clean-slate",
+]
+`;
+
+exports[`local recommendations > returns three deterministic, diverse picks for every type/vibe pair > landscape-clean 1`] = `
+[
+  "clean-clean-slate",
+  "travel-atlas",
+  "film-35mm",
+]
+`;
+
+exports[`local recommendations > returns three deterministic, diverse picks for every type/vibe pair > landscape-film 1`] = `
+[
+  "film-35mm",
+  "clean-clean-slate",
+  "travel-atlas",
+]
+`;
+
+exports[`local recommendations > returns three deterministic, diverse picks for every type/vibe pair > landscape-moody 1`] = `
+[
+  "moody-after-hours",
+  "travel-atlas",
+  "film-35mm",
+]
+`;
+
+exports[`local recommendations > returns three deterministic, diverse picks for every type/vibe pair > landscape-pastel 1`] = `
+[
+  "pastel-cotton-candy",
+  "clean-clean-slate",
+  "travel-atlas",
+]
+`;
+
+exports[`local recommendations > returns three deterministic, diverse picks for every type/vibe pair > landscape-vivid 1`] = `
+[
+  "travel-atlas",
+  "food-appetite",
+  "clean-clean-slate",
+]
+`;
+
+exports[`local recommendations > returns three deterministic, diverse picks for every type/vibe pair > landscape-warm 1`] = `
+[
+  "warm-amber",
+  "film-35mm",
+  "travel-atlas",
+]
+`;
+
+exports[`local recommendations > returns three deterministic, diverse picks for every type/vibe pair > night-bw 1`] = `
+[
+  "bw-charcoal",
+  "night-after-dark",
+  "moody-after-hours",
+]
+`;
+
+exports[`local recommendations > returns three deterministic, diverse picks for every type/vibe pair > night-clean 1`] = `
+[
+  "clean-clean-slate",
+  "night-after-dark",
+  "moody-after-hours",
+]
+`;
+
+exports[`local recommendations > returns three deterministic, diverse picks for every type/vibe pair > night-film 1`] = `
+[
+  "film-35mm",
+  "night-after-dark",
+  "moody-after-hours",
+]
+`;
+
+exports[`local recommendations > returns three deterministic, diverse picks for every type/vibe pair > night-moody 1`] = `
+[
+  "moody-after-hours",
+  "night-after-dark",
+  "bw-charcoal",
+]
+`;
+
+exports[`local recommendations > returns three deterministic, diverse picks for every type/vibe pair > night-pastel 1`] = `
+[
+  "pastel-cotton-candy",
+  "night-after-dark",
+  "moody-after-hours",
+]
+`;
+
+exports[`local recommendations > returns three deterministic, diverse picks for every type/vibe pair > night-vivid 1`] = `
+[
+  "night-after-dark",
+  "food-appetite",
+  "travel-atlas",
+]
+`;
+
+exports[`local recommendations > returns three deterministic, diverse picks for every type/vibe pair > night-warm 1`] = `
+[
+  "warm-amber",
+  "night-after-dark",
+  "film-35mm",
+]
+`;
+
+exports[`local recommendations > returns three deterministic, diverse picks for every type/vibe pair > portrait-bw 1`] = `
+[
+  "bw-charcoal",
+  "portrait-backlit",
+  "warm-amber",
+]
+`;
+
+exports[`local recommendations > returns three deterministic, diverse picks for every type/vibe pair > portrait-clean 1`] = `
+[
+  "clean-clean-slate",
+  "pastel-cotton-candy",
+  "portrait-backlit",
+]
+`;
+
+exports[`local recommendations > returns three deterministic, diverse picks for every type/vibe pair > portrait-film 1`] = `
+[
+  "film-35mm",
+  "portrait-backlit",
+  "warm-amber",
+]
+`;
+
+exports[`local recommendations > returns three deterministic, diverse picks for every type/vibe pair > portrait-moody 1`] = `
+[
+  "moody-after-hours",
+  "portrait-backlit",
+  "film-35mm",
+]
+`;
+
+exports[`local recommendations > returns three deterministic, diverse picks for every type/vibe pair > portrait-pastel 1`] = `
+[
+  "pastel-cotton-candy",
+  "portrait-backlit",
+  "clean-clean-slate",
+]
+`;
+
+exports[`local recommendations > returns three deterministic, diverse picks for every type/vibe pair > portrait-vivid 1`] = `
+[
+  "food-appetite",
+  "portrait-backlit",
+  "travel-atlas",
+]
+`;
+
+exports[`local recommendations > returns three deterministic, diverse picks for every type/vibe pair > portrait-warm 1`] = `
+[
+  "warm-amber",
+  "portrait-backlit",
+  "film-35mm",
+]
+`;
+
+exports[`local recommendations > returns three deterministic, diverse picks for every type/vibe pair > travel-bw 1`] = `
+[
+  "bw-charcoal",
+  "travel-atlas",
+  "clean-clean-slate",
+]
+`;
+
+exports[`local recommendations > returns three deterministic, diverse picks for every type/vibe pair > travel-clean 1`] = `
+[
+  "clean-clean-slate",
+  "travel-atlas",
+  "film-35mm",
+]
+`;
+
+exports[`local recommendations > returns three deterministic, diverse picks for every type/vibe pair > travel-film 1`] = `
+[
+  "film-35mm",
+  "travel-atlas",
+  "clean-clean-slate",
+]
+`;
+
+exports[`local recommendations > returns three deterministic, diverse picks for every type/vibe pair > travel-moody 1`] = `
+[
+  "moody-after-hours",
+  "travel-atlas",
+  "film-35mm",
+]
+`;
+
+exports[`local recommendations > returns three deterministic, diverse picks for every type/vibe pair > travel-pastel 1`] = `
+[
+  "pastel-cotton-candy",
+  "clean-clean-slate",
+  "travel-atlas",
+]
+`;
+
+exports[`local recommendations > returns three deterministic, diverse picks for every type/vibe pair > travel-vivid 1`] = `
+[
+  "travel-atlas",
+  "food-appetite",
+  "clean-clean-slate",
+]
+`;
+
+exports[`local recommendations > returns three deterministic, diverse picks for every type/vibe pair > travel-warm 1`] = `
+[
+  "warm-amber",
+  "travel-atlas",
+  "film-35mm",
+]
+`;

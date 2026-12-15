@@ -1,0 +1,4886 @@
+[
+  {
+    "id": "clean-fresh-air",
+    "name": "Fresh Air",
+    "family": "clean",
+    "familyName": "Clean & Bright",
+    "familyBlurb": "Airy, quiet, and effortless — for bright interiors and clean feeds.",
+    "familyColors": [
+      "#f4f0e8",
+      "#c9d8d2",
+      "#6f8c8b"
+    ],
+    "vibe": "clean",
+    "tags": [
+      "indoor",
+      "landscape",
+      "portrait",
+      "travel"
+    ],
+    "note": "For bright windows and open skies.",
+    "description": "For bright windows and open skies. Airy, quiet, and effortless — for bright interiors and clean feeds.",
+    "recommendedStrength": 0.87,
+    "swatches": [
+      "#f4f0e8",
+      "#c9d8d2",
+      "#6f8c8b"
+    ],
+    "featured": true,
+    "params": {
+      "exposure": 0.32,
+      "contrast": -0.05,
+      "highlights": -0.18,
+      "shadows": 0.38,
+      "temperature": -0.11,
+      "tint": 0,
+      "vibrance": 0.12,
+      "saturation": -0.04,
+      "fade": 0.04,
+      "grain": 0.02,
+      "vignette": 0
+    }
+  },
+  {
+    "id": "clean-white-linen",
+    "name": "White Linen",
+    "family": "clean",
+    "familyName": "Clean & Bright",
+    "familyBlurb": "Airy, quiet, and effortless — for bright interiors and clean feeds.",
+    "familyColors": [
+      "#f4f0e8",
+      "#c9d8d2",
+      "#6f8c8b"
+    ],
+    "vibe": "clean",
+    "tags": [
+      "indoor",
+      "landscape",
+      "portrait",
+      "travel"
+    ],
+    "note": "Soft whites with room to breathe.",
+    "description": "Soft whites with room to breathe. Airy, quiet, and effortless — for bright interiors and clean feeds.",
+    "recommendedStrength": 0.85,
+    "swatches": [
+      "#f4f1e8",
+      "#c9d8d3",
+      "#6f8a8c"
+    ],
+    "featured": false,
+    "params": {
+      "exposure": 0.22,
+      "contrast": -0.13,
+      "highlights": -0.26,
+      "shadows": 0.32,
+      "temperature": -0.06,
+      "tint": 0,
+      "vibrance": 0.12,
+      "saturation": -0.04,
+      "fade": 0.1,
+      "grain": 0.02,
+      "vignette": 0
+    }
+  },
+  {
+    "id": "clean-morning-light",
+    "name": "Morning Light",
+    "family": "clean",
+    "familyName": "Clean & Bright",
+    "familyBlurb": "Airy, quiet, and effortless — for bright interiors and clean feeds.",
+    "familyColors": [
+      "#f4f0e8",
+      "#c9d8d2",
+      "#6f8c8b"
+    ],
+    "vibe": "clean",
+    "tags": [
+      "indoor",
+      "landscape",
+      "portrait",
+      "travel"
+    ],
+    "note": "A gentle warm start to the day.",
+    "description": "A gentle warm start to the day. Airy, quiet, and effortless — for bright interiors and clean feeds.",
+    "recommendedStrength": 0.85,
+    "swatches": [
+      "#f4f1e8",
+      "#c9d8d4",
+      "#6f868c"
+    ],
+    "featured": false,
+    "params": {
+      "exposure": 0.26,
+      "contrast": -0.05,
+      "highlights": -0.18,
+      "shadows": 0.36,
+      "temperature": 0.06,
+      "tint": 0,
+      "vibrance": 0.12,
+      "saturation": -0.04,
+      "fade": 0.04,
+      "grain": 0.02,
+      "vignette": 0
+    }
+  },
+  {
+    "id": "clean-cloud-nine",
+    "name": "Cloud Nine",
+    "family": "clean",
+    "familyName": "Clean & Bright",
+    "familyBlurb": "Airy, quiet, and effortless — for bright interiors and clean feeds.",
+    "familyColors": [
+      "#f4f0e8",
+      "#c9d8d2",
+      "#6f8c8b"
+    ],
+    "vibe": "clean",
+    "tags": [
+      "indoor",
+      "landscape",
+      "portrait",
+      "travel"
+    ],
+    "note": "Lifted and weightless.",
+    "description": "Lifted and weightless. Airy, quiet, and effortless — for bright interiors and clean feeds.",
+    "recommendedStrength": 0.89,
+    "swatches": [
+      "#f4f2e8",
+      "#c9d8d6",
+      "#6f838c"
+    ],
+    "featured": false,
+    "params": {
+      "exposure": 0.34,
+      "contrast": -0.15,
+      "highlights": -0.18,
+      "shadows": 0.32,
+      "temperature": -0.06,
+      "tint": 0,
+      "vibrance": 0.12,
+      "saturation": -0.04,
+      "fade": 0.04,
+      "grain": 0.02,
+      "vignette": 0.02
+    }
+  },
+  {
+    "id": "clean-pure",
+    "name": "Pure",
+    "family": "clean",
+    "familyName": "Clean & Bright",
+    "familyBlurb": "Airy, quiet, and effortless — for bright interiors and clean feeds.",
+    "familyColors": [
+      "#f4f0e8",
+      "#c9d8d2",
+      "#6f8c8b"
+    ],
+    "vibe": "clean",
+    "tags": [
+      "indoor",
+      "landscape",
+      "portrait",
+      "travel"
+    ],
+    "note": "Quiet color, nothing shouting.",
+    "description": "Quiet color, nothing shouting. Airy, quiet, and effortless — for bright interiors and clean feeds.",
+    "recommendedStrength": 0.83,
+    "swatches": [
+      "#f4f2e8",
+      "#c9d8d7",
+      "#6f7f8c"
+    ],
+    "featured": false,
+    "params": {
+      "exposure": 0.22,
+      "contrast": -0.05,
+      "highlights": -0.18,
+      "shadows": 0.32,
+      "temperature": -0.1,
+      "tint": 0,
+      "vibrance": 0.17,
+      "saturation": -0.1,
+      "fade": 0.04,
+      "grain": 0.02,
+      "vignette": 0
+    }
+  },
+  {
+    "id": "clean-daylight",
+    "name": "Daylight",
+    "family": "clean",
+    "familyName": "Clean & Bright",
+    "familyBlurb": "Airy, quiet, and effortless — for bright interiors and clean feeds.",
+    "familyColors": [
+      "#f4f0e8",
+      "#c9d8d2",
+      "#6f8c8b"
+    ],
+    "vibe": "clean",
+    "tags": [
+      "indoor",
+      "landscape",
+      "portrait",
+      "travel"
+    ],
+    "note": "Crisp, honest, everyday light.",
+    "description": "Crisp, honest, everyday light. Airy, quiet, and effortless — for bright interiors and clean feeds.",
+    "recommendedStrength": 0.85,
+    "swatches": [
+      "#f4f3e8",
+      "#c9d8d8",
+      "#6f7c8c"
+    ],
+    "featured": false,
+    "params": {
+      "exposure": 0.22,
+      "contrast": 0.01,
+      "highlights": -0.24,
+      "shadows": 0.32,
+      "temperature": -0.14,
+      "tint": 0,
+      "vibrance": 0.12,
+      "saturation": -0.04,
+      "fade": 0.04,
+      "grain": 0.02,
+      "vignette": 0
+    }
+  },
+  {
+    "id": "clean-cotton",
+    "name": "Cotton",
+    "family": "clean",
+    "familyName": "Clean & Bright",
+    "familyBlurb": "Airy, quiet, and effortless — for bright interiors and clean feeds.",
+    "familyColors": [
+      "#f4f0e8",
+      "#c9d8d2",
+      "#6f8c8b"
+    ],
+    "vibe": "clean",
+    "tags": [
+      "indoor",
+      "landscape",
+      "portrait",
+      "travel"
+    ],
+    "note": "A soft wash for busy scenes.",
+    "description": "A soft wash for busy scenes. Airy, quiet, and effortless — for bright interiors and clean feeds.",
+    "recommendedStrength": 0.89,
+    "swatches": [
+      "#f4f4e8",
+      "#c9d7d8",
+      "#6f798c"
+    ],
+    "featured": false,
+    "params": {
+      "exposure": 0.22,
+      "contrast": -0.12,
+      "highlights": -0.18,
+      "shadows": 0.32,
+      "temperature": -0.06,
+      "tint": 0,
+      "vibrance": 0.12,
+      "saturation": -0.04,
+      "fade": 0.14,
+      "grain": 0.06,
+      "vignette": 0
+    }
+  },
+  {
+    "id": "clean-soft-focus",
+    "name": "Soft Focus",
+    "family": "clean",
+    "familyName": "Clean & Bright",
+    "familyBlurb": "Airy, quiet, and effortless — for bright interiors and clean feeds.",
+    "familyColors": [
+      "#f4f0e8",
+      "#c9d8d2",
+      "#6f8c8b"
+    ],
+    "vibe": "clean",
+    "tags": [
+      "indoor",
+      "landscape",
+      "portrait",
+      "travel"
+    ],
+    "note": "Dreamy without losing the detail.",
+    "description": "Dreamy without losing the detail. Airy, quiet, and effortless — for bright interiors and clean feeds.",
+    "recommendedStrength": 0.85,
+    "swatches": [
+      "#f4f4e8",
+      "#c9d5d8",
+      "#6f758c"
+    ],
+    "featured": false,
+    "params": {
+      "exposure": 0.22,
+      "contrast": -0.17,
+      "highlights": -0.3,
+      "shadows": 0.32,
+      "temperature": -0.06,
+      "tint": 0,
+      "vibrance": 0.12,
+      "saturation": -0.04,
+      "fade": 0.12,
+      "grain": 0.02,
+      "vignette": 0
+    }
+  },
+  {
+    "id": "clean-sunroom",
+    "name": "Sunroom",
+    "family": "clean",
+    "familyName": "Clean & Bright",
+    "familyBlurb": "Airy, quiet, and effortless — for bright interiors and clean feeds.",
+    "familyColors": [
+      "#f4f0e8",
+      "#c9d8d2",
+      "#6f8c8b"
+    ],
+    "vibe": "clean",
+    "tags": [
+      "indoor",
+      "landscape",
+      "portrait",
+      "travel"
+    ],
+    "note": "Warm glass and afternoon quiet.",
+    "description": "Warm glass and afternoon quiet. Airy, quiet, and effortless — for bright interiors and clean feeds.",
+    "recommendedStrength": 0.83,
+    "swatches": [
+      "#f3f4e8",
+      "#c9d4d8",
+      "#6f728c"
+    ],
+    "featured": false,
+    "params": {
+      "exposure": 0.28,
+      "contrast": -0.05,
+      "highlights": -0.18,
+      "shadows": 0.37,
+      "temperature": 0.14,
+      "tint": 0,
+      "vibrance": 0.12,
+      "saturation": -0.04,
+      "fade": 0.04,
+      "grain": 0.02,
+      "vignette": 0
+    }
+  },
+  {
+    "id": "clean-clean-slate",
+    "name": "Clean Slate",
+    "family": "clean",
+    "familyName": "Clean & Bright",
+    "familyBlurb": "Airy, quiet, and effortless — for bright interiors and clean feeds.",
+    "familyColors": [
+      "#f4f0e8",
+      "#c9d8d2",
+      "#6f8c8b"
+    ],
+    "vibe": "clean",
+    "tags": [
+      "indoor",
+      "landscape",
+      "portrait",
+      "travel"
+    ],
+    "note": "Neutral tones for a tidy grid.",
+    "description": "Neutral tones for a tidy grid. Airy, quiet, and effortless — for bright interiors and clean feeds.",
+    "recommendedStrength": 0.89,
+    "swatches": [
+      "#f3f4e8",
+      "#c9d3d8",
+      "#6f6f8c"
+    ],
+    "featured": false,
+    "params": {
+      "exposure": 0.22,
+      "contrast": -0.01,
+      "highlights": -0.18,
+      "shadows": 0.32,
+      "temperature": -0.08,
+      "tint": 0,
+      "vibrance": 0.12,
+      "saturation": -0.14,
+      "fade": 0.04,
+      "grain": 0.02,
+      "vignette": 0
+    }
+  },
+  {
+    "id": "clean-open-sky",
+    "name": "Open Sky",
+    "family": "clean",
+    "familyName": "Clean & Bright",
+    "familyBlurb": "Airy, quiet, and effortless — for bright interiors and clean feeds.",
+    "familyColors": [
+      "#f4f0e8",
+      "#c9d8d2",
+      "#6f8c8b"
+    ],
+    "vibe": "clean",
+    "tags": [
+      "indoor",
+      "landscape",
+      "portrait",
+      "travel"
+    ],
+    "note": "Cool blue air, open horizons.",
+    "description": "Cool blue air, open horizons. Airy, quiet, and effortless — for bright interiors and clean feeds.",
+    "recommendedStrength": 0.85,
+    "swatches": [
+      "#f2f4e8",
+      "#c9d2d8",
+      "#736f8c"
+    ],
+    "featured": false,
+    "params": {
+      "exposure": 0.22,
+      "contrast": -0.05,
+      "highlights": -0.26,
+      "shadows": 0.32,
+      "temperature": -0.18,
+      "tint": 0,
+      "vibrance": 0.24,
+      "saturation": -0.04,
+      "fade": 0.04,
+      "grain": 0.02,
+      "vignette": 0
+    }
+  },
+  {
+    "id": "clean-ivory",
+    "name": "Ivory",
+    "family": "clean",
+    "familyName": "Clean & Bright",
+    "familyBlurb": "Airy, quiet, and effortless — for bright interiors and clean feeds.",
+    "familyColors": [
+      "#f4f0e8",
+      "#c9d8d2",
+      "#6f8c8b"
+    ],
+    "vibe": "clean",
+    "tags": [
+      "indoor",
+      "landscape",
+      "portrait",
+      "travel"
+    ],
+    "note": "Creamy highlights with a soft edge.",
+    "description": "Creamy highlights with a soft edge. Airy, quiet, and effortless — for bright interiors and clean feeds.",
+    "recommendedStrength": 0.85,
+    "swatches": [
+      "#f1f4e8",
+      "#c9d0d8",
+      "#766f8c"
+    ],
+    "featured": false,
+    "params": {
+      "exposure": 0.22,
+      "contrast": -0.05,
+      "highlights": -0.18,
+      "shadows": 0.32,
+      "temperature": 0.02,
+      "tint": 0,
+      "vibrance": 0.12,
+      "saturation": -0.04,
+      "fade": 0.1,
+      "grain": 0.05,
+      "vignette": 0
+    }
+  },
+  {
+    "id": "warm-golden-hour",
+    "name": "Golden Hour",
+    "family": "warm",
+    "familyName": "Warm & Golden",
+    "familyBlurb": "Golden-hour skin, honeyed highlights, and a little sun on everything.",
+    "familyColors": [
+      "#f5d9b4",
+      "#e58f4c",
+      "#8f4b2d"
+    ],
+    "vibe": "warm",
+    "tags": [
+      "portrait",
+      "food",
+      "indoor",
+      "travel",
+      "landscape"
+    ],
+    "note": "The last good light, bottled.",
+    "description": "The last good light, bottled. Golden-hour skin, honeyed highlights, and a little sun on everything.",
+    "recommendedStrength": 0.92,
+    "swatches": [
+      "#f5d9b4",
+      "#e58f4c",
+      "#8f4b2d"
+    ],
+    "featured": true,
+    "params": {
+      "exposure": 0.12,
+      "contrast": 0.05,
+      "highlights": -0.17,
+      "shadows": 0.26,
+      "temperature": 0.42,
+      "tint": 0.04,
+      "vibrance": 0.2,
+      "saturation": 0.04,
+      "fade": 0.05,
+      "grain": 0.1,
+      "vignette": 0.06
+    }
+  },
+  {
+    "id": "warm-honey",
+    "name": "Honey",
+    "family": "warm",
+    "familyName": "Warm & Golden",
+    "familyBlurb": "Golden-hour skin, honeyed highlights, and a little sun on everything.",
+    "familyColors": [
+      "#f5d9b4",
+      "#e58f4c",
+      "#8f4b2d"
+    ],
+    "vibe": "warm",
+    "tags": [
+      "portrait",
+      "food",
+      "indoor",
+      "travel",
+      "landscape"
+    ],
+    "note": "Sweet, thick light.",
+    "description": "Sweet, thick light. Golden-hour skin, honeyed highlights, and a little sun on everything.",
+    "recommendedStrength": 0.9,
+    "swatches": [
+      "#f5dcb4",
+      "#e59c4c",
+      "#8f562d"
+    ],
+    "featured": false,
+    "params": {
+      "exposure": 0.17,
+      "contrast": 0.05,
+      "highlights": -0.12,
+      "shadows": 0.2,
+      "temperature": 0.56,
+      "tint": 0.04,
+      "vibrance": 0.2,
+      "saturation": 0.04,
+      "fade": 0.09,
+      "grain": 0.05,
+      "vignette": 0.06
+    }
+  },
+  {
+    "id": "warm-amber",
+    "name": "Amber",
+    "family": "warm",
+    "familyName": "Warm & Golden",
+    "familyBlurb": "Golden-hour skin, honeyed highlights, and a little sun on everything.",
+    "familyColors": [
+      "#f5d9b4",
+      "#e58f4c",
+      "#8f4b2d"
+    ],
+    "vibe": "warm",
+    "tags": [
+      "portrait",
+      "food",
+      "indoor",
+      "travel",
+      "landscape"
+    ],
+    "note": "Deep, glowing color.",
+    "description": "Deep, glowing color. Golden-hour skin, honeyed highlights, and a little sun on everything.",
+    "recommendedStrength": 0.9,
+    "swatches": [
+      "#f5e0b4",
+      "#e5a84c",
+      "#8f622d"
+    ],
+    "featured": false,
+    "params": {
+      "exposure": 0.12,
+      "contrast": 0.13,
+      "highlights": -0.12,
+      "shadows": 0.2,
+      "temperature": 0.5,
+      "tint": 0.04,
+      "vibrance": 0.2,
+      "saturation": 0.09,
+      "fade": 0.05,
+      "grain": 0.05,
+      "vignette": 0.06
+    }
+  },
+  {
+    "id": "warm-peach-fizz",
+    "name": "Peach Fizz",
+    "family": "warm",
+    "familyName": "Warm & Golden",
+    "familyBlurb": "Golden-hour skin, honeyed highlights, and a little sun on everything.",
+    "familyColors": [
+      "#f5d9b4",
+      "#e58f4c",
+      "#8f4b2d"
+    ],
+    "vibe": "warm",
+    "tags": [
+      "portrait",
+      "food",
+      "indoor",
+      "travel",
+      "landscape"
+    ],
+    "note": "Playful and flushed.",
+    "description": "Playful and flushed. Golden-hour skin, honeyed highlights, and a little sun on everything.",
+    "recommendedStrength": 0.94,
+    "swatches": [
+      "#f5e3b4",
+      "#e5b54c",
+      "#8f6d2d"
+    ],
+    "featured": false,
+    "params": {
+      "exposure": 0.12,
+      "contrast": 0.05,
+      "highlights": -0.12,
+      "shadows": 0.2,
+      "temperature": 0.47,
+      "tint": 0.12,
+      "vibrance": 0.28,
+      "saturation": 0.04,
+      "fade": 0.05,
+      "grain": 0.05,
+      "vignette": 0.06
+    }
+  },
+  {
+    "id": "warm-sunkissed",
+    "name": "Sunkissed",
+    "family": "warm",
+    "familyName": "Warm & Golden",
+    "familyBlurb": "Golden-hour skin, honeyed highlights, and a little sun on everything.",
+    "familyColors": [
+      "#f5d9b4",
+      "#e58f4c",
+      "#8f4b2d"
+    ],
+    "vibe": "warm",
+    "tags": [
+      "portrait",
+      "food",
+      "indoor",
+      "travel",
+      "landscape"
+    ],
+    "note": "Like you just came back from the beach.",
+    "description": "Like you just came back from the beach. Golden-hour skin, honeyed highlights, and a little sun on everything.",
+    "recommendedStrength": 0.88,
+    "swatches": [
+      "#f5e6b4",
+      "#e5c24c",
+      "#8f792d"
+    ],
+    "featured": false,
+    "params": {
+      "exposure": 0.22,
+      "contrast": 0.05,
+      "highlights": -0.2,
+      "shadows": 0.2,
+      "temperature": 0.42,
+      "tint": 0.04,
+      "vibrance": 0.3,
+      "saturation": 0.04,
+      "fade": 0.05,
+      "grain": 0.05,
+      "vignette": 0.06
+    }
+  },
+  {
+    "id": "warm-caramel",
+    "name": "Caramel",
+    "family": "warm",
+    "familyName": "Warm & Golden",
+    "familyBlurb": "Golden-hour skin, honeyed highlights, and a little sun on everything.",
+    "familyColors": [
+      "#f5d9b4",
+      "#e58f4c",
+      "#8f4b2d"
+    ],
+    "vibe": "warm",
+    "tags": [
+      "portrait",
+      "food",
+      "indoor",
+      "travel",
+      "landscape"
+    ],
+    "note": "Soft, rich, and slow.",
+    "description": "Soft, rich, and slow. Golden-hour skin, honeyed highlights, and a little sun on everything.",
+    "recommendedStrength": 0.9,
+    "swatches": [
+      "#f5e9b4",
+      "#e5cf4c",
+      "#8f842d"
+    ],
+    "featured": false,
+    "params": {
+      "exposure": 0.12,
+      "contrast": 0.05,
+      "highlights": -0.12,
+      "shadows": 0.26,
+      "temperature": 0.48,
+      "tint": 0.04,
+      "vibrance": 0.2,
+      "saturation": 0.04,
+      "fade": 0.13,
+      "grain": 0.05,
+      "vignette": 0.06
+    }
+  },
+  {
+    "id": "warm-candlelight",
+    "name": "Candlelight",
+    "family": "warm",
+    "familyName": "Warm & Golden",
+    "familyBlurb": "Golden-hour skin, honeyed highlights, and a little sun on everything.",
+    "familyColors": [
+      "#f5d9b4",
+      "#e58f4c",
+      "#8f4b2d"
+    ],
+    "vibe": "warm",
+    "tags": [
+      "portrait",
+      "food",
+      "indoor",
+      "travel",
+      "landscape"
+    ],
+    "note": "For low light and late dinners.",
+    "description": "For low light and late dinners. Golden-hour skin, honeyed highlights, and a little sun on everything.",
+    "recommendedStrength": 0.94,
+    "swatches": [
+      "#f5edb4",
+      "#e5db4c",
+      "#8e8f2d"
+    ],
+    "featured": false,
+    "params": {
+      "exposure": 0.06,
+      "contrast": 0.05,
+      "highlights": -0.12,
+      "shadows": 0.2,
+      "temperature": 0.58,
+      "tint": 0.04,
+      "vibrance": 0.2,
+      "saturation": 0.04,
+      "fade": 0.05,
+      "grain": 0.13,
+      "vignette": 0.16
+    }
+  },
+  {
+    "id": "warm-terracotta",
+    "name": "Terracotta",
+    "family": "warm",
+    "familyName": "Warm & Golden",
+    "familyBlurb": "Golden-hour skin, honeyed highlights, and a little sun on everything.",
+    "familyColors": [
+      "#f5d9b4",
+      "#e58f4c",
+      "#8f4b2d"
+    ],
+    "vibe": "warm",
+    "tags": [
+      "portrait",
+      "food",
+      "indoor",
+      "travel",
+      "landscape"
+    ],
+    "note": "Sun-baked earth tones.",
+    "description": "Sun-baked earth tones. Golden-hour skin, honeyed highlights, and a little sun on everything.",
+    "recommendedStrength": 0.9,
+    "swatches": [
+      "#f5f0b4",
+      "#e2e54c",
+      "#838f2d"
+    ],
+    "featured": false,
+    "params": {
+      "exposure": 0.12,
+      "contrast": 0.13,
+      "highlights": -0.12,
+      "shadows": 0.2,
+      "temperature": 0.42,
+      "tint": 0.04,
+      "vibrance": 0.2,
+      "saturation": 0.1,
+      "fade": 0.07,
+      "grain": 0.05,
+      "vignette": 0.06
+    }
+  },
+  {
+    "id": "warm-apricot",
+    "name": "Apricot",
+    "family": "warm",
+    "familyName": "Warm & Golden",
+    "familyBlurb": "Golden-hour skin, honeyed highlights, and a little sun on everything.",
+    "familyColors": [
+      "#f5d9b4",
+      "#e58f4c",
+      "#8f4b2d"
+    ],
+    "vibe": "warm",
+    "tags": [
+      "portrait",
+      "food",
+      "indoor",
+      "travel",
+      "landscape"
+    ],
+    "note": "Bright, fruity warmth.",
+    "description": "Bright, fruity warmth. Golden-hour skin, honeyed highlights, and a little sun on everything.",
+    "recommendedStrength": 0.88,
+    "swatches": [
+      "#f5f3b4",
+      "#d5e54c",
+      "#788f2d"
+    ],
+    "featured": false,
+    "params": {
+      "exposure": 0.12,
+      "contrast": 0.05,
+      "highlights": -0.12,
+      "shadows": 0.2,
+      "temperature": 0.5,
+      "tint": 0.1,
+      "vibrance": 0.32,
+      "saturation": 0.04,
+      "fade": 0.05,
+      "grain": 0.05,
+      "vignette": 0.06
+    }
+  },
+  {
+    "id": "warm-summer-skin",
+    "name": "Summer Skin",
+    "family": "warm",
+    "familyName": "Warm & Golden",
+    "familyBlurb": "Golden-hour skin, honeyed highlights, and a little sun on everything.",
+    "familyColors": [
+      "#f5d9b4",
+      "#e58f4c",
+      "#8f4b2d"
+    ],
+    "vibe": "warm",
+    "tags": [
+      "portrait",
+      "food",
+      "indoor",
+      "travel",
+      "landscape"
+    ],
+    "note": "Kinder to skin, generous with glow.",
+    "description": "Kinder to skin, generous with glow. Golden-hour skin, honeyed highlights, and a little sun on everything.",
+    "recommendedStrength": 0.94,
+    "swatches": [
+      "#f4f5b4",
+      "#c8e54c",
+      "#6c8f2d"
+    ],
+    "featured": false,
+    "params": {
+      "exposure": 0.18,
+      "contrast": 0.05,
+      "highlights": -0.22,
+      "shadows": 0.2,
+      "temperature": 0.42,
+      "tint": 0.04,
+      "vibrance": 0.28,
+      "saturation": 0.01,
+      "fade": 0.05,
+      "grain": 0.05,
+      "vignette": 0.06
+    }
+  },
+  {
+    "id": "warm-brass",
+    "name": "Brass",
+    "family": "warm",
+    "familyName": "Warm & Golden",
+    "familyBlurb": "Golden-hour skin, honeyed highlights, and a little sun on everything.",
+    "familyColors": [
+      "#f5d9b4",
+      "#e58f4c",
+      "#8f4b2d"
+    ],
+    "vibe": "warm",
+    "tags": [
+      "portrait",
+      "food",
+      "indoor",
+      "travel",
+      "landscape"
+    ],
+    "note": "Polished, vintage-metal warmth.",
+    "description": "Polished, vintage-metal warmth. Golden-hour skin, honeyed highlights, and a little sun on everything.",
+    "recommendedStrength": 0.9,
+    "swatches": [
+      "#f1f5b4",
+      "#bce54c",
+      "#618f2d"
+    ],
+    "featured": false,
+    "params": {
+      "exposure": 0.12,
+      "contrast": 0.15,
+      "highlights": -0.12,
+      "shadows": 0.2,
+      "temperature": 0.44,
+      "tint": 0.04,
+      "vibrance": 0.2,
+      "saturation": 0.08,
+      "fade": 0.05,
+      "grain": 0.05,
+      "vignette": 0.06
+    }
+  },
+  {
+    "id": "warm-chai",
+    "name": "Chai",
+    "family": "warm",
+    "familyName": "Warm & Golden",
+    "familyBlurb": "Golden-hour skin, honeyed highlights, and a little sun on everything.",
+    "familyColors": [
+      "#f5d9b4",
+      "#e58f4c",
+      "#8f4b2d"
+    ],
+    "vibe": "warm",
+    "tags": [
+      "portrait",
+      "food",
+      "indoor",
+      "travel",
+      "landscape"
+    ],
+    "note": "Spiced, milky, slow afternoon.",
+    "description": "Spiced, milky, slow afternoon. Golden-hour skin, honeyed highlights, and a little sun on everything.",
+    "recommendedStrength": 0.9,
+    "swatches": [
+      "#edf5b4",
+      "#afe54c",
+      "#558f2d"
+    ],
+    "featured": false,
+    "params": {
+      "exposure": 0.12,
+      "contrast": 0.01,
+      "highlights": -0.12,
+      "shadows": 0.2,
+      "temperature": 0.48,
+      "tint": 0.04,
+      "vibrance": 0.2,
+      "saturation": 0.04,
+      "fade": 0.15,
+      "grain": 0.15,
+      "vignette": 0.06
+    }
+  },
+  {
+    "id": "film-warm-grain",
+    "name": "Warm Grain",
+    "family": "film",
+    "familyName": "Film & Grain",
+    "familyBlurb": "Faded blacks, soft color, and enough grain to feel like a memory.",
+    "familyColors": [
+      "#d8c8a8",
+      "#b68a5b",
+      "#4d6459"
+    ],
+    "vibe": "film",
+    "tags": [
+      "portrait",
+      "travel",
+      "landscape",
+      "indoor",
+      "food"
+    ],
+    "note": "A wearable everyday film look.",
+    "description": "A wearable everyday film look. Faded blacks, soft color, and enough grain to feel like a memory.",
+    "recommendedStrength": 0.9,
+    "swatches": [
+      "#d8c8a8",
+      "#b68a5b",
+      "#4d6459"
+    ],
+    "featured": true,
+    "params": {
+      "exposure": 0,
+      "contrast": -0.05,
+      "highlights": -0.18,
+      "shadows": 0.16,
+      "temperature": 0.28,
+      "tint": 0.02,
+      "vibrance": 0.08,
+      "saturation": -0.1,
+      "fade": 0.28,
+      "grain": 0.34,
+      "vignette": 0.16
+    }
+  },
+  {
+    "id": "film-color-negative",
+    "name": "Color Negative",
+    "family": "film",
+    "familyName": "Film & Grain",
+    "familyBlurb": "Faded blacks, soft color, and enough grain to feel like a memory.",
+    "familyColors": [
+      "#d8c8a8",
+      "#b68a5b",
+      "#4d6459"
+    ],
+    "vibe": "film",
+    "tags": [
+      "portrait",
+      "travel",
+      "landscape",
+      "indoor",
+      "food"
+    ],
+    "note": "Rounded contrast, honest color.",
+    "description": "Rounded contrast, honest color. Faded blacks, soft color, and enough grain to feel like a memory.",
+    "recommendedStrength": 0.88,
+    "swatches": [
+      "#d8caa8",
+      "#b6925b",
+      "#4d645c"
+    ],
+    "featured": false,
+    "params": {
+      "exposure": 0,
+      "contrast": 0.01,
+      "highlights": -0.18,
+      "shadows": 0.16,
+      "temperature": 0.16,
+      "tint": 0.02,
+      "vibrance": 0.08,
+      "saturation": -0.04,
+      "fade": 0.18,
+      "grain": 0.28,
+      "vignette": 0.16
+    }
+  },
+  {
+    "id": "film-daylight-film",
+    "name": "Daylight Film",
+    "family": "film",
+    "familyName": "Film & Grain",
+    "familyBlurb": "Faded blacks, soft color, and enough grain to feel like a memory.",
+    "familyColors": [
+      "#d8c8a8",
+      "#b68a5b",
+      "#4d6459"
+    ],
+    "vibe": "film",
+    "tags": [
+      "portrait",
+      "travel",
+      "landscape",
+      "indoor",
+      "food"
+    ],
+    "note": "Made for 2 p.m. and nowhere to be.",
+    "description": "Made for 2 p.m. and nowhere to be. Faded blacks, soft color, and enough grain to feel like a memory.",
+    "recommendedStrength": 0.88,
+    "swatches": [
+      "#d8cda8",
+      "#b6995b",
+      "#4d645e"
+    ],
+    "featured": false,
+    "params": {
+      "exposure": 0.06,
+      "contrast": -0.05,
+      "highlights": -0.18,
+      "shadows": 0.16,
+      "temperature": 0.2,
+      "tint": 0.02,
+      "vibrance": 0.08,
+      "saturation": -0.1,
+      "fade": 0.22,
+      "grain": 0.32,
+      "vignette": 0.16
+    }
+  },
+  {
+    "id": "film-cinestill-glow",
+    "name": "Cinestill Glow",
+    "family": "film",
+    "familyName": "Film & Grain",
+    "familyBlurb": "Faded blacks, soft color, and enough grain to feel like a memory.",
+    "familyColors": [
+      "#d8c8a8",
+      "#b68a5b",
+      "#4d6459"
+    ],
+    "vibe": "film",
+    "tags": [
+      "portrait",
+      "travel",
+      "landscape",
+      "indoor",
+      "food"
+    ],
+    "note": "Halation-ish glow around the bright bits.",
+    "description": "Halation-ish glow around the bright bits. Faded blacks, soft color, and enough grain to feel like a memory.",
+    "recommendedStrength": 0.92,
+    "swatches": [
+      "#d8cfa8",
+      "#b6a15b",
+      "#4d6461"
+    ],
+    "featured": false,
+    "params": {
+      "exposure": 0,
+      "contrast": -0.01,
+      "highlights": -0.1,
+      "shadows": 0.16,
+      "temperature": 0.22,
+      "tint": 0.02,
+      "vibrance": 0.08,
+      "saturation": -0.1,
+      "fade": 0.22,
+      "grain": 0.34,
+      "vignette": 0.16
+    }
+  },
+  {
+    "id": "film-faded-print",
+    "name": "Faded Print",
+    "family": "film",
+    "familyName": "Film & Grain",
+    "familyBlurb": "Faded blacks, soft color, and enough grain to feel like a memory.",
+    "familyColors": [
+      "#d8c8a8",
+      "#b68a5b",
+      "#4d6459"
+    ],
+    "vibe": "film",
+    "tags": [
+      "portrait",
+      "travel",
+      "landscape",
+      "indoor",
+      "food"
+    ],
+    "note": "Straight from the bottom of a drawer.",
+    "description": "Straight from the bottom of a drawer. Faded blacks, soft color, and enough grain to feel like a memory.",
+    "recommendedStrength": 0.86,
+    "swatches": [
+      "#d8d2a8",
+      "#b6a85b",
+      "#4d6464"
+    ],
+    "featured": false,
+    "params": {
+      "exposure": 0,
+      "contrast": -0.13,
+      "highlights": -0.18,
+      "shadows": 0.16,
+      "temperature": 0.16,
+      "tint": 0.02,
+      "vibrance": 0.08,
+      "saturation": -0.16,
+      "fade": 0.34,
+      "grain": 0.28,
+      "vignette": 0.16
+    }
+  },
+  {
+    "id": "film-soft-negative",
+    "name": "Soft Negative",
+    "family": "film",
+    "familyName": "Film & Grain",
+    "familyBlurb": "Faded blacks, soft color, and enough grain to feel like a memory.",
+    "familyColors": [
+      "#d8c8a8",
+      "#b68a5b",
+      "#4d6459"
+    ],
+    "vibe": "film",
+    "tags": [
+      "portrait",
+      "travel",
+      "landscape",
+      "indoor",
+      "food"
+    ],
+    "note": "Low-drama, easy to love.",
+    "description": "Low-drama, easy to love. Faded blacks, soft color, and enough grain to feel like a memory.",
+    "recommendedStrength": 0.88,
+    "swatches": [
+      "#d8d4a8",
+      "#b6b05b",
+      "#4d6264"
+    ],
+    "featured": false,
+    "params": {
+      "exposure": 0,
+      "contrast": -0.15,
+      "highlights": -0.18,
+      "shadows": 0.16,
+      "temperature": 0.16,
+      "tint": 0.02,
+      "vibrance": 0.08,
+      "saturation": -0.1,
+      "fade": 0.3,
+      "grain": 0.32,
+      "vignette": 0.16
+    }
+  },
+  {
+    "id": "film-35mm",
+    "name": "35mm",
+    "family": "film",
+    "familyName": "Film & Grain",
+    "familyBlurb": "Faded blacks, soft color, and enough grain to feel like a memory.",
+    "familyColors": [
+      "#d8c8a8",
+      "#b68a5b",
+      "#4d6459"
+    ],
+    "vibe": "film",
+    "tags": [
+      "portrait",
+      "travel",
+      "landscape",
+      "indoor",
+      "food"
+    ],
+    "note": "A little imperfect, on purpose.",
+    "description": "A little imperfect, on purpose. Faded blacks, soft color, and enough grain to feel like a memory.",
+    "recommendedStrength": 0.92,
+    "swatches": [
+      "#d8d6a8",
+      "#b5b65b",
+      "#4d5f64"
+    ],
+    "featured": false,
+    "params": {
+      "exposure": 0,
+      "contrast": 0.03,
+      "highlights": -0.18,
+      "shadows": 0.16,
+      "temperature": 0.16,
+      "tint": 0.02,
+      "vibrance": 0.08,
+      "saturation": -0.1,
+      "fade": 0.22,
+      "grain": 0.38,
+      "vignette": 0.22
+    }
+  },
+  {
+    "id": "film-matte-film",
+    "name": "Matte Film",
+    "family": "film",
+    "familyName": "Film & Grain",
+    "familyBlurb": "Faded blacks, soft color, and enough grain to feel like a memory.",
+    "familyColors": [
+      "#d8c8a8",
+      "#b68a5b",
+      "#4d6459"
+    ],
+    "vibe": "film",
+    "tags": [
+      "portrait",
+      "travel",
+      "landscape",
+      "indoor",
+      "food"
+    ],
+    "note": "Flat blacks with a soft finish.",
+    "description": "Flat blacks with a soft finish. Faded blacks, soft color, and enough grain to feel like a memory.",
+    "recommendedStrength": 0.88,
+    "swatches": [
+      "#d7d8a8",
+      "#adb65b",
+      "#4d5c64"
+    ],
+    "featured": false,
+    "params": {
+      "exposure": 0,
+      "contrast": -0.17,
+      "highlights": -0.18,
+      "shadows": 0.22,
+      "temperature": 0.16,
+      "tint": 0.02,
+      "vibrance": 0.08,
+      "saturation": -0.1,
+      "fade": 0.36,
+      "grain": 0.28,
+      "vignette": 0.16
+    }
+  },
+  {
+    "id": "film-expired",
+    "name": "Expired",
+    "family": "film",
+    "familyName": "Film & Grain",
+    "familyBlurb": "Faded blacks, soft color, and enough grain to feel like a memory.",
+    "familyColors": [
+      "#d8c8a8",
+      "#b68a5b",
+      "#4d6459"
+    ],
+    "vibe": "film",
+    "tags": [
+      "portrait",
+      "travel",
+      "landscape",
+      "indoor",
+      "food"
+    ],
+    "note": "Slightly off, in the nicest way.",
+    "description": "Slightly off, in the nicest way. Faded blacks, soft color, and enough grain to feel like a memory.",
+    "recommendedStrength": 0.86,
+    "swatches": [
+      "#d5d8a8",
+      "#a5b65b",
+      "#4d5a64"
+    ],
+    "featured": false,
+    "params": {
+      "exposure": 0,
+      "contrast": -0.05,
+      "highlights": -0.18,
+      "shadows": 0.16,
+      "temperature": 0.08,
+      "tint": 0.1,
+      "vibrance": 0.08,
+      "saturation": -0.06,
+      "fade": 0.3,
+      "grain": 0.28,
+      "vignette": 0.16
+    }
+  },
+  {
+    "id": "film-green-shift",
+    "name": "Green Shift",
+    "family": "film",
+    "familyName": "Film & Grain",
+    "familyBlurb": "Faded blacks, soft color, and enough grain to feel like a memory.",
+    "familyColors": [
+      "#d8c8a8",
+      "#b68a5b",
+      "#4d6459"
+    ],
+    "vibe": "film",
+    "tags": [
+      "portrait",
+      "travel",
+      "landscape",
+      "indoor",
+      "food"
+    ],
+    "note": "Cool, mossy shadows.",
+    "description": "Cool, mossy shadows. Faded blacks, soft color, and enough grain to feel like a memory.",
+    "recommendedStrength": 0.92,
+    "swatches": [
+      "#d2d8a8",
+      "#9eb65b",
+      "#4d5764"
+    ],
+    "featured": false,
+    "params": {
+      "exposure": 0,
+      "contrast": -0.05,
+      "highlights": -0.18,
+      "shadows": 0.16,
+      "temperature": 0.1,
+      "tint": -0.04,
+      "vibrance": 0.08,
+      "saturation": -0.1,
+      "fade": 0.22,
+      "grain": 0.34,
+      "vignette": 0.16
+    }
+  },
+  {
+    "id": "film-sunday-roll",
+    "name": "Sunday Roll",
+    "family": "film",
+    "familyName": "Film & Grain",
+    "familyBlurb": "Faded blacks, soft color, and enough grain to feel like a memory.",
+    "familyColors": [
+      "#d8c8a8",
+      "#b68a5b",
+      "#4d6459"
+    ],
+    "vibe": "film",
+    "tags": [
+      "portrait",
+      "travel",
+      "landscape",
+      "indoor",
+      "food"
+    ],
+    "note": "Lazy afternoon color.",
+    "description": "Lazy afternoon color. Faded blacks, soft color, and enough grain to feel like a memory.",
+    "recommendedStrength": 0.88,
+    "swatches": [
+      "#d0d8a8",
+      "#96b65b",
+      "#4d5464"
+    ],
+    "featured": false,
+    "params": {
+      "exposure": 0.08,
+      "contrast": -0.05,
+      "highlights": -0.18,
+      "shadows": 0.16,
+      "temperature": 0.26,
+      "tint": 0.02,
+      "vibrance": 0.08,
+      "saturation": -0.1,
+      "fade": 0.27,
+      "grain": 0.28,
+      "vignette": 0.16
+    }
+  },
+  {
+    "id": "film-grainy-portrait",
+    "name": "Grainy Portrait",
+    "family": "film",
+    "familyName": "Film & Grain",
+    "familyBlurb": "Faded blacks, soft color, and enough grain to feel like a memory.",
+    "familyColors": [
+      "#d8c8a8",
+      "#b68a5b",
+      "#4d6459"
+    ],
+    "vibe": "film",
+    "tags": [
+      "portrait",
+      "travel",
+      "landscape",
+      "indoor",
+      "food"
+    ],
+    "note": "Texture that flatters faces.",
+    "description": "Texture that flatters faces. Faded blacks, soft color, and enough grain to feel like a memory.",
+    "recommendedStrength": 0.88,
+    "swatches": [
+      "#ced8a8",
+      "#8fb65b",
+      "#4d5164"
+    ],
+    "featured": false,
+    "params": {
+      "exposure": 0,
+      "contrast": 0.01,
+      "highlights": -0.18,
+      "shadows": 0.16,
+      "temperature": 0.16,
+      "tint": 0.02,
+      "vibrance": 0.08,
+      "saturation": -0.14,
+      "fade": 0.22,
+      "grain": 0.4,
+      "vignette": 0.26
+    }
+  },
+  {
+    "id": "moody-cinematic",
+    "name": "Cinematic",
+    "family": "moody",
+    "familyName": "Moody & Cinematic",
+    "familyBlurb": "Deep shadows, restrained color, and a story in every frame.",
+    "familyColors": [
+      "#20343a",
+      "#2d5f64",
+      "#c46a3a"
+    ],
+    "vibe": "moody",
+    "tags": [
+      "night",
+      "portrait",
+      "travel",
+      "landscape",
+      "indoor"
+    ],
+    "note": "Widescreen drama for a square feed.",
+    "description": "Widescreen drama for a square feed. Deep shadows, restrained color, and a story in every frame.",
+    "recommendedStrength": 0.88,
+    "swatches": [
+      "#20343a",
+      "#2d5f64",
+      "#c46a3a"
+    ],
+    "featured": true,
+    "params": {
+      "exposure": -0.22,
+      "contrast": 0.34,
+      "highlights": -0.24,
+      "shadows": -0.12,
+      "temperature": -0.14,
+      "tint": 0.02,
+      "vibrance": 0.16,
+      "saturation": -0.08,
+      "fade": 0.08,
+      "grain": 0.22,
+      "vignette": 0.4
+    }
+  },
+  {
+    "id": "moody-noir",
+    "name": "Noir",
+    "family": "moody",
+    "familyName": "Moody & Cinematic",
+    "familyBlurb": "Deep shadows, restrained color, and a story in every frame.",
+    "familyColors": [
+      "#20343a",
+      "#2d5f64",
+      "#c46a3a"
+    ],
+    "vibe": "moody",
+    "tags": [
+      "night",
+      "portrait",
+      "travel",
+      "landscape",
+      "indoor"
+    ],
+    "note": "Hard light, soft feelings.",
+    "description": "Hard light, soft feelings. Deep shadows, restrained color, and a story in every frame.",
+    "recommendedStrength": 0.86,
+    "swatches": [
+      "#20333a",
+      "#2d5a64",
+      "#c47a3a"
+    ],
+    "featured": false,
+    "params": {
+      "exposure": -0.22,
+      "contrast": 0.38,
+      "highlights": -0.24,
+      "shadows": -0.12,
+      "temperature": -0.2,
+      "tint": 0.02,
+      "vibrance": 0.16,
+      "saturation": -0.28,
+      "fade": 0.08,
+      "grain": 0.18,
+      "vignette": 0.34
+    }
+  },
+  {
+    "id": "moody-storm",
+    "name": "Storm",
+    "family": "moody",
+    "familyName": "Moody & Cinematic",
+    "familyBlurb": "Deep shadows, restrained color, and a story in every frame.",
+    "familyColors": [
+      "#20343a",
+      "#2d5f64",
+      "#c46a3a"
+    ],
+    "vibe": "moody",
+    "tags": [
+      "night",
+      "portrait",
+      "travel",
+      "landscape",
+      "indoor"
+    ],
+    "note": "Heavy skies, clean lines.",
+    "description": "Heavy skies, clean lines. Deep shadows, restrained color, and a story in every frame.",
+    "recommendedStrength": 0.86,
+    "swatches": [
+      "#20313a",
+      "#2d5664",
+      "#c48a3a"
+    ],
+    "featured": false,
+    "params": {
+      "exposure": -0.22,
+      "contrast": 0.32,
+      "highlights": -0.24,
+      "shadows": -0.12,
+      "temperature": -0.26,
+      "tint": 0.02,
+      "vibrance": 0.16,
+      "saturation": -0.08,
+      "fade": 0.08,
+      "grain": 0.24,
+      "vignette": 0.34
+    }
+  },
+  {
+    "id": "moody-midnight",
+    "name": "Midnight",
+    "family": "moody",
+    "familyName": "Moody & Cinematic",
+    "familyBlurb": "Deep shadows, restrained color, and a story in every frame.",
+    "familyColors": [
+      "#20343a",
+      "#2d5f64",
+      "#c46a3a"
+    ],
+    "vibe": "moody",
+    "tags": [
+      "night",
+      "portrait",
+      "travel",
+      "landscape",
+      "indoor"
+    ],
+    "note": "After-hours blue.",
+    "description": "After-hours blue. Deep shadows, restrained color, and a story in every frame.",
+    "recommendedStrength": 0.9,
+    "swatches": [
+      "#20303a",
+      "#2d5164",
+      "#c49a3a"
+    ],
+    "featured": false,
+    "params": {
+      "exposure": -0.32,
+      "contrast": 0.26,
+      "highlights": -0.24,
+      "shadows": -0.12,
+      "temperature": -0.2,
+      "tint": 0.02,
+      "vibrance": 0.16,
+      "saturation": -0.08,
+      "fade": 0.08,
+      "grain": 0.18,
+      "vignette": 0.42
+    }
+  },
+  {
+    "id": "moody-moody-blue",
+    "name": "Moody Blue",
+    "family": "moody",
+    "familyName": "Moody & Cinematic",
+    "familyBlurb": "Deep shadows, restrained color, and a story in every frame.",
+    "familyColors": [
+      "#20343a",
+      "#2d5f64",
+      "#c46a3a"
+    ],
+    "vibe": "moody",
+    "tags": [
+      "night",
+      "portrait",
+      "travel",
+      "landscape",
+      "indoor"
+    ],
+    "note": "Cool, quiet, composed.",
+    "description": "Cool, quiet, composed. Deep shadows, restrained color, and a story in every frame.",
+    "recommendedStrength": 0.84,
+    "swatches": [
+      "#202f3a",
+      "#2d4d64",
+      "#c4aa3a"
+    ],
+    "featured": false,
+    "params": {
+      "exposure": -0.22,
+      "contrast": 0.26,
+      "highlights": -0.28,
+      "shadows": -0.12,
+      "temperature": -0.14,
+      "tint": -0.02,
+      "vibrance": 0.16,
+      "saturation": -0.04,
+      "fade": 0.08,
+      "grain": 0.18,
+      "vignette": 0.34
+    }
+  },
+  {
+    "id": "moody-shadow-play",
+    "name": "Shadow Play",
+    "family": "moody",
+    "familyName": "Moody & Cinematic",
+    "familyBlurb": "Deep shadows, restrained color, and a story in every frame.",
+    "familyColors": [
+      "#20343a",
+      "#2d5f64",
+      "#c46a3a"
+    ],
+    "vibe": "moody",
+    "tags": [
+      "night",
+      "portrait",
+      "travel",
+      "landscape",
+      "indoor"
+    ],
+    "note": "Let the dark do the talking.",
+    "description": "Let the dark do the talking. Deep shadows, restrained color, and a story in every frame.",
+    "recommendedStrength": 0.86,
+    "swatches": [
+      "#202e3a",
+      "#2d4864",
+      "#c4ba3a"
+    ],
+    "featured": false,
+    "params": {
+      "exposure": -0.22,
+      "contrast": 0.36,
+      "highlights": -0.24,
+      "shadows": -0.22,
+      "temperature": -0.14,
+      "tint": 0.02,
+      "vibrance": 0.16,
+      "saturation": -0.08,
+      "fade": 0.08,
+      "grain": 0.18,
+      "vignette": 0.4
+    }
+  },
+  {
+    "id": "moody-teal-and-ember",
+    "name": "Teal & Ember",
+    "family": "moody",
+    "familyName": "Moody & Cinematic",
+    "familyBlurb": "Deep shadows, restrained color, and a story in every frame.",
+    "familyColors": [
+      "#20343a",
+      "#2d5f64",
+      "#c46a3a"
+    ],
+    "vibe": "moody",
+    "tags": [
+      "night",
+      "portrait",
+      "travel",
+      "landscape",
+      "indoor"
+    ],
+    "note": "Warm skin against cool shadow.",
+    "description": "Warm skin against cool shadow. Deep shadows, restrained color, and a story in every frame.",
+    "recommendedStrength": 0.9,
+    "swatches": [
+      "#202c3a",
+      "#2d4364",
+      "#bdc43a"
+    ],
+    "featured": false,
+    "params": {
+      "exposure": -0.22,
+      "contrast": 0.26,
+      "highlights": -0.24,
+      "shadows": -0.12,
+      "temperature": -0.08,
+      "tint": 0.08,
+      "vibrance": 0.16,
+      "saturation": 0,
+      "fade": 0.08,
+      "grain": 0.18,
+      "vignette": 0.34
+    }
+  },
+  {
+    "id": "moody-dusk",
+    "name": "Dusk",
+    "family": "moody",
+    "familyName": "Moody & Cinematic",
+    "familyBlurb": "Deep shadows, restrained color, and a story in every frame.",
+    "familyColors": [
+      "#20343a",
+      "#2d5f64",
+      "#c46a3a"
+    ],
+    "vibe": "moody",
+    "tags": [
+      "night",
+      "portrait",
+      "travel",
+      "landscape",
+      "indoor"
+    ],
+    "note": "The ten minutes after sunset.",
+    "description": "The ten minutes after sunset. Deep shadows, restrained color, and a story in every frame.",
+    "recommendedStrength": 0.86,
+    "swatches": [
+      "#202b3a",
+      "#2d3f64",
+      "#adc43a"
+    ],
+    "featured": false,
+    "params": {
+      "exposure": -0.26,
+      "contrast": 0.26,
+      "highlights": -0.24,
+      "shadows": -0.12,
+      "temperature": -0.18,
+      "tint": 0.02,
+      "vibrance": 0.16,
+      "saturation": -0.08,
+      "fade": 0.12,
+      "grain": 0.18,
+      "vignette": 0.34
+    }
+  },
+  {
+    "id": "moody-undertone",
+    "name": "Undertone",
+    "family": "moody",
+    "familyName": "Moody & Cinematic",
+    "familyBlurb": "Deep shadows, restrained color, and a story in every frame.",
+    "familyColors": [
+      "#20343a",
+      "#2d5f64",
+      "#c46a3a"
+    ],
+    "vibe": "moody",
+    "tags": [
+      "night",
+      "portrait",
+      "travel",
+      "landscape",
+      "indoor"
+    ],
+    "note": "Moody that still shows the details.",
+    "description": "Moody that still shows the details. Deep shadows, restrained color, and a story in every frame.",
+    "recommendedStrength": 0.84,
+    "swatches": [
+      "#202a3a",
+      "#2d3a64",
+      "#9dc43a"
+    ],
+    "featured": false,
+    "params": {
+      "exposure": -0.16,
+      "contrast": 0.22,
+      "highlights": -0.24,
+      "shadows": -0.02,
+      "temperature": -0.14,
+      "tint": 0.02,
+      "vibrance": 0.16,
+      "saturation": -0.08,
+      "fade": 0.08,
+      "grain": 0.18,
+      "vignette": 0.34
+    }
+  },
+  {
+    "id": "moody-velvet",
+    "name": "Velvet",
+    "family": "moody",
+    "familyName": "Moody & Cinematic",
+    "familyBlurb": "Deep shadows, restrained color, and a story in every frame.",
+    "familyColors": [
+      "#20343a",
+      "#2d5f64",
+      "#c46a3a"
+    ],
+    "vibe": "moody",
+    "tags": [
+      "night",
+      "portrait",
+      "travel",
+      "landscape",
+      "indoor"
+    ],
+    "note": "Soft, dark, and plush.",
+    "description": "Soft, dark, and plush. Deep shadows, restrained color, and a story in every frame.",
+    "recommendedStrength": 0.9,
+    "swatches": [
+      "#20283a",
+      "#2d3664",
+      "#8dc43a"
+    ],
+    "featured": false,
+    "params": {
+      "exposure": -0.22,
+      "contrast": 0.2,
+      "highlights": -0.24,
+      "shadows": -0.12,
+      "temperature": -0.14,
+      "tint": 0.02,
+      "vibrance": 0.16,
+      "saturation": -0.08,
+      "fade": 0.18,
+      "grain": 0.22,
+      "vignette": 0.34
+    }
+  },
+  {
+    "id": "moody-smoke",
+    "name": "Smoke",
+    "family": "moody",
+    "familyName": "Moody & Cinematic",
+    "familyBlurb": "Deep shadows, restrained color, and a story in every frame.",
+    "familyColors": [
+      "#20343a",
+      "#2d5f64",
+      "#c46a3a"
+    ],
+    "vibe": "moody",
+    "tags": [
+      "night",
+      "portrait",
+      "travel",
+      "landscape",
+      "indoor"
+    ],
+    "note": "Desaturated haze.",
+    "description": "Desaturated haze. Deep shadows, restrained color, and a story in every frame.",
+    "recommendedStrength": 0.86,
+    "swatches": [
+      "#20273a",
+      "#2d3164",
+      "#7dc43a"
+    ],
+    "featured": false,
+    "params": {
+      "exposure": -0.22,
+      "contrast": 0.26,
+      "highlights": -0.24,
+      "shadows": -0.12,
+      "temperature": -0.1,
+      "tint": 0.02,
+      "vibrance": 0.16,
+      "saturation": -0.18,
+      "fade": 0.2,
+      "grain": 0.18,
+      "vignette": 0.34
+    }
+  },
+  {
+    "id": "moody-after-hours",
+    "name": "After Hours",
+    "family": "moody",
+    "familyName": "Moody & Cinematic",
+    "familyBlurb": "Deep shadows, restrained color, and a story in every frame.",
+    "familyColors": [
+      "#20343a",
+      "#2d5f64",
+      "#c46a3a"
+    ],
+    "vibe": "moody",
+    "tags": [
+      "night",
+      "portrait",
+      "travel",
+      "landscape",
+      "indoor"
+    ],
+    "note": "Warm windows in a cold city.",
+    "description": "Warm windows in a cold city. Deep shadows, restrained color, and a story in every frame.",
+    "recommendedStrength": 0.86,
+    "swatches": [
+      "#20263a",
+      "#2d2d64",
+      "#6dc43a"
+    ],
+    "featured": false,
+    "params": {
+      "exposure": -0.28,
+      "contrast": 0.26,
+      "highlights": -0.24,
+      "shadows": -0.12,
+      "temperature": -0.06,
+      "tint": 0.02,
+      "vibrance": 0.16,
+      "saturation": -0.08,
+      "fade": 0.08,
+      "grain": 0.24,
+      "vignette": 0.4
+    }
+  },
+  {
+    "id": "pastel-cotton-candy",
+    "name": "Cotton Candy",
+    "family": "pastel",
+    "familyName": "Pastel & Dreamy",
+    "familyBlurb": "Low-contrast color and soft light for a gentle, lifted feed.",
+    "familyColors": [
+      "#f4d8e1",
+      "#c9d8f0",
+      "#f0dfb8"
+    ],
+    "vibe": "pastel",
+    "tags": [
+      "portrait",
+      "food",
+      "indoor",
+      "travel"
+    ],
+    "note": "Pink, blue, and sugar-spun.",
+    "description": "Pink, blue, and sugar-spun. Low-contrast color and soft light for a gentle, lifted feed.",
+    "recommendedStrength": 0.86,
+    "swatches": [
+      "#f4d8e1",
+      "#c9d8f0",
+      "#f0dfb8"
+    ],
+    "featured": true,
+    "params": {
+      "exposure": 0.32,
+      "contrast": -0.2,
+      "highlights": -0.08,
+      "shadows": 0.34,
+      "temperature": 0.1,
+      "tint": 0.14,
+      "vibrance": -0.04,
+      "saturation": -0.14,
+      "fade": 0.18,
+      "grain": 0.05,
+      "vignette": 0
+    }
+  },
+  {
+    "id": "pastel-lavender-haze",
+    "name": "Lavender Haze",
+    "family": "pastel",
+    "familyName": "Pastel & Dreamy",
+    "familyBlurb": "Low-contrast color and soft light for a gentle, lifted feed.",
+    "familyColors": [
+      "#f4d8e1",
+      "#c9d8f0",
+      "#f0dfb8"
+    ],
+    "vibe": "pastel",
+    "tags": [
+      "portrait",
+      "food",
+      "indoor",
+      "travel"
+    ],
+    "note": "A cool violet wash.",
+    "description": "A cool violet wash. Low-contrast color and soft light for a gentle, lifted feed.",
+    "recommendedStrength": 0.84,
+    "swatches": [
+      "#f4d8e0",
+      "#c9d5f0",
+      "#f0e6b8"
+    ],
+    "featured": false,
+    "params": {
+      "exposure": 0.28,
+      "contrast": -0.24,
+      "highlights": -0.08,
+      "shadows": 0.34,
+      "temperature": 0.04,
+      "tint": 0.16,
+      "vibrance": -0.04,
+      "saturation": -0.18,
+      "fade": 0.18,
+      "grain": 0.05,
+      "vignette": 0
+    }
+  },
+  {
+    "id": "pastel-peach-cream",
+    "name": "Peach Cream",
+    "family": "pastel",
+    "familyName": "Pastel & Dreamy",
+    "familyBlurb": "Low-contrast color and soft light for a gentle, lifted feed.",
+    "familyColors": [
+      "#f4d8e1",
+      "#c9d8f0",
+      "#f0dfb8"
+    ],
+    "vibe": "pastel",
+    "tags": [
+      "portrait",
+      "food",
+      "indoor",
+      "travel"
+    ],
+    "note": "Soft and sunkissed.",
+    "description": "Soft and sunkissed. Low-contrast color and soft light for a gentle, lifted feed.",
+    "recommendedStrength": 0.84,
+    "swatches": [
+      "#f4d8de",
+      "#c9d2f0",
+      "#f0ecb8"
+    ],
+    "featured": false,
+    "params": {
+      "exposure": 0.28,
+      "contrast": -0.2,
+      "highlights": -0.08,
+      "shadows": 0.34,
+      "temperature": 0.22,
+      "tint": 0.12,
+      "vibrance": -0.04,
+      "saturation": -0.18,
+      "fade": 0.22,
+      "grain": 0.05,
+      "vignette": 0
+    }
+  },
+  {
+    "id": "pastel-seafoam",
+    "name": "Seafoam",
+    "family": "pastel",
+    "familyName": "Pastel & Dreamy",
+    "familyBlurb": "Low-contrast color and soft light for a gentle, lifted feed.",
+    "familyColors": [
+      "#f4d8e1",
+      "#c9d8f0",
+      "#f0dfb8"
+    ],
+    "vibe": "pastel",
+    "tags": [
+      "portrait",
+      "food",
+      "indoor",
+      "travel"
+    ],
+    "note": "Cool, clean, and calm.",
+    "description": "Cool, clean, and calm. Low-contrast color and soft light for a gentle, lifted feed.",
+    "recommendedStrength": 0.88,
+    "swatches": [
+      "#f4d8dd",
+      "#c9cef0",
+      "#edf0b8"
+    ],
+    "featured": false,
+    "params": {
+      "exposure": 0.28,
+      "contrast": -0.2,
+      "highlights": -0.08,
+      "shadows": 0.34,
+      "temperature": 0.04,
+      "tint": 0,
+      "vibrance": 0.02,
+      "saturation": -0.18,
+      "fade": 0.18,
+      "grain": 0.05,
+      "vignette": 0
+    }
+  },
+  {
+    "id": "pastel-dream",
+    "name": "Dream",
+    "family": "pastel",
+    "familyName": "Pastel & Dreamy",
+    "familyBlurb": "Low-contrast color and soft light for a gentle, lifted feed.",
+    "familyColors": [
+      "#f4d8e1",
+      "#c9d8f0",
+      "#f0dfb8"
+    ],
+    "vibe": "pastel",
+    "tags": [
+      "portrait",
+      "food",
+      "indoor",
+      "travel"
+    ],
+    "note": "The world with a soft filter on.",
+    "description": "The world with a soft filter on. Low-contrast color and soft light for a gentle, lifted feed.",
+    "recommendedStrength": 0.82,
+    "swatches": [
+      "#f4d8db",
+      "#c9cbf0",
+      "#e7f0b8"
+    ],
+    "featured": false,
+    "params": {
+      "exposure": 0.28,
+      "contrast": -0.28,
+      "highlights": -0.12,
+      "shadows": 0.34,
+      "temperature": 0.1,
+      "tint": 0.08,
+      "vibrance": -0.04,
+      "saturation": -0.18,
+      "fade": 0.26,
+      "grain": 0.05,
+      "vignette": 0
+    }
+  },
+  {
+    "id": "pastel-soft-pop",
+    "name": "Soft Pop",
+    "family": "pastel",
+    "familyName": "Pastel & Dreamy",
+    "familyBlurb": "Low-contrast color and soft light for a gentle, lifted feed.",
+    "familyColors": [
+      "#f4d8e1",
+      "#c9d8f0",
+      "#f0dfb8"
+    ],
+    "vibe": "pastel",
+    "tags": [
+      "portrait",
+      "food",
+      "indoor",
+      "travel"
+    ],
+    "note": "Pastel, but make it lively.",
+    "description": "Pastel, but make it lively. Low-contrast color and soft light for a gentle, lifted feed.",
+    "recommendedStrength": 0.84,
+    "swatches": [
+      "#f4d8da",
+      "#cac9f0",
+      "#e0f0b8"
+    ],
+    "featured": false,
+    "params": {
+      "exposure": 0.28,
+      "contrast": -0.16,
+      "highlights": -0.08,
+      "shadows": 0.34,
+      "temperature": 0.1,
+      "tint": 0.08,
+      "vibrance": 0.04,
+      "saturation": -0.08,
+      "fade": 0.18,
+      "grain": 0.05,
+      "vignette": 0
+    }
+  },
+  {
+    "id": "pastel-sherbet",
+    "name": "Sherbet",
+    "family": "pastel",
+    "familyName": "Pastel & Dreamy",
+    "familyBlurb": "Low-contrast color and soft light for a gentle, lifted feed.",
+    "familyColors": [
+      "#f4d8e1",
+      "#c9d8f0",
+      "#f0dfb8"
+    ],
+    "vibe": "pastel",
+    "tags": [
+      "portrait",
+      "food",
+      "indoor",
+      "travel"
+    ],
+    "note": "Bright, fruity, and light.",
+    "description": "Bright, fruity, and light. Low-contrast color and soft light for a gentle, lifted feed.",
+    "recommendedStrength": 0.88,
+    "swatches": [
+      "#f4d8d9",
+      "#cec9f0",
+      "#daf0b8"
+    ],
+    "featured": false,
+    "params": {
+      "exposure": 0.33,
+      "contrast": -0.2,
+      "highlights": -0.08,
+      "shadows": 0.34,
+      "temperature": 0.18,
+      "tint": 0.14,
+      "vibrance": -0.04,
+      "saturation": -0.18,
+      "fade": 0.18,
+      "grain": 0.05,
+      "vignette": 0
+    }
+  },
+  {
+    "id": "pastel-fairy-dust",
+    "name": "Fairy Dust",
+    "family": "pastel",
+    "familyName": "Pastel & Dreamy",
+    "familyBlurb": "Low-contrast color and soft light for a gentle, lifted feed.",
+    "familyColors": [
+      "#f4d8e1",
+      "#c9d8f0",
+      "#f0dfb8"
+    ],
+    "vibe": "pastel",
+    "tags": [
+      "portrait",
+      "food",
+      "indoor",
+      "travel"
+    ],
+    "note": "A little shimmer, a little haze.",
+    "description": "A little shimmer, a little haze. Low-contrast color and soft light for a gentle, lifted feed.",
+    "recommendedStrength": 0.84,
+    "swatches": [
+      "#f4d9d8",
+      "#d1c9f0",
+      "#d3f0b8"
+    ],
+    "featured": false,
+    "params": {
+      "exposure": 0.28,
+      "contrast": -0.2,
+      "highlights": -0.12,
+      "shadows": 0.34,
+      "temperature": 0.1,
+      "tint": 0.08,
+      "vibrance": -0.04,
+      "saturation": -0.18,
+      "fade": 0.26,
+      "grain": 0.11,
+      "vignette": 0
+    }
+  },
+  {
+    "id": "pastel-powder",
+    "name": "Powder",
+    "family": "pastel",
+    "familyName": "Pastel & Dreamy",
+    "familyBlurb": "Low-contrast color and soft light for a gentle, lifted feed.",
+    "familyColors": [
+      "#f4d8e1",
+      "#c9d8f0",
+      "#f0dfb8"
+    ],
+    "vibe": "pastel",
+    "tags": [
+      "portrait",
+      "food",
+      "indoor",
+      "travel"
+    ],
+    "note": "Matte and muted.",
+    "description": "Matte and muted. Low-contrast color and soft light for a gentle, lifted feed.",
+    "recommendedStrength": 0.82,
+    "swatches": [
+      "#f4dad8",
+      "#d4c9f0",
+      "#cdf0b8"
+    ],
+    "featured": false,
+    "params": {
+      "exposure": 0.28,
+      "contrast": -0.26,
+      "highlights": -0.08,
+      "shadows": 0.34,
+      "temperature": 0.1,
+      "tint": 0.08,
+      "vibrance": -0.04,
+      "saturation": -0.26,
+      "fade": 0.22,
+      "grain": 0.05,
+      "vignette": 0
+    }
+  },
+  {
+    "id": "pastel-sunday",
+    "name": "Sunday",
+    "family": "pastel",
+    "familyName": "Pastel & Dreamy",
+    "familyBlurb": "Low-contrast color and soft light for a gentle, lifted feed.",
+    "familyColors": [
+      "#f4d8e1",
+      "#c9d8f0",
+      "#f0dfb8"
+    ],
+    "vibe": "pastel",
+    "tags": [
+      "portrait",
+      "food",
+      "indoor",
+      "travel"
+    ],
+    "note": "Slow morning, soft light.",
+    "description": "Slow morning, soft light. Low-contrast color and soft light for a gentle, lifted feed.",
+    "recommendedStrength": 0.88,
+    "swatches": [
+      "#f4dcd8",
+      "#d7c9f0",
+      "#c6f0b8"
+    ],
+    "featured": false,
+    "params": {
+      "exposure": 0.34,
+      "contrast": -0.2,
+      "highlights": -0.08,
+      "shadows": 0.34,
+      "temperature": 0.14,
+      "tint": 0.08,
+      "vibrance": -0.04,
+      "saturation": -0.18,
+      "fade": 0.18,
+      "grain": 0.05,
+      "vignette": 0
+    }
+  },
+  {
+    "id": "pastel-petal",
+    "name": "Petal",
+    "family": "pastel",
+    "familyName": "Pastel & Dreamy",
+    "familyBlurb": "Low-contrast color and soft light for a gentle, lifted feed.",
+    "familyColors": [
+      "#f4d8e1",
+      "#c9d8f0",
+      "#f0dfb8"
+    ],
+    "vibe": "pastel",
+    "tags": [
+      "portrait",
+      "food",
+      "indoor",
+      "travel"
+    ],
+    "note": "Delicate and floral.",
+    "description": "Delicate and floral. Low-contrast color and soft light for a gentle, lifted feed.",
+    "recommendedStrength": 0.84,
+    "swatches": [
+      "#f4ddd8",
+      "#dbc9f0",
+      "#c0f0b8"
+    ],
+    "featured": false,
+    "params": {
+      "exposure": 0.28,
+      "contrast": -0.2,
+      "highlights": -0.08,
+      "shadows": 0.34,
+      "temperature": 0.1,
+      "tint": 0.14,
+      "vibrance": -0.04,
+      "saturation": -0.22,
+      "fade": 0.22,
+      "grain": 0.05,
+      "vignette": 0
+    }
+  },
+  {
+    "id": "pastel-milk-tea",
+    "name": "Milk Tea",
+    "family": "pastel",
+    "familyName": "Pastel & Dreamy",
+    "familyBlurb": "Low-contrast color and soft light for a gentle, lifted feed.",
+    "familyColors": [
+      "#f4d8e1",
+      "#c9d8f0",
+      "#f0dfb8"
+    ],
+    "vibe": "pastel",
+    "tags": [
+      "portrait",
+      "food",
+      "indoor",
+      "travel"
+    ],
+    "note": "Creamy, warm, and low-key.",
+    "description": "Creamy, warm, and low-key. Low-contrast color and soft light for a gentle, lifted feed.",
+    "recommendedStrength": 0.84,
+    "swatches": [
+      "#f4ded8",
+      "#dec9f0",
+      "#b9f0b8"
+    ],
+    "featured": false,
+    "params": {
+      "exposure": 0.28,
+      "contrast": -0.24,
+      "highlights": -0.08,
+      "shadows": 0.34,
+      "temperature": 0.2,
+      "tint": 0.08,
+      "vibrance": -0.04,
+      "saturation": -0.18,
+      "fade": 0.24,
+      "grain": 0.09,
+      "vignette": 0
+    }
+  },
+  {
+    "id": "bw-classic-bandw",
+    "name": "Classic B&W",
+    "family": "bw",
+    "familyName": "Black & White",
+    "familyBlurb": "Monochrome with presence — from silver-print softness to editorial contrast.",
+    "familyColors": [
+      "#efede8",
+      "#8f8d88",
+      "#1c1b19"
+    ],
+    "vibe": "bw",
+    "tags": [
+      "portrait",
+      "travel",
+      "indoor",
+      "landscape",
+      "night"
+    ],
+    "note": "The reliable one.",
+    "description": "The reliable one. Monochrome with presence — from silver-print softness to editorial contrast.",
+    "recommendedStrength": 0.94,
+    "swatches": [
+      "#efede8",
+      "#8f8d88",
+      "#1c1b19"
+    ],
+    "featured": true,
+    "params": {
+      "exposure": 0.04,
+      "contrast": 0.22,
+      "highlights": -0.16,
+      "shadows": 0.14,
+      "temperature": 0,
+      "tint": 0,
+      "vibrance": 0,
+      "saturation": -1,
+      "fade": 0.05,
+      "grain": 0.24,
+      "vignette": 0.16
+    }
+  },
+  {
+    "id": "bw-silver",
+    "name": "Silver",
+    "family": "bw",
+    "familyName": "Black & White",
+    "familyBlurb": "Monochrome with presence — from silver-print softness to editorial contrast.",
+    "familyColors": [
+      "#efede8",
+      "#8f8d88",
+      "#1c1b19"
+    ],
+    "vibe": "bw",
+    "tags": [
+      "portrait",
+      "travel",
+      "indoor",
+      "landscape",
+      "night"
+    ],
+    "note": "Bright and metallic.",
+    "description": "Bright and metallic. Monochrome with presence — from silver-print softness to editorial contrast.",
+    "recommendedStrength": 0.92,
+    "swatches": [
+      "#efede8",
+      "#8f8e88",
+      "#1c1b19"
+    ],
+    "featured": false,
+    "params": {
+      "exposure": 0.04,
+      "contrast": 0.2,
+      "highlights": -0.22,
+      "shadows": 0.14,
+      "temperature": 0,
+      "tint": 0,
+      "vibrance": 0,
+      "saturation": -1,
+      "fade": 0.05,
+      "grain": 0.26,
+      "vignette": 0.16
+    }
+  },
+  {
+    "id": "bw-charcoal",
+    "name": "Charcoal",
+    "family": "bw",
+    "familyName": "Black & White",
+    "familyBlurb": "Monochrome with presence — from silver-print softness to editorial contrast.",
+    "familyColors": [
+      "#efede8",
+      "#8f8d88",
+      "#1c1b19"
+    ],
+    "vibe": "bw",
+    "tags": [
+      "portrait",
+      "travel",
+      "indoor",
+      "landscape",
+      "night"
+    ],
+    "note": "Deep and graphic.",
+    "description": "Deep and graphic. Monochrome with presence — from silver-print softness to editorial contrast.",
+    "recommendedStrength": 0.92,
+    "swatches": [
+      "#efeee8",
+      "#8f8e88",
+      "#1c1c19"
+    ],
+    "featured": false,
+    "params": {
+      "exposure": 0.04,
+      "contrast": 0.26,
+      "highlights": -0.16,
+      "shadows": 0.08,
+      "temperature": 0,
+      "tint": 0,
+      "vibrance": 0,
+      "saturation": -1,
+      "fade": 0.05,
+      "grain": 0.2,
+      "vignette": 0.22
+    }
+  },
+  {
+    "id": "bw-high-key",
+    "name": "High Key",
+    "family": "bw",
+    "familyName": "Black & White",
+    "familyBlurb": "Monochrome with presence — from silver-print softness to editorial contrast.",
+    "familyColors": [
+      "#efede8",
+      "#8f8d88",
+      "#1c1b19"
+    ],
+    "vibe": "bw",
+    "tags": [
+      "portrait",
+      "travel",
+      "indoor",
+      "landscape",
+      "night"
+    ],
+    "note": "Light, open, and airy.",
+    "description": "Light, open, and airy. Monochrome with presence — from silver-print softness to editorial contrast.",
+    "recommendedStrength": 0.96,
+    "swatches": [
+      "#efeee8",
+      "#8f8f88",
+      "#1c1c19"
+    ],
+    "featured": false,
+    "params": {
+      "exposure": 0.26,
+      "contrast": 0.02,
+      "highlights": -0.16,
+      "shadows": 0.34,
+      "temperature": 0,
+      "tint": 0,
+      "vibrance": 0,
+      "saturation": -1,
+      "fade": 0.05,
+      "grain": 0.2,
+      "vignette": 0.04
+    }
+  },
+  {
+    "id": "bw-low-key",
+    "name": "Low Key",
+    "family": "bw",
+    "familyName": "Black & White",
+    "familyBlurb": "Monochrome with presence — from silver-print softness to editorial contrast.",
+    "familyColors": [
+      "#efede8",
+      "#8f8d88",
+      "#1c1b19"
+    ],
+    "vibe": "bw",
+    "tags": [
+      "portrait",
+      "travel",
+      "indoor",
+      "landscape",
+      "night"
+    ],
+    "note": "Dark, focused, and intense.",
+    "description": "Dark, focused, and intense. Monochrome with presence — from silver-print softness to editorial contrast.",
+    "recommendedStrength": 0.9,
+    "swatches": [
+      "#efeee8",
+      "#8f8f88",
+      "#1c1c19"
+    ],
+    "featured": false,
+    "params": {
+      "exposure": -0.2,
+      "contrast": 0.28,
+      "highlights": -0.16,
+      "shadows": 0.14,
+      "temperature": 0,
+      "tint": 0,
+      "vibrance": 0,
+      "saturation": -1,
+      "fade": 0.05,
+      "grain": 0.26,
+      "vignette": 0.3
+    }
+  },
+  {
+    "id": "bw-matte-mono",
+    "name": "Matte Mono",
+    "family": "bw",
+    "familyName": "Black & White",
+    "familyBlurb": "Monochrome with presence — from silver-print softness to editorial contrast.",
+    "familyColors": [
+      "#efede8",
+      "#8f8d88",
+      "#1c1b19"
+    ],
+    "vibe": "bw",
+    "tags": [
+      "portrait",
+      "travel",
+      "indoor",
+      "landscape",
+      "night"
+    ],
+    "note": "Soft blacks for a quiet frame.",
+    "description": "Soft blacks for a quiet frame. Monochrome with presence — from silver-print softness to editorial contrast.",
+    "recommendedStrength": 0.92,
+    "swatches": [
+      "#efefe8",
+      "#8e8f88",
+      "#1b1c19"
+    ],
+    "featured": false,
+    "params": {
+      "exposure": 0.04,
+      "contrast": 0.02,
+      "highlights": -0.16,
+      "shadows": 0.14,
+      "temperature": 0,
+      "tint": 0,
+      "vibrance": 0,
+      "saturation": -1,
+      "fade": 0.21,
+      "grain": 0.26,
+      "vignette": 0.16
+    }
+  },
+  {
+    "id": "bw-contrast-noir",
+    "name": "Contrast Noir",
+    "family": "bw",
+    "familyName": "Black & White",
+    "familyBlurb": "Monochrome with presence — from silver-print softness to editorial contrast.",
+    "familyColors": [
+      "#efede8",
+      "#8f8d88",
+      "#1c1b19"
+    ],
+    "vibe": "bw",
+    "tags": [
+      "portrait",
+      "travel",
+      "indoor",
+      "landscape",
+      "night"
+    ],
+    "note": "Bold shapes and crisp edges.",
+    "description": "Bold shapes and crisp edges. Monochrome with presence — from silver-print softness to editorial contrast.",
+    "recommendedStrength": 0.96,
+    "swatches": [
+      "#efefe8",
+      "#8e8f88",
+      "#1b1c19"
+    ],
+    "featured": false,
+    "params": {
+      "exposure": 0.04,
+      "contrast": 0.32,
+      "highlights": -0.22,
+      "shadows": 0.14,
+      "temperature": 0,
+      "tint": 0,
+      "vibrance": 0,
+      "saturation": -1,
+      "fade": 0.05,
+      "grain": 0.2,
+      "vignette": 0.22
+    }
+  },
+  {
+    "id": "bw-platinum",
+    "name": "Platinum",
+    "family": "bw",
+    "familyName": "Black & White",
+    "familyBlurb": "Monochrome with presence — from silver-print softness to editorial contrast.",
+    "familyColors": [
+      "#efede8",
+      "#8f8d88",
+      "#1c1b19"
+    ],
+    "vibe": "bw",
+    "tags": [
+      "portrait",
+      "travel",
+      "indoor",
+      "landscape",
+      "night"
+    ],
+    "note": "Fine, luminous print tones.",
+    "description": "Fine, luminous print tones. Monochrome with presence — from silver-print softness to editorial contrast.",
+    "recommendedStrength": 0.92,
+    "swatches": [
+      "#efefe8",
+      "#8d8f88",
+      "#1b1c19"
+    ],
+    "featured": false,
+    "params": {
+      "exposure": 0.14,
+      "contrast": 0.2,
+      "highlights": -0.16,
+      "shadows": 0.14,
+      "temperature": 0,
+      "tint": 0,
+      "vibrance": 0,
+      "saturation": -1,
+      "fade": 0.09,
+      "grain": 0.24,
+      "vignette": 0.16
+    }
+  },
+  {
+    "id": "bw-grainy-bandw",
+    "name": "Grainy B&W",
+    "family": "bw",
+    "familyName": "Black & White",
+    "familyBlurb": "Monochrome with presence — from silver-print softness to editorial contrast.",
+    "familyColors": [
+      "#efede8",
+      "#8f8d88",
+      "#1c1b19"
+    ],
+    "vibe": "bw",
+    "tags": [
+      "portrait",
+      "travel",
+      "indoor",
+      "landscape",
+      "night"
+    ],
+    "note": "Texture first.",
+    "description": "Texture first. Monochrome with presence — from silver-print softness to editorial contrast.",
+    "recommendedStrength": 0.9,
+    "swatches": [
+      "#eeefe8",
+      "#8c8f88",
+      "#1a1c19"
+    ],
+    "featured": false,
+    "params": {
+      "exposure": 0.04,
+      "contrast": 0.2,
+      "highlights": -0.16,
+      "shadows": 0.14,
+      "temperature": 0,
+      "tint": 0,
+      "vibrance": 0,
+      "saturation": -1,
+      "fade": 0.05,
+      "grain": 0.36,
+      "vignette": 0.16
+    }
+  },
+  {
+    "id": "bw-soft-mono",
+    "name": "Soft Mono",
+    "family": "bw",
+    "familyName": "Black & White",
+    "familyBlurb": "Monochrome with presence — from silver-print softness to editorial contrast.",
+    "familyColors": [
+      "#efede8",
+      "#8f8d88",
+      "#1c1b19"
+    ],
+    "vibe": "bw",
+    "tags": [
+      "portrait",
+      "travel",
+      "indoor",
+      "landscape",
+      "night"
+    ],
+    "note": "Gentle enough for skin.",
+    "description": "Gentle enough for skin. Monochrome with presence — from silver-print softness to editorial contrast.",
+    "recommendedStrength": 0.96,
+    "swatches": [
+      "#eeefe8",
+      "#8c8f88",
+      "#1a1c19"
+    ],
+    "featured": false,
+    "params": {
+      "exposure": 0.04,
+      "contrast": 0,
+      "highlights": -0.16,
+      "shadows": 0.26,
+      "temperature": 0,
+      "tint": 0,
+      "vibrance": 0,
+      "saturation": -1,
+      "fade": 0.13,
+      "grain": 0.2,
+      "vignette": 0.16
+    }
+  },
+  {
+    "id": "bw-editorial",
+    "name": "Editorial",
+    "family": "bw",
+    "familyName": "Black & White",
+    "familyBlurb": "Monochrome with presence — from silver-print softness to editorial contrast.",
+    "familyColors": [
+      "#efede8",
+      "#8f8d88",
+      "#1c1b19"
+    ],
+    "vibe": "bw",
+    "tags": [
+      "portrait",
+      "travel",
+      "indoor",
+      "landscape",
+      "night"
+    ],
+    "note": "Magazine-ready structure.",
+    "description": "Magazine-ready structure. Monochrome with presence — from silver-print softness to editorial contrast.",
+    "recommendedStrength": 0.92,
+    "swatches": [
+      "#eeefe8",
+      "#8b8f88",
+      "#191c19"
+    ],
+    "featured": false,
+    "params": {
+      "exposure": 0.04,
+      "contrast": 0.26,
+      "highlights": -0.2,
+      "shadows": 0.2,
+      "temperature": 0,
+      "tint": 0,
+      "vibrance": 0,
+      "saturation": -1,
+      "fade": 0.05,
+      "grain": 0.26,
+      "vignette": 0.16
+    }
+  },
+  {
+    "id": "bw-ink",
+    "name": "Ink",
+    "family": "bw",
+    "familyName": "Black & White",
+    "familyBlurb": "Monochrome with presence — from silver-print softness to editorial contrast.",
+    "familyColors": [
+      "#efede8",
+      "#8f8d88",
+      "#1c1b19"
+    ],
+    "vibe": "bw",
+    "tags": [
+      "portrait",
+      "travel",
+      "indoor",
+      "landscape",
+      "night"
+    ],
+    "note": "Rich black, clean white.",
+    "description": "Rich black, clean white. Monochrome with presence — from silver-print softness to editorial contrast.",
+    "recommendedStrength": 0.92,
+    "swatches": [
+      "#edefe8",
+      "#8b8f88",
+      "#191c19"
+    ],
+    "featured": false,
+    "params": {
+      "exposure": 0.04,
+      "contrast": 0.28,
+      "highlights": -0.16,
+      "shadows": 0.14,
+      "temperature": 0,
+      "tint": 0,
+      "vibrance": 0,
+      "saturation": -1,
+      "fade": 0.03,
+      "grain": 0.24,
+      "vignette": 0.24
+    }
+  },
+  {
+    "id": "food-appetite",
+    "name": "Appetite",
+    "family": "food",
+    "familyName": "Food & Table",
+    "familyBlurb": "Warm, appetizing color that makes the plate the main character.",
+    "familyColors": [
+      "#f0d9a8",
+      "#d98745",
+      "#5d7a4a"
+    ],
+    "vibe": "vivid",
+    "tags": [
+      "food",
+      "indoor"
+    ],
+    "note": "Color that leans in.",
+    "description": "Color that leans in. Warm, appetizing color that makes the plate the main character.",
+    "recommendedStrength": 0.92,
+    "swatches": [
+      "#f0d9a8",
+      "#d98745",
+      "#5d7a4a"
+    ],
+    "featured": true,
+    "params": {
+      "exposure": 0.14,
+      "contrast": 0.16,
+      "highlights": -0.16,
+      "shadows": 0.2,
+      "temperature": 0.24,
+      "tint": 0.04,
+      "vibrance": 0.38,
+      "saturation": 0.12,
+      "fade": 0,
+      "grain": 0.02,
+      "vignette": 0.1
+    }
+  },
+  {
+    "id": "food-brunch",
+    "name": "Brunch",
+    "family": "food",
+    "familyName": "Food & Table",
+    "familyBlurb": "Warm, appetizing color that makes the plate the main character.",
+    "familyColors": [
+      "#f0d9a8",
+      "#d98745",
+      "#5d7a4a"
+    ],
+    "vibe": "vivid",
+    "tags": [
+      "food",
+      "indoor"
+    ],
+    "note": "Bright, lazy, and sunny.",
+    "description": "Bright, lazy, and sunny. Warm, appetizing color that makes the plate the main character.",
+    "recommendedStrength": 0.9,
+    "swatches": [
+      "#f0dda8",
+      "#d99345",
+      "#577a4a"
+    ],
+    "featured": false,
+    "params": {
+      "exposure": 0.22,
+      "contrast": 0.12,
+      "highlights": -0.2,
+      "shadows": 0.2,
+      "temperature": 0.28,
+      "tint": 0.04,
+      "vibrance": 0.3,
+      "saturation": 0.08,
+      "fade": 0,
+      "grain": 0.02,
+      "vignette": 0.1
+    }
+  },
+  {
+    "id": "food-farm-fresh",
+    "name": "Farm Fresh",
+    "family": "food",
+    "familyName": "Food & Table",
+    "familyBlurb": "Warm, appetizing color that makes the plate the main character.",
+    "familyColors": [
+      "#f0d9a8",
+      "#d98745",
+      "#5d7a4a"
+    ],
+    "vibe": "vivid",
+    "tags": [
+      "food",
+      "indoor"
+    ],
+    "note": "Clean greens, natural color.",
+    "description": "Clean greens, natural color. Warm, appetizing color that makes the plate the main character.",
+    "recommendedStrength": 0.9,
+    "swatches": [
+      "#f0e0a8",
+      "#d9a045",
+      "#527a4a"
+    ],
+    "featured": false,
+    "params": {
+      "exposure": 0.14,
+      "contrast": 0.12,
+      "highlights": -0.16,
+      "shadows": 0.2,
+      "temperature": 0.2,
+      "tint": 0.04,
+      "vibrance": 0.34,
+      "saturation": 0.04,
+      "fade": 0,
+      "grain": 0.02,
+      "vignette": 0.1
+    }
+  },
+  {
+    "id": "food-golden-plate",
+    "name": "Golden Plate",
+    "family": "food",
+    "familyName": "Food & Table",
+    "familyBlurb": "Warm, appetizing color that makes the plate the main character.",
+    "familyColors": [
+      "#f0d9a8",
+      "#d98745",
+      "#5d7a4a"
+    ],
+    "vibe": "vivid",
+    "tags": [
+      "food",
+      "indoor"
+    ],
+    "note": "Warm restaurant light.",
+    "description": "Warm restaurant light. Warm, appetizing color that makes the plate the main character.",
+    "recommendedStrength": 0.94,
+    "swatches": [
+      "#f0e4a8",
+      "#d9ac45",
+      "#4c7a4a"
+    ],
+    "featured": false,
+    "params": {
+      "exposure": 0.14,
+      "contrast": 0.12,
+      "highlights": -0.16,
+      "shadows": 0.24,
+      "temperature": 0.32,
+      "tint": 0.04,
+      "vibrance": 0.3,
+      "saturation": 0.08,
+      "fade": 0,
+      "grain": 0.02,
+      "vignette": 0.14
+    }
+  },
+  {
+    "id": "food-cafe",
+    "name": "Cafe",
+    "family": "food",
+    "familyName": "Food & Table",
+    "familyBlurb": "Warm, appetizing color that makes the plate the main character.",
+    "familyColors": [
+      "#f0d9a8",
+      "#d98745",
+      "#5d7a4a"
+    ],
+    "vibe": "vivid",
+    "tags": [
+      "food",
+      "indoor"
+    ],
+    "note": "A little film with your coffee.",
+    "description": "A little film with your coffee. Warm, appetizing color that makes the plate the main character.",
+    "recommendedStrength": 0.88,
+    "swatches": [
+      "#f0e7a8",
+      "#d9b845",
+      "#4a7a4d"
+    ],
+    "featured": false,
+    "params": {
+      "exposure": 0.14,
+      "contrast": 0.08,
+      "highlights": -0.16,
+      "shadows": 0.2,
+      "temperature": 0.36,
+      "tint": 0.04,
+      "vibrance": 0.3,
+      "saturation": 0.08,
+      "fade": 0.06,
+      "grain": 0.1,
+      "vignette": 0.1
+    }
+  },
+  {
+    "id": "food-citrus",
+    "name": "Citrus",
+    "family": "food",
+    "familyName": "Food & Table",
+    "familyBlurb": "Warm, appetizing color that makes the plate the main character.",
+    "familyColors": [
+      "#f0d9a8",
+      "#d98745",
+      "#5d7a4a"
+    ],
+    "vibe": "vivid",
+    "tags": [
+      "food",
+      "indoor"
+    ],
+    "note": "Zesty and bright.",
+    "description": "Zesty and bright. Warm, appetizing color that makes the plate the main character.",
+    "recommendedStrength": 0.9,
+    "swatches": [
+      "#f0eba8",
+      "#d9c545",
+      "#4a7a53"
+    ],
+    "featured": false,
+    "params": {
+      "exposure": 0.18,
+      "contrast": 0.12,
+      "highlights": -0.16,
+      "shadows": 0.2,
+      "temperature": 0.24,
+      "tint": 0.04,
+      "vibrance": 0.42,
+      "saturation": 0.12,
+      "fade": 0,
+      "grain": 0.02,
+      "vignette": 0.1
+    }
+  },
+  {
+    "id": "food-berry",
+    "name": "Berry",
+    "family": "food",
+    "familyName": "Food & Table",
+    "familyBlurb": "Warm, appetizing color that makes the plate the main character.",
+    "familyColors": [
+      "#f0d9a8",
+      "#d98745",
+      "#5d7a4a"
+    ],
+    "vibe": "vivid",
+    "tags": [
+      "food",
+      "indoor"
+    ],
+    "note": "Rich reds and purples.",
+    "description": "Rich reds and purples. Warm, appetizing color that makes the plate the main character.",
+    "recommendedStrength": 0.94,
+    "swatches": [
+      "#f0efa8",
+      "#d9d145",
+      "#4a7a59"
+    ],
+    "featured": false,
+    "params": {
+      "exposure": 0.14,
+      "contrast": 0.12,
+      "highlights": -0.16,
+      "shadows": 0.2,
+      "temperature": 0.2,
+      "tint": 0.12,
+      "vibrance": 0.3,
+      "saturation": 0.14,
+      "fade": 0,
+      "grain": 0.02,
+      "vignette": 0.1
+    }
+  },
+  {
+    "id": "food-roast",
+    "name": "Roast",
+    "family": "food",
+    "familyName": "Food & Table",
+    "familyBlurb": "Warm, appetizing color that makes the plate the main character.",
+    "familyColors": [
+      "#f0d9a8",
+      "#d98745",
+      "#5d7a4a"
+    ],
+    "vibe": "vivid",
+    "tags": [
+      "food",
+      "indoor"
+    ],
+    "note": "Deeper, toasted tones.",
+    "description": "Deeper, toasted tones. Warm, appetizing color that makes the plate the main character.",
+    "recommendedStrength": 0.9,
+    "swatches": [
+      "#eef0a8",
+      "#d5d945",
+      "#4a7a5e"
+    ],
+    "featured": false,
+    "params": {
+      "exposure": 0.08,
+      "contrast": 0.2,
+      "highlights": -0.16,
+      "shadows": 0.2,
+      "temperature": 0.3,
+      "tint": 0.04,
+      "vibrance": 0.3,
+      "saturation": 0.08,
+      "fade": 0,
+      "grain": 0.02,
+      "vignette": 0.16
+    }
+  },
+  {
+    "id": "food-dessert",
+    "name": "Dessert",
+    "family": "food",
+    "familyName": "Food & Table",
+    "familyBlurb": "Warm, appetizing color that makes the plate the main character.",
+    "familyColors": [
+      "#f0d9a8",
+      "#d98745",
+      "#5d7a4a"
+    ],
+    "vibe": "vivid",
+    "tags": [
+      "food",
+      "indoor"
+    ],
+    "note": "Soft, sweet, and pastel.",
+    "description": "Soft, sweet, and pastel. Warm, appetizing color that makes the plate the main character.",
+    "recommendedStrength": 0.88,
+    "swatches": [
+      "#eaf0a8",
+      "#c8d945",
+      "#4a7a64"
+    ],
+    "featured": false,
+    "params": {
+      "exposure": 0.22,
+      "contrast": 0.12,
+      "highlights": -0.16,
+      "shadows": 0.2,
+      "temperature": 0.24,
+      "tint": 0.08,
+      "vibrance": 0.3,
+      "saturation": 0.08,
+      "fade": 0.04,
+      "grain": 0.02,
+      "vignette": 0.1
+    }
+  },
+  {
+    "id": "food-fresh-market",
+    "name": "Fresh Market",
+    "family": "food",
+    "familyName": "Food & Table",
+    "familyBlurb": "Warm, appetizing color that makes the plate the main character.",
+    "familyColors": [
+      "#f0d9a8",
+      "#d98745",
+      "#5d7a4a"
+    ],
+    "vibe": "vivid",
+    "tags": [
+      "food",
+      "indoor"
+    ],
+    "note": "Picked this morning.",
+    "description": "Picked this morning. Warm, appetizing color that makes the plate the main character.",
+    "recommendedStrength": 0.94,
+    "swatches": [
+      "#e7f0a8",
+      "#bcd945",
+      "#4a7a69"
+    ],
+    "featured": false,
+    "params": {
+      "exposure": 0.14,
+      "contrast": 0.16,
+      "highlights": -0.16,
+      "shadows": 0.2,
+      "temperature": 0.28,
+      "tint": 0.04,
+      "vibrance": 0.38,
+      "saturation": 0.06,
+      "fade": 0,
+      "grain": 0.02,
+      "vignette": 0.1
+    }
+  },
+  {
+    "id": "food-table-light",
+    "name": "Table Light",
+    "family": "food",
+    "familyName": "Food & Table",
+    "familyBlurb": "Warm, appetizing color that makes the plate the main character.",
+    "familyColors": [
+      "#f0d9a8",
+      "#d98745",
+      "#5d7a4a"
+    ],
+    "vibe": "vivid",
+    "tags": [
+      "food",
+      "indoor"
+    ],
+    "note": "Window light, no flash.",
+    "description": "Window light, no flash. Warm, appetizing color that makes the plate the main character.",
+    "recommendedStrength": 0.9,
+    "swatches": [
+      "#e3f0a8",
+      "#b0d945",
+      "#4a7a6f"
+    ],
+    "featured": false,
+    "params": {
+      "exposure": 0.2,
+      "contrast": 0.12,
+      "highlights": -0.22,
+      "shadows": 0.28,
+      "temperature": 0.24,
+      "tint": 0.04,
+      "vibrance": 0.3,
+      "saturation": 0.08,
+      "fade": 0,
+      "grain": 0.02,
+      "vignette": 0.1
+    }
+  },
+  {
+    "id": "food-picnic",
+    "name": "Picnic",
+    "family": "food",
+    "familyName": "Food & Table",
+    "familyBlurb": "Warm, appetizing color that makes the plate the main character.",
+    "familyColors": [
+      "#f0d9a8",
+      "#d98745",
+      "#5d7a4a"
+    ],
+    "vibe": "vivid",
+    "tags": [
+      "food",
+      "indoor"
+    ],
+    "note": "Easy, outdoors, film-ish.",
+    "description": "Easy, outdoors, film-ish. Warm, appetizing color that makes the plate the main character.",
+    "recommendedStrength": 0.9,
+    "swatches": [
+      "#dff0a8",
+      "#a3d945",
+      "#4a7a75"
+    ],
+    "featured": false,
+    "params": {
+      "exposure": 0.14,
+      "contrast": 0.12,
+      "highlights": -0.16,
+      "shadows": 0.2,
+      "temperature": 0.3,
+      "tint": 0.04,
+      "vibrance": 0.36,
+      "saturation": 0.08,
+      "fade": 0.06,
+      "grain": 0.06,
+      "vignette": 0.1
+    }
+  },
+  {
+    "id": "travel-wanderlust",
+    "name": "Wanderlust",
+    "family": "travel",
+    "familyName": "Travel & Vivid",
+    "familyBlurb": "Blue skies, sun-warmed streets, and color that earns its passport.",
+    "familyColors": [
+      "#f1e6c8",
+      "#3f8ea8",
+      "#e28a4a"
+    ],
+    "vibe": "vivid",
+    "tags": [
+      "travel",
+      "landscape"
+    ],
+    "note": "Make any place feel like a postcard.",
+    "description": "Make any place feel like a postcard. Blue skies, sun-warmed streets, and color that earns its passport.",
+    "recommendedStrength": 0.9,
+    "swatches": [
+      "#f1e6c8",
+      "#3f8ea8",
+      "#e28a4a"
+    ],
+    "featured": true,
+    "params": {
+      "exposure": 0.14,
+      "contrast": 0.22,
+      "highlights": -0.2,
+      "shadows": 0.24,
+      "temperature": 0.06,
+      "tint": 0,
+      "vibrance": 0.42,
+      "saturation": 0.08,
+      "fade": 0.02,
+      "grain": 0.04,
+      "vignette": 0.08
+    }
+  },
+  {
+    "id": "travel-postcard",
+    "name": "Postcard",
+    "family": "travel",
+    "familyName": "Travel & Vivid",
+    "familyBlurb": "Blue skies, sun-warmed streets, and color that earns its passport.",
+    "familyColors": [
+      "#f1e6c8",
+      "#3f8ea8",
+      "#e28a4a"
+    ],
+    "vibe": "vivid",
+    "tags": [
+      "travel",
+      "landscape"
+    ],
+    "note": "Warm, friendly, and saturated.",
+    "description": "Warm, friendly, and saturated. Blue skies, sun-warmed streets, and color that earns its passport.",
+    "recommendedStrength": 0.88,
+    "swatches": [
+      "#f1e8c8",
+      "#3f85a8",
+      "#e29c4a"
+    ],
+    "featured": false,
+    "params": {
+      "exposure": 0.1,
+      "contrast": 0.18,
+      "highlights": -0.24,
+      "shadows": 0.24,
+      "temperature": 0.1,
+      "tint": 0,
+      "vibrance": 0.34,
+      "saturation": 0.12,
+      "fade": 0.02,
+      "grain": 0.04,
+      "vignette": 0.08
+    }
+  },
+  {
+    "id": "travel-coastline",
+    "name": "Coastline",
+    "family": "travel",
+    "familyName": "Travel & Vivid",
+    "familyBlurb": "Blue skies, sun-warmed streets, and color that earns its passport.",
+    "familyColors": [
+      "#f1e6c8",
+      "#3f8ea8",
+      "#e28a4a"
+    ],
+    "vibe": "vivid",
+    "tags": [
+      "travel",
+      "landscape"
+    ],
+    "note": "Salt air and blue water.",
+    "description": "Salt air and blue water. Blue skies, sun-warmed streets, and color that earns its passport.",
+    "recommendedStrength": 0.88,
+    "swatches": [
+      "#f1eac8",
+      "#3f7ca8",
+      "#e2ad4a"
+    ],
+    "featured": false,
+    "params": {
+      "exposure": 0.1,
+      "contrast": 0.18,
+      "highlights": -0.2,
+      "shadows": 0.28,
+      "temperature": -0.02,
+      "tint": -0.04,
+      "vibrance": 0.34,
+      "saturation": 0.08,
+      "fade": 0.02,
+      "grain": 0.04,
+      "vignette": 0.08
+    }
+  },
+  {
+    "id": "travel-city-break",
+    "name": "City Break",
+    "family": "travel",
+    "familyName": "Travel & Vivid",
+    "familyBlurb": "Blue skies, sun-warmed streets, and color that earns its passport.",
+    "familyColors": [
+      "#f1e6c8",
+      "#3f8ea8",
+      "#e28a4a"
+    ],
+    "vibe": "vivid",
+    "tags": [
+      "travel",
+      "landscape"
+    ],
+    "note": "Concrete, glass, and late lunch.",
+    "description": "Concrete, glass, and late lunch. Blue skies, sun-warmed streets, and color that earns its passport.",
+    "recommendedStrength": 0.92,
+    "swatches": [
+      "#f1ecc8",
+      "#3f74a8",
+      "#e2bf4a"
+    ],
+    "featured": false,
+    "params": {
+      "exposure": 0.1,
+      "contrast": 0.24,
+      "highlights": -0.26,
+      "shadows": 0.24,
+      "temperature": 0.06,
+      "tint": 0,
+      "vibrance": 0.34,
+      "saturation": 0.08,
+      "fade": 0.02,
+      "grain": 0.08,
+      "vignette": 0.08
+    }
+  },
+  {
+    "id": "travel-mountain-air",
+    "name": "Mountain Air",
+    "family": "travel",
+    "familyName": "Travel & Vivid",
+    "familyBlurb": "Blue skies, sun-warmed streets, and color that earns its passport.",
+    "familyColors": [
+      "#f1e6c8",
+      "#3f8ea8",
+      "#e28a4a"
+    ],
+    "vibe": "vivid",
+    "tags": [
+      "travel",
+      "landscape"
+    ],
+    "note": "Cool, crisp, and wide open.",
+    "description": "Cool, crisp, and wide open. Blue skies, sun-warmed streets, and color that earns its passport.",
+    "recommendedStrength": 0.86,
+    "swatches": [
+      "#f1eec8",
+      "#3f6ba8",
+      "#e2d14a"
+    ],
+    "featured": false,
+    "params": {
+      "exposure": 0.1,
+      "contrast": 0.18,
+      "highlights": -0.2,
+      "shadows": 0.3,
+      "temperature": 0,
+      "tint": 0,
+      "vibrance": 0.38,
+      "saturation": 0.04,
+      "fade": 0.02,
+      "grain": 0.04,
+      "vignette": 0.08
+    }
+  },
+  {
+    "id": "travel-road-trip",
+    "name": "Road Trip",
+    "family": "travel",
+    "familyName": "Travel & Vivid",
+    "familyBlurb": "Blue skies, sun-warmed streets, and color that earns its passport.",
+    "familyColors": [
+      "#f1e6c8",
+      "#3f8ea8",
+      "#e28a4a"
+    ],
+    "vibe": "vivid",
+    "tags": [
+      "travel",
+      "landscape"
+    ],
+    "note": "Windows down, film warm.",
+    "description": "Windows down, film warm. Blue skies, sun-warmed streets, and color that earns its passport.",
+    "recommendedStrength": 0.88,
+    "swatches": [
+      "#f1f0c8",
+      "#3f62a8",
+      "#e1e24a"
+    ],
+    "featured": false,
+    "params": {
+      "exposure": 0.1,
+      "contrast": 0.22,
+      "highlights": -0.2,
+      "shadows": 0.24,
+      "temperature": 0.16,
+      "tint": 0,
+      "vibrance": 0.34,
+      "saturation": 0.08,
+      "fade": 0.06,
+      "grain": 0.08,
+      "vignette": 0.08
+    }
+  },
+  {
+    "id": "travel-tropical",
+    "name": "Tropical",
+    "family": "travel",
+    "familyName": "Travel & Vivid",
+    "familyBlurb": "Blue skies, sun-warmed streets, and color that earns its passport.",
+    "familyColors": [
+      "#f1e6c8",
+      "#3f8ea8",
+      "#e28a4a"
+    ],
+    "vibe": "vivid",
+    "tags": [
+      "travel",
+      "landscape"
+    ],
+    "note": "Lush and bright.",
+    "description": "Lush and bright. Blue skies, sun-warmed streets, and color that earns its passport.",
+    "recommendedStrength": 0.92,
+    "swatches": [
+      "#f0f1c8",
+      "#3f59a8",
+      "#d0e24a"
+    ],
+    "featured": false,
+    "params": {
+      "exposure": 0.14,
+      "contrast": 0.18,
+      "highlights": -0.2,
+      "shadows": 0.24,
+      "temperature": 0.06,
+      "tint": 0.04,
+      "vibrance": 0.42,
+      "saturation": 0.14,
+      "fade": 0.02,
+      "grain": 0.04,
+      "vignette": 0.08
+    }
+  },
+  {
+    "id": "travel-old-town",
+    "name": "Old Town",
+    "family": "travel",
+    "familyName": "Travel & Vivid",
+    "familyBlurb": "Blue skies, sun-warmed streets, and color that earns its passport.",
+    "familyColors": [
+      "#f1e6c8",
+      "#3f8ea8",
+      "#e28a4a"
+    ],
+    "vibe": "vivid",
+    "tags": [
+      "travel",
+      "landscape"
+    ],
+    "note": "Sun-baked streets.",
+    "description": "Sun-baked streets. Blue skies, sun-warmed streets, and color that earns its passport.",
+    "recommendedStrength": 0.88,
+    "swatches": [
+      "#eef1c8",
+      "#3f51a8",
+      "#bee24a"
+    ],
+    "featured": false,
+    "params": {
+      "exposure": 0.1,
+      "contrast": 0.14,
+      "highlights": -0.2,
+      "shadows": 0.24,
+      "temperature": 0.16,
+      "tint": 0,
+      "vibrance": 0.34,
+      "saturation": 0.12,
+      "fade": 0.06,
+      "grain": 0.04,
+      "vignette": 0.08
+    }
+  },
+  {
+    "id": "travel-blue-hour",
+    "name": "Blue Hour",
+    "family": "travel",
+    "familyName": "Travel & Vivid",
+    "familyBlurb": "Blue skies, sun-warmed streets, and color that earns its passport.",
+    "familyColors": [
+      "#f1e6c8",
+      "#3f8ea8",
+      "#e28a4a"
+    ],
+    "vibe": "vivid",
+    "tags": [
+      "travel",
+      "landscape"
+    ],
+    "note": "The city just before dark.",
+    "description": "The city just before dark. Blue skies, sun-warmed streets, and color that earns its passport.",
+    "recommendedStrength": 0.86,
+    "swatches": [
+      "#ecf1c8",
+      "#3f48a8",
+      "#ace24a"
+    ],
+    "featured": false,
+    "params": {
+      "exposure": 0.02,
+      "contrast": 0.18,
+      "highlights": -0.2,
+      "shadows": 0.3,
+      "temperature": -0.06,
+      "tint": 0.04,
+      "vibrance": 0.34,
+      "saturation": 0.08,
+      "fade": 0.02,
+      "grain": 0.04,
+      "vignette": 0.08
+    }
+  },
+  {
+    "id": "travel-sunset-boulevard",
+    "name": "Sunset Boulevard",
+    "family": "travel",
+    "familyName": "Travel & Vivid",
+    "familyBlurb": "Blue skies, sun-warmed streets, and color that earns its passport.",
+    "familyColors": [
+      "#f1e6c8",
+      "#3f8ea8",
+      "#e28a4a"
+    ],
+    "vibe": "vivid",
+    "tags": [
+      "travel",
+      "landscape"
+    ],
+    "note": "Golden and a little theatrical.",
+    "description": "Golden and a little theatrical. Blue skies, sun-warmed streets, and color that earns its passport.",
+    "recommendedStrength": 0.92,
+    "swatches": [
+      "#eaf1c8",
+      "#3f3fa8",
+      "#9ae24a"
+    ],
+    "featured": false,
+    "params": {
+      "exposure": 0.1,
+      "contrast": 0.18,
+      "highlights": -0.24,
+      "shadows": 0.24,
+      "temperature": 0.2,
+      "tint": 0.04,
+      "vibrance": 0.34,
+      "saturation": 0.08,
+      "fade": 0.02,
+      "grain": 0.04,
+      "vignette": 0.12
+    }
+  },
+  {
+    "id": "travel-atlas",
+    "name": "Atlas",
+    "family": "travel",
+    "familyName": "Travel & Vivid",
+    "familyBlurb": "Blue skies, sun-warmed streets, and color that earns its passport.",
+    "familyColors": [
+      "#f1e6c8",
+      "#3f8ea8",
+      "#e28a4a"
+    ],
+    "vibe": "vivid",
+    "tags": [
+      "travel",
+      "landscape"
+    ],
+    "note": "Rich, editorial, and grounded.",
+    "description": "Rich, editorial, and grounded. Blue skies, sun-warmed streets, and color that earns its passport.",
+    "recommendedStrength": 0.88,
+    "swatches": [
+      "#e8f1c8",
+      "#473fa8",
+      "#89e24a"
+    ],
+    "featured": false,
+    "params": {
+      "exposure": 0.1,
+      "contrast": 0.24,
+      "highlights": -0.2,
+      "shadows": 0.24,
+      "temperature": 0.08,
+      "tint": 0,
+      "vibrance": 0.34,
+      "saturation": 0.12,
+      "fade": 0.02,
+      "grain": 0.04,
+      "vignette": 0.08
+    }
+  },
+  {
+    "id": "travel-passport",
+    "name": "Passport",
+    "family": "travel",
+    "familyName": "Travel & Vivid",
+    "familyBlurb": "Blue skies, sun-warmed streets, and color that earns its passport.",
+    "familyColors": [
+      "#f1e6c8",
+      "#3f8ea8",
+      "#e28a4a"
+    ],
+    "vibe": "vivid",
+    "tags": [
+      "travel",
+      "landscape"
+    ],
+    "note": "A faded stamp in a full book.",
+    "description": "A faded stamp in a full book. Blue skies, sun-warmed streets, and color that earns its passport.",
+    "recommendedStrength": 0.88,
+    "swatches": [
+      "#e5f1c8",
+      "#503fa8",
+      "#77e24a"
+    ],
+    "featured": false,
+    "params": {
+      "exposure": 0.14,
+      "contrast": 0.18,
+      "highlights": -0.2,
+      "shadows": 0.24,
+      "temperature": 0.06,
+      "tint": 0,
+      "vibrance": 0.4,
+      "saturation": 0.08,
+      "fade": 0.06,
+      "grain": 0.08,
+      "vignette": 0.08
+    }
+  },
+  {
+    "id": "portrait-soft-skin",
+    "name": "Soft Skin",
+    "family": "portrait",
+    "familyName": "Portrait & Skin",
+    "familyBlurb": "Warm, soft, and skin-first — flattering color without the plastic glow.",
+    "familyColors": [
+      "#e7c0a4",
+      "#d18b73",
+      "#6d4b42"
+    ],
+    "vibe": "warm",
+    "tags": [
+      "portrait",
+      "indoor",
+      "travel"
+    ],
+    "note": "Gentle on faces, easy on the eye.",
+    "description": "Gentle on faces, easy on the eye. Warm, soft, and skin-first — flattering color without the plastic glow.",
+    "recommendedStrength": 0.88,
+    "swatches": [
+      "#e7c0a4",
+      "#d18b73",
+      "#6d4b42"
+    ],
+    "featured": true,
+    "params": {
+      "exposure": 0.1,
+      "contrast": -0.04,
+      "highlights": -0.2,
+      "shadows": 0.28,
+      "temperature": 0.16,
+      "tint": 0.03,
+      "vibrance": 0.12,
+      "saturation": -0.04,
+      "fade": 0.09,
+      "grain": 0.04,
+      "vignette": 0.16
+    }
+  },
+  {
+    "id": "portrait-studio-glow",
+    "name": "Studio Glow",
+    "family": "portrait",
+    "familyName": "Portrait & Skin",
+    "familyBlurb": "Warm, soft, and skin-first — flattering color without the plastic glow.",
+    "familyColors": [
+      "#e7c0a4",
+      "#d18b73",
+      "#6d4b42"
+    ],
+    "vibe": "warm",
+    "tags": [
+      "portrait",
+      "indoor",
+      "travel"
+    ],
+    "note": "Softbox light, editorial finish.",
+    "description": "Softbox light, editorial finish. Warm, soft, and skin-first — flattering color without the plastic glow.",
+    "recommendedStrength": 0.86,
+    "swatches": [
+      "#e7c3a4",
+      "#d19373",
+      "#6d5042"
+    ],
+    "featured": false,
+    "params": {
+      "exposure": 0.16,
+      "contrast": 0,
+      "highlights": -0.1,
+      "shadows": 0.32,
+      "temperature": 0.16,
+      "tint": 0.03,
+      "vibrance": 0.12,
+      "saturation": -0.04,
+      "fade": 0.05,
+      "grain": 0.04,
+      "vignette": 0.16
+    }
+  },
+  {
+    "id": "portrait-natural",
+    "name": "Natural",
+    "family": "portrait",
+    "familyName": "Portrait & Skin",
+    "familyBlurb": "Warm, soft, and skin-first — flattering color without the plastic glow.",
+    "familyColors": [
+      "#e7c0a4",
+      "#d18b73",
+      "#6d4b42"
+    ],
+    "vibe": "warm",
+    "tags": [
+      "portrait",
+      "indoor",
+      "travel"
+    ],
+    "note": "Like you, on a good day.",
+    "description": "Like you, on a good day. Warm, soft, and skin-first — flattering color without the plastic glow.",
+    "recommendedStrength": 0.86,
+    "swatches": [
+      "#e7c7a4",
+      "#d19b73",
+      "#6d5542"
+    ],
+    "featured": false,
+    "params": {
+      "exposure": 0.1,
+      "contrast": 0,
+      "highlights": -0.14,
+      "shadows": 0.28,
+      "temperature": 0.12,
+      "tint": 0.03,
+      "vibrance": 0.16,
+      "saturation": 0,
+      "fade": 0.05,
+      "grain": 0.04,
+      "vignette": 0.16
+    }
+  },
+  {
+    "id": "portrait-golden-skin",
+    "name": "Golden Skin",
+    "family": "portrait",
+    "familyName": "Portrait & Skin",
+    "familyBlurb": "Warm, soft, and skin-first — flattering color without the plastic glow.",
+    "familyColors": [
+      "#e7c0a4",
+      "#d18b73",
+      "#6d4b42"
+    ],
+    "vibe": "warm",
+    "tags": [
+      "portrait",
+      "indoor",
+      "travel"
+    ],
+    "note": "A little extra sun.",
+    "description": "A little extra sun. Warm, soft, and skin-first — flattering color without the plastic glow.",
+    "recommendedStrength": 0.9,
+    "swatches": [
+      "#e7caa4",
+      "#d1a273",
+      "#6d5a42"
+    ],
+    "featured": false,
+    "params": {
+      "exposure": 0.14,
+      "contrast": 0,
+      "highlights": -0.14,
+      "shadows": 0.32,
+      "temperature": 0.24,
+      "tint": 0.03,
+      "vibrance": 0.12,
+      "saturation": -0.04,
+      "fade": 0.05,
+      "grain": 0.04,
+      "vignette": 0.16
+    }
+  },
+  {
+    "id": "portrait-beauty",
+    "name": "Beauty",
+    "family": "portrait",
+    "familyName": "Portrait & Skin",
+    "familyBlurb": "Warm, soft, and skin-first — flattering color without the plastic glow.",
+    "familyColors": [
+      "#e7c0a4",
+      "#d18b73",
+      "#6d4b42"
+    ],
+    "vibe": "warm",
+    "tags": [
+      "portrait",
+      "indoor",
+      "travel"
+    ],
+    "note": "Clean, polished, close-up ready.",
+    "description": "Clean, polished, close-up ready. Warm, soft, and skin-first — flattering color without the plastic glow.",
+    "recommendedStrength": 0.84,
+    "swatches": [
+      "#e7cda4",
+      "#d1aa73",
+      "#6d5f42"
+    ],
+    "featured": false,
+    "params": {
+      "exposure": 0.1,
+      "contrast": 0.06,
+      "highlights": -0.2,
+      "shadows": 0.28,
+      "temperature": 0.16,
+      "tint": 0.03,
+      "vibrance": 0.18,
+      "saturation": -0.04,
+      "fade": 0.05,
+      "grain": 0.04,
+      "vignette": 0.16
+    }
+  },
+  {
+    "id": "portrait-editorial-skin",
+    "name": "Editorial Skin",
+    "family": "portrait",
+    "familyName": "Portrait & Skin",
+    "familyBlurb": "Warm, soft, and skin-first — flattering color without the plastic glow.",
+    "familyColors": [
+      "#e7c0a4",
+      "#d18b73",
+      "#6d4b42"
+    ],
+    "vibe": "warm",
+    "tags": [
+      "portrait",
+      "indoor",
+      "travel"
+    ],
+    "note": "Less glow, more character.",
+    "description": "Less glow, more character. Warm, soft, and skin-first — flattering color without the plastic glow.",
+    "recommendedStrength": 0.86,
+    "swatches": [
+      "#e7d1a4",
+      "#d1b273",
+      "#6d6442"
+    ],
+    "featured": false,
+    "params": {
+      "exposure": 0.1,
+      "contrast": 0.08,
+      "highlights": -0.18,
+      "shadows": 0.28,
+      "temperature": 0.16,
+      "tint": 0.03,
+      "vibrance": 0.12,
+      "saturation": -0.1,
+      "fade": 0.05,
+      "grain": 0.04,
+      "vignette": 0.16
+    }
+  },
+  {
+    "id": "portrait-backlit",
+    "name": "Backlit",
+    "family": "portrait",
+    "familyName": "Portrait & Skin",
+    "familyBlurb": "Warm, soft, and skin-first — flattering color without the plastic glow.",
+    "familyColors": [
+      "#e7c0a4",
+      "#d18b73",
+      "#6d4b42"
+    ],
+    "vibe": "warm",
+    "tags": [
+      "portrait",
+      "indoor",
+      "travel"
+    ],
+    "note": "Soft halos around the edges.",
+    "description": "Soft halos around the edges. Warm, soft, and skin-first — flattering color without the plastic glow.",
+    "recommendedStrength": 0.9,
+    "swatches": [
+      "#e7d4a4",
+      "#d1ba73",
+      "#6d6942"
+    ],
+    "featured": false,
+    "params": {
+      "exposure": 0.14,
+      "contrast": 0,
+      "highlights": -0.08,
+      "shadows": 0.36,
+      "temperature": 0.16,
+      "tint": 0.03,
+      "vibrance": 0.12,
+      "saturation": -0.04,
+      "fade": 0.09,
+      "grain": 0.04,
+      "vignette": 0.16
+    }
+  },
+  {
+    "id": "portrait-window-light",
+    "name": "Window Light",
+    "family": "portrait",
+    "familyName": "Portrait & Skin",
+    "familyBlurb": "Warm, soft, and skin-first — flattering color without the plastic glow.",
+    "familyColors": [
+      "#e7c0a4",
+      "#d18b73",
+      "#6d4b42"
+    ],
+    "vibe": "warm",
+    "tags": [
+      "portrait",
+      "indoor",
+      "travel"
+    ],
+    "note": "Quiet, directional, honest.",
+    "description": "Quiet, directional, honest. Warm, soft, and skin-first — flattering color without the plastic glow.",
+    "recommendedStrength": 0.86,
+    "swatches": [
+      "#e7d7a4",
+      "#d1c273",
+      "#6c6d42"
+    ],
+    "featured": false,
+    "params": {
+      "exposure": 0.1,
+      "contrast": -0.06,
+      "highlights": -0.14,
+      "shadows": 0.34,
+      "temperature": 0.12,
+      "tint": 0.03,
+      "vibrance": 0.12,
+      "saturation": -0.04,
+      "fade": 0.05,
+      "grain": 0.04,
+      "vignette": 0.16
+    }
+  },
+  {
+    "id": "portrait-warm-portrait",
+    "name": "Warm Portrait",
+    "family": "portrait",
+    "familyName": "Portrait & Skin",
+    "familyBlurb": "Warm, soft, and skin-first — flattering color without the plastic glow.",
+    "familyColors": [
+      "#e7c0a4",
+      "#d18b73",
+      "#6d4b42"
+    ],
+    "vibe": "warm",
+    "tags": [
+      "portrait",
+      "indoor",
+      "travel"
+    ],
+    "note": "Rich and inviting.",
+    "description": "Rich and inviting. Warm, soft, and skin-first — flattering color without the plastic glow.",
+    "recommendedStrength": 0.84,
+    "swatches": [
+      "#e7dba4",
+      "#d1ca73",
+      "#676d42"
+    ],
+    "featured": false,
+    "params": {
+      "exposure": 0.1,
+      "contrast": 0,
+      "highlights": -0.14,
+      "shadows": 0.28,
+      "temperature": 0.24,
+      "tint": 0.07,
+      "vibrance": 0.12,
+      "saturation": 0,
+      "fade": 0.05,
+      "grain": 0.04,
+      "vignette": 0.16
+    }
+  },
+  {
+    "id": "portrait-cool-portrait",
+    "name": "Cool Portrait",
+    "family": "portrait",
+    "familyName": "Portrait & Skin",
+    "familyBlurb": "Warm, soft, and skin-first — flattering color without the plastic glow.",
+    "familyColors": [
+      "#e7c0a4",
+      "#d18b73",
+      "#6d4b42"
+    ],
+    "vibe": "warm",
+    "tags": [
+      "portrait",
+      "indoor",
+      "travel"
+    ],
+    "note": "A clean, modern edge.",
+    "description": "A clean, modern edge. Warm, soft, and skin-first — flattering color without the plastic glow.",
+    "recommendedStrength": 0.9,
+    "swatches": [
+      "#e7dea4",
+      "#d1d173",
+      "#626d42"
+    ],
+    "featured": false,
+    "params": {
+      "exposure": 0.1,
+      "contrast": 0,
+      "highlights": -0.14,
+      "shadows": 0.28,
+      "temperature": 0.04,
+      "tint": 0.07,
+      "vibrance": 0.12,
+      "saturation": -0.08,
+      "fade": 0.05,
+      "grain": 0.04,
+      "vignette": 0.16
+    }
+  },
+  {
+    "id": "portrait-rose",
+    "name": "Rose",
+    "family": "portrait",
+    "familyName": "Portrait & Skin",
+    "familyBlurb": "Warm, soft, and skin-first — flattering color without the plastic glow.",
+    "familyColors": [
+      "#e7c0a4",
+      "#d18b73",
+      "#6d4b42"
+    ],
+    "vibe": "warm",
+    "tags": [
+      "portrait",
+      "indoor",
+      "travel"
+    ],
+    "note": "A soft flush of color.",
+    "description": "A soft flush of color. Warm, soft, and skin-first — flattering color without the plastic glow.",
+    "recommendedStrength": 0.86,
+    "swatches": [
+      "#e7e2a4",
+      "#c9d173",
+      "#5d6d42"
+    ],
+    "featured": false,
+    "params": {
+      "exposure": 0.1,
+      "contrast": 0,
+      "highlights": -0.14,
+      "shadows": 0.28,
+      "temperature": 0.2,
+      "tint": 0.13,
+      "vibrance": 0.12,
+      "saturation": -0.04,
+      "fade": 0.09,
+      "grain": 0.04,
+      "vignette": 0.16
+    }
+  },
+  {
+    "id": "portrait-soft-contrast",
+    "name": "Soft Contrast",
+    "family": "portrait",
+    "familyName": "Portrait & Skin",
+    "familyBlurb": "Warm, soft, and skin-first — flattering color without the plastic glow.",
+    "familyColors": [
+      "#e7c0a4",
+      "#d18b73",
+      "#6d4b42"
+    ],
+    "vibe": "warm",
+    "tags": [
+      "portrait",
+      "indoor",
+      "travel"
+    ],
+    "note": "Low-key, film-soft skin.",
+    "description": "Low-key, film-soft skin. Warm, soft, and skin-first — flattering color without the plastic glow.",
+    "recommendedStrength": 0.86,
+    "swatches": [
+      "#e7e5a4",
+      "#c1d173",
+      "#586d42"
+    ],
+    "featured": false,
+    "params": {
+      "exposure": 0.1,
+      "contrast": -0.1,
+      "highlights": -0.14,
+      "shadows": 0.28,
+      "temperature": 0.16,
+      "tint": 0.03,
+      "vibrance": 0.12,
+      "saturation": -0.04,
+      "fade": 0.11,
+      "grain": 0.08,
+      "vignette": 0.16
+    }
+  },
+  {
+    "id": "night-neon",
+    "name": "Neon",
+    "family": "night",
+    "familyName": "Night & Neon",
+    "familyBlurb": "City light, deep blue, and a hint of electric color.",
+    "familyColors": [
+      "#182036",
+      "#3f5f9c",
+      "#e24f6b"
+    ],
+    "vibe": "moody",
+    "tags": [
+      "night",
+      "travel"
+    ],
+    "note": "Pink and blue after dark.",
+    "description": "Pink and blue after dark. City light, deep blue, and a hint of electric color.",
+    "recommendedStrength": 0.87,
+    "swatches": [
+      "#182036",
+      "#3f5f9c",
+      "#e24f6b"
+    ],
+    "featured": true,
+    "params": {
+      "exposure": 0.06,
+      "contrast": 0.24,
+      "highlights": -0.22,
+      "shadows": 0.34,
+      "temperature": -0.24,
+      "tint": 0.16,
+      "vibrance": 0.34,
+      "saturation": 0.02,
+      "fade": 0.05,
+      "grain": 0.24,
+      "vignette": 0.3
+    }
+  },
+  {
+    "id": "night-city-lights",
+    "name": "City Lights",
+    "family": "night",
+    "familyName": "Night & Neon",
+    "familyBlurb": "City light, deep blue, and a hint of electric color.",
+    "familyColors": [
+      "#182036",
+      "#3f5f9c",
+      "#e24f6b"
+    ],
+    "vibe": "moody",
+    "tags": [
+      "night",
+      "travel"
+    ],
+    "note": "Bokeh and traffic streaks.",
+    "description": "Bokeh and traffic streaks. City light, deep blue, and a hint of electric color.",
+    "recommendedStrength": 0.85,
+    "swatches": [
+      "#181e36",
+      "#3f579c",
+      "#e24f5a"
+    ],
+    "featured": false,
+    "params": {
+      "exposure": 0.1,
+      "contrast": 0.2,
+      "highlights": -0.26,
+      "shadows": 0.34,
+      "temperature": -0.24,
+      "tint": 0.08,
+      "vibrance": 0.26,
+      "saturation": 0.02,
+      "fade": 0.05,
+      "grain": 0.28,
+      "vignette": 0.3
+    }
+  },
+  {
+    "id": "night-night-owl",
+    "name": "Night Owl",
+    "family": "night",
+    "familyName": "Night & Neon",
+    "familyBlurb": "City light, deep blue, and a hint of electric color.",
+    "familyColors": [
+      "#182036",
+      "#3f5f9c",
+      "#e24f6b"
+    ],
+    "vibe": "moody",
+    "tags": [
+      "night",
+      "travel"
+    ],
+    "note": "Still awake, still shooting.",
+    "description": "Still awake, still shooting. City light, deep blue, and a hint of electric color.",
+    "recommendedStrength": 0.85,
+    "swatches": [
+      "#181d36",
+      "#3f4f9c",
+      "#e2554f"
+    ],
+    "featured": false,
+    "params": {
+      "exposure": 0.12,
+      "contrast": 0.2,
+      "highlights": -0.22,
+      "shadows": 0.4,
+      "temperature": -0.24,
+      "tint": 0.08,
+      "vibrance": 0.26,
+      "saturation": 0.02,
+      "fade": 0.05,
+      "grain": 0.24,
+      "vignette": 0.34
+    }
+  },
+  {
+    "id": "night-after-dark",
+    "name": "After Dark",
+    "family": "night",
+    "familyName": "Night & Neon",
+    "familyBlurb": "City light, deep blue, and a hint of electric color.",
+    "familyColors": [
+      "#182036",
+      "#3f5f9c",
+      "#e24f6b"
+    ],
+    "vibe": "moody",
+    "tags": [
+      "night",
+      "travel"
+    ],
+    "note": "Deep, quiet black.",
+    "description": "Deep, quiet black. City light, deep blue, and a hint of electric color.",
+    "recommendedStrength": 0.89,
+    "swatches": [
+      "#181c36",
+      "#3f489c",
+      "#e2664f"
+    ],
+    "featured": false,
+    "params": {
+      "exposure": -0.02,
+      "contrast": 0.26,
+      "highlights": -0.22,
+      "shadows": 0.34,
+      "temperature": -0.24,
+      "tint": 0.08,
+      "vibrance": 0.26,
+      "saturation": 0.02,
+      "fade": 0.09,
+      "grain": 0.24,
+      "vignette": 0.3
+    }
+  },
+  {
+    "id": "night-blue-hour",
+    "name": "Blue Hour",
+    "family": "night",
+    "familyName": "Night & Neon",
+    "familyBlurb": "City light, deep blue, and a hint of electric color.",
+    "familyColors": [
+      "#182036",
+      "#3f5f9c",
+      "#e24f6b"
+    ],
+    "vibe": "moody",
+    "tags": [
+      "night",
+      "travel"
+    ],
+    "note": "Cool and cinematic.",
+    "description": "Cool and cinematic. City light, deep blue, and a hint of electric color.",
+    "recommendedStrength": 0.83,
+    "swatches": [
+      "#181a36",
+      "#3f409c",
+      "#e2784f"
+    ],
+    "featured": false,
+    "params": {
+      "exposure": 0.1,
+      "contrast": 0.2,
+      "highlights": -0.22,
+      "shadows": 0.34,
+      "temperature": -0.32,
+      "tint": 0.12,
+      "vibrance": 0.26,
+      "saturation": 0.02,
+      "fade": 0.09,
+      "grain": 0.24,
+      "vignette": 0.3
+    }
+  },
+  {
+    "id": "night-starlight",
+    "name": "Starlight",
+    "family": "night",
+    "familyName": "Night & Neon",
+    "familyBlurb": "City light, deep blue, and a hint of electric color.",
+    "familyColors": [
+      "#182036",
+      "#3f5f9c",
+      "#e24f6b"
+    ],
+    "vibe": "moody",
+    "tags": [
+      "night",
+      "travel"
+    ],
+    "note": "For the sky, not the street.",
+    "description": "For the sky, not the street. City light, deep blue, and a hint of electric color.",
+    "recommendedStrength": 0.85,
+    "swatches": [
+      "#181936",
+      "#463f9c",
+      "#e2894f"
+    ],
+    "featured": false,
+    "params": {
+      "exposure": 0.06,
+      "contrast": 0.2,
+      "highlights": -0.28,
+      "shadows": 0.38,
+      "temperature": -0.24,
+      "tint": 0.08,
+      "vibrance": 0.26,
+      "saturation": 0.02,
+      "fade": 0.05,
+      "grain": 0.3,
+      "vignette": 0.3
+    }
+  },
+  {
+    "id": "night-streetlight",
+    "name": "Streetlight",
+    "family": "night",
+    "familyName": "Night & Neon",
+    "familyBlurb": "City light, deep blue, and a hint of electric color.",
+    "familyColors": [
+      "#182036",
+      "#3f5f9c",
+      "#e24f6b"
+    ],
+    "vibe": "moody",
+    "tags": [
+      "night",
+      "travel"
+    ],
+    "note": "Warm sodium glow against blue.",
+    "description": "Warm sodium glow against blue. City light, deep blue, and a hint of electric color.",
+    "recommendedStrength": 0.89,
+    "swatches": [
+      "#191836",
+      "#4d3f9c",
+      "#e29a4f"
+    ],
+    "featured": false,
+    "params": {
+      "exposure": 0.1,
+      "contrast": 0.2,
+      "highlights": -0.22,
+      "shadows": 0.34,
+      "temperature": -0.14,
+      "tint": 0.08,
+      "vibrance": 0.26,
+      "saturation": 0.02,
+      "fade": 0.05,
+      "grain": 0.24,
+      "vignette": 0.34
+    }
+  },
+  {
+    "id": "night-late-night",
+    "name": "Late Night",
+    "family": "night",
+    "familyName": "Night & Neon",
+    "familyBlurb": "City light, deep blue, and a hint of electric color.",
+    "familyColors": [
+      "#182036",
+      "#3f5f9c",
+      "#e24f6b"
+    ],
+    "vibe": "moody",
+    "tags": [
+      "night",
+      "travel"
+    ],
+    "note": "Lo-fi and a little hazy.",
+    "description": "Lo-fi and a little hazy. City light, deep blue, and a hint of electric color.",
+    "recommendedStrength": 0.85,
+    "swatches": [
+      "#1a1836",
+      "#553f9c",
+      "#e2ab4f"
+    ],
+    "featured": false,
+    "params": {
+      "exposure": 0.06,
+      "contrast": 0.2,
+      "highlights": -0.22,
+      "shadows": 0.34,
+      "temperature": -0.24,
+      "tint": 0.08,
+      "vibrance": 0.26,
+      "saturation": -0.02,
+      "fade": 0.13,
+      "grain": 0.3,
+      "vignette": 0.3
+    }
+  },
+  {
+    "id": "night-electric",
+    "name": "Electric",
+    "family": "night",
+    "familyName": "Night & Neon",
+    "familyBlurb": "City light, deep blue, and a hint of electric color.",
+    "familyColors": [
+      "#182036",
+      "#3f5f9c",
+      "#e24f6b"
+    ],
+    "vibe": "moody",
+    "tags": [
+      "night",
+      "travel"
+    ],
+    "note": "Charged color.",
+    "description": "Charged color. City light, deep blue, and a hint of electric color.",
+    "recommendedStrength": 0.83,
+    "swatches": [
+      "#1c1836",
+      "#5d3f9c",
+      "#e2bc4f"
+    ],
+    "featured": false,
+    "params": {
+      "exposure": 0.06,
+      "contrast": 0.26,
+      "highlights": -0.22,
+      "shadows": 0.34,
+      "temperature": -0.24,
+      "tint": 0.08,
+      "vibrance": 0.36,
+      "saturation": 0.06,
+      "fade": 0.05,
+      "grain": 0.24,
+      "vignette": 0.3
+    }
+  },
+  {
+    "id": "night-moonlit",
+    "name": "Moonlit",
+    "family": "night",
+    "familyName": "Night & Neon",
+    "familyBlurb": "City light, deep blue, and a hint of electric color.",
+    "familyColors": [
+      "#182036",
+      "#3f5f9c",
+      "#e24f6b"
+    ],
+    "vibe": "moody",
+    "tags": [
+      "night",
+      "travel"
+    ],
+    "note": "Pale, cool, and soft.",
+    "description": "Pale, cool, and soft. City light, deep blue, and a hint of electric color.",
+    "recommendedStrength": 0.89,
+    "swatches": [
+      "#1d1836",
+      "#653f9c",
+      "#e2cd4f"
+    ],
+    "featured": false,
+    "params": {
+      "exposure": 0.1,
+      "contrast": 0.2,
+      "highlights": -0.22,
+      "shadows": 0.34,
+      "temperature": -0.32,
+      "tint": 0.04,
+      "vibrance": 0.26,
+      "saturation": 0.02,
+      "fade": 0.05,
+      "grain": 0.24,
+      "vignette": 0.3
+    }
+  },
+  {
+    "id": "night-cinema-night",
+    "name": "Cinema Night",
+    "family": "night",
+    "familyName": "Night & Neon",
+    "familyBlurb": "City light, deep blue, and a hint of electric color.",
+    "familyColors": [
+      "#182036",
+      "#3f5f9c",
+      "#e24f6b"
+    ],
+    "vibe": "moody",
+    "tags": [
+      "night",
+      "travel"
+    ],
+    "note": "A24-ish shadows.",
+    "description": "A24-ish shadows. City light, deep blue, and a hint of electric color.",
+    "recommendedStrength": 0.85,
+    "swatches": [
+      "#1f1836",
+      "#6c3f9c",
+      "#e2df4f"
+    ],
+    "featured": false,
+    "params": {
+      "exposure": 0.06,
+      "contrast": 0.26,
+      "highlights": -0.22,
+      "shadows": 0.34,
+      "temperature": -0.24,
+      "tint": 0.12,
+      "vibrance": 0.26,
+      "saturation": 0.02,
+      "fade": 0.05,
+      "grain": 0.28,
+      "vignette": 0.34
+    }
+  },
+  {
+    "id": "night-midnight-oil",
+    "name": "Midnight Oil",
+    "family": "night",
+    "familyName": "Night & Neon",
+    "familyBlurb": "City light, deep blue, and a hint of electric color.",
+    "familyColors": [
+      "#182036",
+      "#3f5f9c",
+      "#e24f6b"
+    ],
+    "vibe": "moody",
+    "tags": [
+      "night",
+      "travel"
+    ],
+    "note": "Rich blacks, quiet color.",
+    "description": "Rich blacks, quiet color. City light, deep blue, and a hint of electric color.",
+    "recommendedStrength": 0.85,
+    "swatches": [
+      "#211836",
+      "#743f9c",
+      "#d4e24f"
+    ],
+    "featured": false,
+    "params": {
+      "exposure": 0,
+      "contrast": 0.24,
+      "highlights": -0.22,
+      "shadows": 0.38,
+      "temperature": -0.24,
+      "tint": 0.08,
+      "vibrance": 0.26,
+      "saturation": 0.02,
+      "fade": 0.07,
+      "grain": 0.24,
+      "vignette": 0.3
+    }
+  }
+]
