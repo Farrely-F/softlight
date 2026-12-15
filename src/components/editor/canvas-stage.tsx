@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, type PointerEvent as ReactPointerEvent } from 'react'
+import { useEffect, useMemo, useRef, type PointerEvent as ReactPointerEvent, type ReactNode } from 'react'
 import { Crop, Eye } from 'lucide-react'
 import { NEUTRAL_ADJUSTMENTS, effectiveForPreset } from '../../lib/adjustments'
 import { cn } from '../../lib/cn'
@@ -11,6 +11,8 @@ import { CropBar } from './crop-bar'
 interface CanvasStageProps {
   cropOpen: boolean
   onToggleCrop: () => void
+  /** Rendered under the preview, e.g. the AI prompt bar. */
+  footer?: ReactNode
 }
 
 interface DragState {
@@ -27,7 +29,7 @@ interface DragState {
   height: number
 }
 
-export function CanvasStage({ cropOpen, onToggleCrop }: CanvasStageProps) {
+export function CanvasStage({ cropOpen, onToggleCrop, footer }: CanvasStageProps) {
   const canvasRef = useRef<HTMLCanvasElement>(null)
   const dragRef = useRef<DragState | null>(null)
 
@@ -118,7 +120,7 @@ export function CanvasStage({ cropOpen, onToggleCrop }: CanvasStageProps) {
               <canvas
                 ref={canvasRef}
                 className={cn(
-                  'block w-auto max-h-[min(36vh,340px)] max-w-full object-contain sm:max-h-[min(58vh,620px)]',
+                  'block w-auto max-h-[min(33vh,360px)] max-w-full object-contain sm:max-h-[min(58vh,620px)]',
                   canDrag && 'cursor-grab active:cursor-grabbing',
                 )}
                 style={{ touchAction: canDrag ? 'none' : 'auto' }}
@@ -187,6 +189,7 @@ export function CanvasStage({ cropOpen, onToggleCrop }: CanvasStageProps) {
       </div>
 
       {cropOpen && <CropBar onClose={onToggleCrop} />}
+      {footer}
     </section>
   )
 }

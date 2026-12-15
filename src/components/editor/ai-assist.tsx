@@ -1,24 +1,19 @@
 import { useEffect, useRef, useState } from 'react'
-import { CheckCircle2, ExternalLink, Loader2, Sparkles } from 'lucide-react'
+import { CheckCircle2, Loader2 } from 'lucide-react'
 import { toast } from 'sonner'
+import { LensIcon } from '../ui/lens-icon'
 import { isAiConfigured, suggest, type AiSuggestion } from '../../lib/ai'
 import type { LoadedImage } from '../../types'
 import { createAiPreviewDataUrl } from '../../lib/image'
 import { PHOTO_TYPES, VIBES } from '../../lib/recommendations'
 import { useEditorStore } from '../../store/editor-store'
+import { AiSettings } from './ai-settings'
 
 const AI_TIMEOUT_MS = 20_000
-
-const ENDPOINT_PRESETS = [
-  { id: 'openrouter', label: 'OpenRouter', baseUrl: 'https://openrouter.ai/api/v1', model: 'qwen/qwen2.5-vl-72b-instruct:free' },
-  { id: 'openai', label: 'OpenAI', baseUrl: 'https://api.openai.com/v1', model: 'gpt-4o-mini' },
-  { id: 'local', label: 'Local / Ollama', baseUrl: 'http://localhost:11434/v1', model: 'qwen2.5vl' },
-] as const
 
 export function AiAssist() {
   const image = useEditorStore((state) => state.image)
   const config = useEditorStore((state) => state.aiConfig)
-  const setAiConfig = useEditorStore((state) => state.setAiConfig)
   const setPhotoType = useEditorStore((state) => state.setPhotoType)
   const setVibe = useEditorStore((state) => state.setVibe)
 
@@ -77,7 +72,7 @@ export function AiAssist() {
     <section className="rounded-[12px] border border-white/10 bg-[#141414] p-3">
       <div className="flex items-start gap-2.5">
         <span className="mt-0.5 grid size-6 shrink-0 place-items-center rounded-[7px] border border-[#f472d0]/20 bg-[#f472d0]/10 text-[#f472d0]">
-          <Sparkles className="size-3" />
+          <LensIcon className="size-3" />
         </span>
         <div>
           <h3 className="flex items-center gap-1.5 text-[12px] font-medium text-cream">
@@ -112,7 +107,7 @@ export function AiAssist() {
           disabled={loading || !image}
           className="pressable inline-flex items-center gap-1.5 rounded-[8px] bg-cream px-2.5 py-1.5 text-[11px] font-medium text-studio hover:bg-white disabled:opacity-50"
         >
-          {loading ? <Loader2 className="size-3 animate-spin" /> : <Sparkles className="size-3" />}
+          {loading ? <Loader2 className="size-3 animate-spin" /> : <LensIcon className="size-3" />}
           {loading ? 'Reading the light…' : configured ? 'Ask AI to read the photo' : 'Set up optional AI'}
         </button>
         {configured && (
@@ -128,89 +123,8 @@ export function AiAssist() {
       </div>
 
       {setupOpen && (
-        <div className="mt-3 space-y-3 rounded-[10px] border border-white/10 bg-[#0f0f0f] p-3">
-          <div>
-            <p className="mb-1.5 font-mono text-[9px] tracking-[0.06em] text-cream/35 uppercase">Quick fill</p>
-            <div className="flex flex-wrap gap-1.5">
-              {ENDPOINT_PRESETS.map((preset) => (
-                <button
-                  key={preset.id}
-                  type="button"
-                  onClick={() =>
-                    setAiConfig({
-                      baseUrl: preset.baseUrl,
-                      model: config.model.trim() ? config.model : preset.model,
-                    })
-                  }
-                  className="pressable rounded-[7px] border border-white/10 bg-[#141414] px-2 py-1 text-[10px] font-medium text-cream/55 hover:border-white/20 hover:text-cream"
-                >
-                  {preset.label}
-                </button>
-              ))}
-            </div>
-          </div>
-
-          <label className="block">
-            <span className="mb-1.5 block font-mono text-[9px] tracking-[0.06em] text-cream/35 uppercase">Endpoint URL</span>
-            <input
-              type="url"
-              value={config.baseUrl}
-              onChange={(event) => setAiConfig({ baseUrl: event.target.value })}
-              placeholder="https://openrouter.ai/api/v1"
-              autoComplete="off"
-              spellCheck={false}
-              className="h-8 w-full rounded-[8px] border border-white/10 bg-[#141414] px-2.5 text-[11px] text-cream placeholder:text-cream/25 focus:border-white/25 focus:outline-none"
-            />
-            <span className="mt-1 block text-[10px] leading-relaxed text-cream/30">
-              Base URL or full /chat/completions URL. Works with OpenRouter, OpenAI, Ollama /v1, vLLM, LiteLLM, and proxies.
-            </span>
-          </label>
-
-          <label className="block">
-            <span className="mb-1.5 block font-mono text-[9px] tracking-[0.06em] text-cream/35 uppercase">Vision model</span>
-            <input
-              type="text"
-              value={config.model}
-              onChange={(event) => setAiConfig({ model: event.target.value })}
-              placeholder="e.g. qwen/qwen2.5-vl-72b-instruct:free"
-              spellCheck={false}
-              className="h-8 w-full rounded-[8px] border border-white/10 bg-[#141414] px-2.5 text-[11px] text-cream placeholder:text-cream/25 focus:border-white/25 focus:outline-none"
-            />
-          </label>
-
-          <label className="block">
-            <span className="mb-1.5 block font-mono text-[9px] tracking-[0.06em] text-cream/35 uppercase">API key (optional for local)</span>
-            <input
-              type="password"
-              value={config.apiKey}
-              onChange={(event) => setAiConfig({ apiKey: event.target.value })}
-              placeholder="sk-or-…"
-              autoComplete="off"
-              spellCheck={false}
-              className="h-8 w-full rounded-[8px] border border-white/10 bg-[#141414] px-2.5 text-[11px] text-cream placeholder:text-cream/25 focus:border-white/25 focus:outline-none"
-            />
-          </label>
-
-          <div className="flex items-center justify-between gap-2">
-            <a
-              href="https://openrouter.ai/models"
-              target="_blank"
-              rel="noreferrer"
-              className="inline-flex items-center gap-1 text-[11px] font-medium text-cream/70 underline decoration-white/20 underline-offset-4 hover:text-cream"
-            >
-              Browse vision models <ExternalLink className="size-3" />
-            </a>
-            <button
-              type="button"
-              onClick={() => setSetupOpen(false)}
-              className="pressable rounded-[8px] border border-white/10 px-2.5 py-1.5 text-[11px] font-medium text-cream/70 hover:border-white/20 hover:text-cream"
-            >
-              Done
-            </button>
-          </div>
-          <p className="text-[11px] leading-relaxed text-cream/35">
-            Stored only in this browser. Requests go directly from the browser to your endpoint; use a server proxy if you do not want to expose a key. OpenRouter and OpenAI require a key, local endpoints often do not.
-          </p>
+        <div className="mt-3">
+          <AiSettings onDone={() => setSetupOpen(false)} />
         </div>
       )}
     </section>

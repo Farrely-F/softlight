@@ -1,10 +1,11 @@
 import { useCallback, useRef, useState } from 'react'
-import { ArrowUpRight, Check, Loader2, Play, Settings2, SlidersHorizontal, Sparkles, Sun, Upload } from 'lucide-react'
+import { ArrowUpRight, Check, Loader2, Play, Settings2, SlidersHorizontal, Sun, Upload } from 'lucide-react'
 import { toast } from 'sonner'
 import { SAMPLE_PHOTOS, type SamplePhoto } from '../lib/samples'
 import { FEATURED_PRESETS } from '../presets'
 import { useEditorStore } from '../store/editor-store'
 import { Logo } from '../components/ui/logo'
+import { LensIcon } from '../components/ui/lens-icon'
 
 const FAMILY_FILTER: Record<string, string> = {
   clean: 'saturate(.92) contrast(.95) brightness(1.08)',
@@ -372,7 +373,7 @@ function NodeFlowHero() {
 
         <div className="absolute bottom-4 left-1/2 w-[66%] -translate-x-1/2 rounded-[12px] border border-white/10 bg-[#161616]/95 px-3 py-2 shadow-[0_20px_40px_-18px_rgba(0,0,0,.9)]">
           <p className="flex items-center gap-1.5 truncate text-[10px] text-cream/75">
-            <Sparkles className="size-3 shrink-0 text-[#f472d0]" />
+            <LensIcon className="size-3 shrink-0 text-[#f472d0]" />
             golden hour portrait — warm, soft skin, a little grain
           </p>
           <div className="mt-2 flex items-center gap-1.5">
@@ -387,7 +388,7 @@ function NodeFlowHero() {
               <Settings2 className="size-2.5" />
             </span>
             <span className="ml-auto inline-flex items-center gap-1 rounded-[6px] bg-[#4ade80] px-1.5 py-1 text-[9px] font-medium text-[#08140d]">
-              <Sparkles className="size-2.5" />
+              <LensIcon className="size-2.5" />
               Auto-match
             </span>
           </div>

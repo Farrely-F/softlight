@@ -2,6 +2,7 @@ import tailwindcss from '@tailwindcss/vite'
 import react from '@vitejs/plugin-react'
 import { defineConfig, loadEnv } from 'vite'
 import { VitePWA } from 'vite-plugin-pwa'
+import { handleAiRequest } from './server/ai-proxy.mjs'
 
 export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, process.cwd(), '')
@@ -14,6 +15,17 @@ export default defineConfig(({ mode }) => {
       chunkSizeWarningLimit: 1500,
     },
     plugins: [
+      {
+        // Same optional AI proxy in dev as in `npm run server`, reading AI_* from .env.
+        name: 'softlight-ai-proxy',
+        configureServer(server) {
+          server.middlewares.use((req, res, next) => {
+            handleAiRequest(req, res, { ...process.env, ...env }).then((handled) => {
+              if (!handled) next()
+            }, next)
+          })
+        },
+      },
       react(),
       tailwindcss(),
       VitePWA({

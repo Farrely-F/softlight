@@ -2,6 +2,7 @@ import { create } from 'zustand'
 import { persist } from 'zustand/middleware'
 import type { AiConfig } from '../lib/ai'
 import { DEFAULT_AI_CONFIG, normalizeAiConfig } from '../lib/ai'
+import { loadSessionKey, saveSessionKey } from '../lib/secure-key'
 import { clampAdjustment, neutralAdjustments } from '../lib/adjustments'
 import { loadImageFile, loadImageFromUrl } from '../lib/image'
 import { getPreset } from '../presets'
@@ -71,7 +72,7 @@ export const useEditorStore = create<EditorState>()(
       error: null,
       favorites: [],
       recent: [],
-      aiConfig: { ...DEFAULT_AI_CONFIG },
+      aiConfig: { ...DEFAULT_AI_CONFIG, apiKey: loadSessionKey() },
       ...initialEdits,
 
       setView: (view) => set({ view }),
@@ -194,21 +195,25 @@ export const useEditorStore = create<EditorState>()(
       setVibe: (vibe) => set({ vibe }),
       setShowOriginal: (showOriginal) => set({ showOriginal }),
 
-      setAiConfig: (patch) => set({ aiConfig: { ...get().aiConfig, ...patch } }),
+      setAiConfig: (patch) => {
+        // The API key never reaches localStorage via the persisted store; it lives in sessionStorage.
+        if (patch.apiKey !== undefined) saveSessionKey(patch.apiKey)
+        set({ aiConfig: { ...get().aiConfig, ...patch } })
+      },
     }),
     {
       name: 'softlight-preferences',
       partialize: (state) => ({
         favorites: state.favorites,
         recent: state.recent,
-        aiConfig: state.aiConfig,
+        aiConfig: { ...state.aiConfig, apiKey: '' },
       }),
       merge: (persistedState, currentState) => {
         const persisted = persistedState as Partial<EditorState>
         return {
           ...currentState,
           ...persisted,
-          aiConfig: normalizeAiConfig(persisted.aiConfig),
+          aiConfig: { ...normalizeAiConfig(persisted.aiConfig), apiKey: loadSessionKey() },
         }
       },
     },

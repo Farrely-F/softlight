@@ -1,14 +1,18 @@
-import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { ArrowLeft, Download, ImagePlus, Loader2, RotateCcw } from 'lucide-react'
 import { toast } from 'sonner'
-import { cn } from '../lib/cn'
 import { useEditorStore } from '../store/editor-store'
 import { Logo } from '../components/ui/logo'
+import { LensIcon } from '../components/ui/lens-icon'
 import { FileDropZone } from '../components/ui/file-drop-zone'
 import { PresetPanel } from '../components/editor/preset-panel'
 import { CanvasStage } from '../components/editor/canvas-stage'
 import { AdjustPanel } from '../components/editor/adjust-panel'
 import { ExportSheet } from '../components/editor/export-sheet'
+import { CanvasPromptBar } from '../components/editor/canvas-prompt-bar'
+import { AiChatDrawer } from '../components/editor/ai-chat-drawer'
+import { MobileDock, MobileSheet, type SheetTab } from '../components/editor/mobile-sheet'
+import { SHEET_SNAPS } from '../components/editor/sheet-constants'
 
 function useIsDesktop(): boolean {
   const [isDesktop, setIsDesktop] = useState(() =>
@@ -38,9 +42,29 @@ export function EditorPage() {
 
   const [cropOpen, setCropOpen] = useState(false)
   const [exportOpen, setExportOpen] = useState(false)
-  const [mobileTab, setMobileTab] = useState<'presets' | 'adjust'>('presets')
+  const [chatOpen, setChatOpen] = useState(false)
+  const [sheetTab, setSheetTab] = useState<SheetTab>('presets')
+  const [sheetOpen, setSheetOpen] = useState(true)
+  const stageRef = useRef<HTMLDivElement>(null)
+  const [stageInset, setStageInset] = useState(0)
+  const [snap, setSnap] = useState<number | string | null>(SHEET_SNAPS[0])
 
   const closeExport = useCallback(() => setExportOpen(false), [])
+  const closeChat = useCallback(() => setChatOpen(false), [])
+  const openSheet = useCallback((tab: SheetTab) => {
+    setSheetTab(tab)
+    setSnap(tab === 'ai' ? SHEET_SNAPS[1] : SHEET_SNAPS[0])
+    setSheetOpen(true)
+  }, [])
+  // Keep the photo stage exactly above the sheet (only at the low snap; expanding just covers it).
+  const handleSheetTop = useCallback((top: number | null) => {
+    if (top === null) return setStageInset(0)
+    const stage = stageRef.current
+    if (!stage || top < window.innerHeight * 0.5) return
+    setStageInset(Math.max(0, Math.round(stage.getBoundingClientRect().bottom - top)))
+  }, [])
+  const openChat = useCallback(() => (isDesktop ? setChatOpen(true) : openSheet('ai')), [isDesktop, openSheet])
+  const agentUi = useMemo(() => ({ openExport: () => { setChatOpen(false); setSheetOpen(false); setExportOpen(true) } }), [])
 
   const handleFile = async (file: File) => {
     const ok = await loadFile(file)
@@ -95,6 +119,8 @@ export function EditorPage() {
     setExportOpen(false)
     setView('home')
   }
+
+  const promptBar = <CanvasPromptBar ui={agentUi} onSetup={openChat} />
 
   return (
     <div className="flex h-dvh min-h-[520px] flex-col overflow-hidden bg-[#090808] text-cream">
@@ -161,6 +187,16 @@ export function EditorPage() {
               </button>
               <button
                 type="button"
+                onClick={openChat}
+                aria-label="Open AI agent"
+                title="AI agent"
+                className="pressable inline-flex size-8 items-center justify-center gap-1.5 rounded-[8px] border border-[#f472d0]/25 bg-[#f472d0]/10 text-[#f472d0] hover:border-[#f472d0]/40 sm:w-auto sm:px-2.5"
+              >
+                <LensIcon className="size-3.5" />
+                <span className="hidden text-[11px] font-medium sm:inline">AI agent</span>
+              </button>
+              <button
+                type="button"
                 onClick={resetAll}
                 aria-label="Reset adjustments"
                 title="Reset adjustments"
@@ -207,47 +243,34 @@ export function EditorPage() {
       ) : isDesktop ? (
         <div className="studio-texture flex min-h-0 flex-1 gap-3 p-3">
           <PresetPanel />
-          <CanvasStage cropOpen={cropOpen} onToggleCrop={() => setCropOpen((open) => !open)} />
+          <CanvasStage cropOpen={cropOpen} onToggleCrop={() => setCropOpen((open) => !open)} footer={promptBar} />
           <AdjustPanel />
         </div>
       ) : (
         <div className="studio-texture flex min-h-0 flex-1 flex-col">
-          <div className="min-h-0 flex-1">
-            <CanvasStage cropOpen={cropOpen} onToggleCrop={() => setCropOpen((open) => !open)} />
+          {/* The photo gets the whole screen; while the sheet sits at its low snap the stage shrinks above it. */}
+          <div ref={stageRef} className="flex min-h-0 flex-1 flex-col" style={{ paddingBottom: sheetOpen ? stageInset : 0 }}>
+            <CanvasStage cropOpen={cropOpen} onToggleCrop={() => setCropOpen((open) => !open)} footer={promptBar} />
           </div>
-          <div className="flex h-[46svh] max-h-[470px] min-h-[292px] shrink-0 flex-col p-2 pt-0">
-            <div className="mb-2 grid grid-cols-2 gap-1 rounded-[10px] border border-white/10 bg-[#141414] p-1">
-              <MobileTab active={mobileTab === 'presets'} onClick={() => setMobileTab('presets')}>
-                Presets
-              </MobileTab>
-              <MobileTab active={mobileTab === 'adjust'} onClick={() => setMobileTab('adjust')}>
-                Adjust
-              </MobileTab>
-            </div>
-            <div className="min-h-0 flex-1 overflow-hidden">
-              {mobileTab === 'presets' ? <PresetPanel /> : <AdjustPanel />}
-            </div>
-          </div>
+          <MobileDock onOpen={openSheet} />
         </div>
       )}
 
-      <ExportSheet open={exportOpen} onClose={closeExport} />
-    </div>
-  )
-}
-
-function MobileTab({ active, onClick, children }: { active: boolean; onClick: () => void; children: ReactNode }) {
-  return (
-    <button
-      type="button"
-      onClick={onClick}
-      aria-pressed={active}
-      className={cn(
-        'rounded-[8px] px-3 py-1.5 text-[11px] font-medium transition-colors duration-200 ease-[var(--ease-out)]',
-        active ? 'border border-white/10 bg-[#2a2a2a] text-cream' : 'text-cream/40 hover:text-cream/80',
+      {!isDesktop && image && (
+        <MobileSheet
+          open={sheetOpen}
+          onOpenChange={setSheetOpen}
+          tab={sheetTab}
+          onTab={setSheetTab}
+          snap={snap}
+          onSnap={setSnap}
+          ui={agentUi}
+          onTop={handleSheetTop}
+        />
       )}
-    >
-      {children}
-    </button>
+
+      <ExportSheet open={exportOpen} onClose={closeExport} />
+      {image && isDesktop && <AiChatDrawer open={chatOpen} onClose={closeChat} ui={agentUi} />}
+    </div>
   )
 }

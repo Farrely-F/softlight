@@ -69,17 +69,18 @@ Open the URL Vite prints, then choose a photo or click one of the coast/brunch/p
 
 Everything happens in the browser. There is no server component and no upload.
 
-## Optional AI assist
+## Optional AI
 
-Local recommendations always work. AI is an optional second opinion through **any OpenAI-compatible endpoint**:
+Local recommendations always work. AI is optional and speaks the **OpenAI-compatible `/chat/completions`** protocol, so OpenRouter, OpenAI, Ollama `/v1`, vLLM, LiteLLM or your own gateway all work.
 
-- In the Guided panel, open **Set up optional AI**. Fill in the endpoint base URL (or full `/chat/completions` URL), a vision-capable model, and an API key if your provider needs one.
-- Quick fills are included for **OpenRouter** (`https://openrouter.ai/api/v1`), **OpenAI** (`https://api.openai.com/v1`), and a local **Ollama** `/v1` endpoint (`http://localhost:11434/v1`). The same fields work for vLLM, LiteLLM, a self-hosted gateway, or any OpenAI-compatible proxy.
-- The request uses the standard chat-completions multimodal format: a text instruction plus an `image_url` data URL. Nothing is provider-specific.
-- The key is stored only in your browser’s `localStorage` and sent as `Authorization: Bearer <key>`; use a server proxy for public deployments.
-- The model is asked for a **photo type** and **vibe** only. The local recommendation engine still picks the presets.
-- Requests time out after 20 seconds. Errors show a toast and leave the local picks untouched.
-- For OpenRouter, use a vision-capable model (including free models where available). For local endpoints, the exact model tag depends on what you have pulled.
+**Vibe read** (Guided panel): a vision model picks a photo type + vibe; the local engine still ranks presets. 20-second timeout.
+
+**AI agent** (prompt bar under the canvas, or the agent tab / panel): describe the look in words and the model edits the open photo through tools — `search_presets`, `apply_preset`, `set_preset_strength`, `adjust_settings`, `set_crop`, `remove_preset`, `reset_adjustments`, `reset_edits`, `open_export`. Tools run against the real editor store, are validated and clamped, and the loop stops after 6 steps. The model must support vision **and** tool calling.
+
+### Two ways to power it
+
+- **Bring your own key** — enter endpoint, model and key in AI settings. The key is kept in `sessionStorage` (this tab only). Optionally tick *Remember on this device*: it is stored as AES-256-GCM ciphertext, with the key derived from **your passphrase** (PBKDF2-SHA-512, 310k iterations, random salt/IV). There is no built-in encryption key; forget the passphrase and the saved key is unrecoverable. Requests go from the browser straight to your endpoint.
+- **Platform AI (optional, server-side)** — set `AI_BASE_URL`, `AI_MODEL` (and `AI_API_KEY` if needed) in `.env`, then run `npm run dev` or `npm run build && npm run server`. The browser then talks only to `/api/ai/*`; the server owns the key and model, allow-lists request fields, caps body size, and rate-limits per IP (`AI_RATE_LIMIT_PER_MINUTE`, default 20). Leave them blank to disable; users can still bring their own key. Static hosts without the server simply don't offer platform mode.
 
 ## How presets work
 
@@ -144,7 +145,7 @@ Pull requests are welcome. Read [`CONTRIBUTING.md`](CONTRIBUTING.md), follow the
 
 ## Privacy
 
-Softlight has no backend. Photos are decoded, previewed, and exported in the browser. No analytics or telemetry is included. The optional AI endpoint config and key are stored locally and sent only to the endpoint you configure when you press the AI button.
+Photos are decoded, previewed, and exported in the browser; the optional Node server only proxies AI requests and never receives your photo unless you use platform AI (then a small preview of it is sent to the configured model). No analytics or telemetry is included. With your own key, config stays in the browser and requests go only to the endpoint you set.
 
 ## Credits
 

@@ -6,16 +6,50 @@ import type { PhotoType, Vibe } from '../types'
  * /chat/completions protocol (OpenRouter, OpenAI, Ollama /v1, vLLM, LiteLLM,
  * a self-hosted proxy, etc.).
  */
+export type AiMode = 'platform' | 'custom'
+
 export interface AiConfig {
+  /** 'platform' = server-side env config (no key in the browser); 'custom' = bring your own endpoint/key. */
+  mode: AiMode
   baseUrl: string
   apiKey: string
   model: string
 }
 
 export const DEFAULT_AI_CONFIG: AiConfig = {
+  mode: 'custom',
   baseUrl: 'https://openrouter.ai/api/v1',
   apiKey: '',
   model: '',
+}
+
+export interface PlatformStatus {
+  enabled: boolean
+  model?: string
+}
+
+export interface ToolCall {
+  id: string
+  type: 'function'
+  function: { name: string; arguments: string }
+}
+
+export type ChatContentPart = { type: 'text'; text: string } | { type: 'image_url'; image_url: { url: string } }
+
+export type ChatMessage =
+  | { role: 'system'; content: string }
+  | { role: 'user'; content: string | ChatContentPart[] }
+  | { role: 'assistant'; content: string | null; tool_calls?: ToolCall[] }
+  | { role: 'tool'; tool_call_id: string; content: string }
+
+export interface ToolDefinition {
+  type: 'function'
+  function: { name: string; description: string; parameters: Record<string, unknown> }
+}
+
+export interface AssistantReply {
+  content: string
+  toolCalls: ToolCall[]
 }
 
 export interface AiSuggestion {
@@ -48,11 +82,32 @@ export function normalizeAiConfig(value: unknown): AiConfig {
   const baseUrl = rawBaseUrl.trim() || DEFAULT_AI_CONFIG.baseUrl
   const apiKey = typeof record.apiKey === 'string' ? record.apiKey : typeof record.key === 'string' ? record.key : ''
   const model = typeof record.model === 'string' ? record.model : ''
-  return { baseUrl, apiKey, model }
+  const mode: AiMode = record.mode === 'platform' ? 'platform' : 'custom'
+  return { mode, baseUrl, apiKey, model }
 }
 
+/** Platform mode is "configured" once the server reports it; the caller checks status separately. */
 export function isAiConfigured(config: AiConfig): boolean {
+  if (config.mode === 'platform') return true
   return Boolean(config.baseUrl.trim() && config.model.trim())
+}
+
+function platformUrl(path: string): string {
+  const base = (import.meta.env?.BASE_URL as string | undefined) ?? '/'
+  return `${base.endsWith('/') ? base : `${base}/`}api/ai/${path}`
+}
+
+/** Asks the optional Softlight server whether platform AI is enabled. Never throws. */
+export async function fetchPlatformStatus(signal?: AbortSignal): Promise<PlatformStatus> {
+  try {
+    const response = await fetch(platformUrl('status'), { signal, headers: { Accept: 'application/json' } })
+    if (!response.ok) return { enabled: false }
+    if (!(response.headers.get('content-type') ?? '').includes('json')) return { enabled: false }
+    const data = (await response.json()) as { enabled?: unknown; model?: unknown }
+    return { enabled: data.enabled === true, model: typeof data.model === 'string' ? data.model : undefined }
+  } catch {
+    return { enabled: false }
+  }
 }
 
 /** Normalizes a base URL or a full /chat/completions URL into one endpoint. */
@@ -117,44 +172,67 @@ function readAssistantText(content: unknown): string {
     .join('')
 }
 
+/**
+ * One chat-completions round trip. Platform mode goes through the same-origin
+ * server proxy (which owns model + key); custom mode calls the configured endpoint directly.
+ */
+export async function chatCompletion(
+  config: AiConfig,
+  messages: ChatMessage[],
+  options: { tools?: ToolDefinition[]; temperature?: number; signal?: AbortSignal } = {},
+): Promise<AssistantReply> {
+  const payload: Record<string, unknown> = { messages, temperature: options.temperature ?? 0.3 }
+  if (options.tools?.length) {
+    payload.tools = options.tools
+    payload.tool_choice = 'auto'
+  }
+
+  let url: string
+  const headers: Record<string, string> = { 'Content-Type': 'application/json' }
+  if (config.mode === 'platform') {
+    url = platformUrl('chat')
+  } else {
+    url = resolveChatCompletionsUrl(config.baseUrl)
+    if (!url) throw new Error('Add an OpenAI-compatible endpoint URL first, or leave AI off.')
+    const model = config.model.trim()
+    if (!model) throw new Error('Add a model name first, or leave AI off.')
+    payload.model = model
+    const key = config.apiKey.trim()
+    if (key) headers.Authorization = `Bearer ${key}`
+  }
+
+  const response = await fetch(url, { method: 'POST', headers, body: JSON.stringify(payload), signal: options.signal })
+  if (!response.ok) throw new Error(await readErrorMessage(response))
+  const data = (await response.json()) as {
+    choices?: { message?: { content?: unknown; tool_calls?: unknown } }[]
+  }
+  const message = data.choices?.[0]?.message
+  const toolCalls = Array.isArray(message?.tool_calls)
+    ? (message.tool_calls as ToolCall[]).filter(
+        (call) => call && typeof call.id === 'string' && typeof call.function?.name === 'string',
+      )
+    : []
+  return { content: readAssistantText(message?.content), toolCalls }
+}
+
 export async function suggest(
   imageDataUrl: string,
   config: AiConfig,
   signal?: AbortSignal,
 ): Promise<AiSuggestion> {
-  const endpoint = resolveChatCompletionsUrl(config.baseUrl)
-  if (!endpoint) throw new Error('Add an OpenAI-compatible endpoint URL first, or leave AI off.')
-  const model = config.model.trim()
-  if (!model) throw new Error('Add a vision-capable model name first, or leave AI off.')
-
-  const headers: Record<string, string> = { 'Content-Type': 'application/json' }
-  const key = config.apiKey.trim()
-  if (key) headers.Authorization = `Bearer ${key}`
-
-  const response = await fetch(endpoint, {
-    method: 'POST',
-    headers,
-    body: JSON.stringify({
-      model,
-      messages: [
-        {
-          role: 'user',
-          content: [
-            { type: 'text', text: PROMPT },
-            { type: 'image_url', image_url: { url: imageDataUrl } },
-          ],
-        },
-      ],
-      temperature: 0.3,
-    }),
-    signal,
-  })
-
-  if (!response.ok) throw new Error(await readErrorMessage(response))
-  const data = (await response.json()) as {
-    choices?: { message?: { content?: unknown } }[]
-  }
-  const text = readAssistantText(data.choices?.[0]?.message?.content)
-  if (!text) throw new Error('The AI returned an empty response.')
-  return parseAiSuggestion(extractJson(text))
+  const reply = await chatCompletion(
+    config,
+    [
+      {
+        role: 'user',
+        content: [
+          { type: 'text', text: PROMPT },
+          { type: 'image_url', image_url: { url: imageDataUrl } },
+        ],
+      },
+    ],
+    { signal },
+  )
+  if (!reply.content) throw new Error('The AI returned an empty response.')
+  return parseAiSuggestion(extractJson(reply.content))
 }

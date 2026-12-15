@@ -48,12 +48,12 @@ describe('AI endpoint config', () => {
     expect(migrated.baseUrl).toBe('https://openrouter.ai/api/v1')
     expect(migrated.model).toBe('')
     expect(migrated.apiKey).toBe('')
-    expect(normalizeAiConfig(null)).toEqual({ baseUrl: 'https://openrouter.ai/api/v1', apiKey: '', model: '' })
+    expect(normalizeAiConfig(null)).toEqual({ mode: 'custom', baseUrl: 'https://openrouter.ai/api/v1', apiKey: '', model: '' })
   })
 
   it('is configured when an endpoint and model are set (key optional)', () => {
-    expect(isAiConfigured({ baseUrl: 'http://localhost:11434/v1', apiKey: '', model: 'qwen2.5vl' })).toBe(true)
-    expect(isAiConfigured({ baseUrl: 'https://openrouter.ai/api/v1', apiKey: 'sk', model: '' })).toBe(false)
+    expect(isAiConfigured({ mode: 'custom', baseUrl: 'http://localhost:11434/v1', apiKey: '', model: 'qwen2.5vl' })).toBe(true)
+    expect(isAiConfigured({ mode: 'custom', baseUrl: 'https://openrouter.ai/api/v1', apiKey: 'sk', model: '' })).toBe(false)
   })
 
   it('calls any OpenAI-compatible chat/completions endpoint with image input', async () => {
@@ -68,6 +68,7 @@ describe('AI endpoint config', () => {
     vi.stubGlobal('fetch', fetchMock)
 
     const result = await suggest('data:image/jpeg;base64,abc', {
+      mode: 'custom',
       baseUrl: 'https://openrouter.ai/api/v1',
       apiKey: 'sk-or-test',
       model: 'test/vision-model',
@@ -97,6 +98,7 @@ describe('AI endpoint config', () => {
     )
     vi.stubGlobal('fetch', fetchMock)
     await suggest('data:image/jpeg;base64,abc', {
+      mode: 'custom',
       baseUrl: 'http://localhost:11434/v1',
       apiKey: '',
       model: 'qwen2.5vl',
