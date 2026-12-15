@@ -154,7 +154,7 @@ export function ExportSheet({ open, onClose }: { open: boolean; onClose: () => v
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={reduceMotion ? { opacity: 0 } : { opacity: 0, y: 18, scale: 0.99 }}
             transition={{ duration: 0.22, ease: [0.23, 1, 0.32, 1] }}
-            className="relative z-10 max-h-[90svh] w-full max-w-md overflow-y-auto rounded-t-[1.75rem] border border-studio-line bg-studio p-5 shadow-[0_-24px_80px_-20px_rgba(0,0,0,0.9)] outline-none sm:rounded-[1.75rem] sm:p-6"
+            className="relative z-10 max-h-[90svh] w-full max-w-md overflow-y-auto rounded-t-[20px] border border-white/10 bg-[#1e1e1e] p-5 shadow-[0_-24px_80px_-20px_rgba(0,0,0,0.9)] outline-none sm:rounded-[20px] sm:p-6"
           >
             <div className="flex items-start justify-between gap-4">
               <div>
@@ -167,7 +167,7 @@ export function ExportSheet({ open, onClose }: { open: boolean; onClose: () => v
                 type="button"
                 onClick={onClose}
                 aria-label="Close export"
-                className="pressable grid size-8 shrink-0 place-items-center rounded-full border border-studio-line text-cream/55 hover:border-cream/20 hover:text-cream"
+                className="pressable grid size-8 shrink-0 place-items-center rounded-[8px] border border-white/10 bg-[#141414] text-cream/50 hover:border-white/20 hover:text-cream"
               >
                 <X className="size-4" />
               </button>
@@ -186,8 +186,8 @@ export function ExportSheet({ open, onClose }: { open: boolean; onClose: () => v
                       className={cn(
                         'pressable rounded-xl border px-2 py-2.5 text-center',
                         format === item
-                          ? 'border-tangerine/70 bg-tangerine/10 text-cream'
-                          : 'border-studio-line bg-studio-raised/55 text-cream/55 hover:border-cream/20 hover:text-cream',
+                          ? 'border-white/40 bg-white/[.08] text-cream'
+                          : 'border-white/10 bg-[#141414] text-cream/50 hover:border-white/20 hover:text-cream',
                       )}
                     >
                       <span className="block text-xs font-bold">{FORMAT_META[item].label}</span>
@@ -198,7 +198,7 @@ export function ExportSheet({ open, onClose }: { open: boolean; onClose: () => v
                 <p className="mt-1.5 text-[10px] text-cream/35">{FORMAT_META[format].blurb}</p>
               </div>
 
-              <div className="rounded-xl border border-studio-line/80 bg-studio-raised/45 p-3">
+              <div className="rounded-[12px] border border-white/10 bg-[#141414] p-3">
                 <Slider
                   label="Quality"
                   value={quality}
@@ -218,7 +218,7 @@ export function ExportSheet({ open, onClose }: { open: boolean; onClose: () => v
                 />
               </div>
 
-              <div className="relative grid min-h-[168px] place-items-center overflow-hidden rounded-2xl border border-studio-line/80 bg-studio-raised/45">
+              <div className="relative grid min-h-[168px] place-items-center overflow-hidden rounded-[12px] border border-white/10 bg-[#141414]">
                 {previewUrl ? (
                   <img
                     src={previewUrl}
@@ -239,7 +239,7 @@ export function ExportSheet({ open, onClose }: { open: boolean; onClose: () => v
                   </div>
                 )}
                 {phase === 'rendering' && (
-                  <span className="absolute grid size-10 place-items-center rounded-full bg-studio/75 text-tangerine backdrop-blur-sm">
+                  <span className="absolute grid size-10 place-items-center rounded-full bg-black/50 text-[#4d9bea] backdrop-blur-sm">
                     <Loader2 className="size-5 animate-spin" />
                   </span>
                 )}
@@ -267,7 +267,7 @@ export function ExportSheet({ open, onClose }: { open: boolean; onClose: () => v
                   type="button"
                   onClick={handleRender}
                   disabled={!canRender}
-                  className="pressable inline-flex flex-1 items-center justify-center gap-2 rounded-full border border-cream/15 px-4 py-3 text-xs font-bold text-cream/85 hover:bg-white/5 disabled:opacity-40"
+                  className="pressable inline-flex flex-1 items-center justify-center gap-2 rounded-[10px] border border-white/10 bg-[#141414] px-4 py-3 text-[11px] font-medium text-cream/80 hover:border-white/20 hover:text-cream disabled:opacity-40"
                 >
                   {phase === 'rendering' ? <Loader2 className="size-4 animate-spin" /> : <HardDriveDownload className="size-4" />}
                   {phase === 'rendering' ? 'Rendering…' : result ? 'Render again' : 'Render preview'}
@@ -276,7 +276,7 @@ export function ExportSheet({ open, onClose }: { open: boolean; onClose: () => v
                   type="button"
                   onClick={handleSave}
                   disabled={!canSave}
-                  className="pressable inline-flex flex-1 items-center justify-center gap-2 rounded-full bg-cream px-4 py-3 text-xs font-bold text-studio hover:bg-white disabled:opacity-40"
+                  className="pressable inline-flex flex-1 items-center justify-center gap-2 rounded-[10px] bg-cream px-4 py-3 text-[11px] font-medium text-studio hover:bg-white disabled:opacity-40"
                 >
                   {phase === 'saving' ? <Loader2 className="size-4 animate-spin" /> : result ? <Share2 className="size-4" /> : <Download className="size-4" />}
                   {phase === 'saving' ? 'Preparing…' : 'Save image'}

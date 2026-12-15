@@ -8,12 +8,12 @@ import { AiAssist } from './ai-assist'
 
 const VIBE_DOTS: Record<Vibe, string> = {
   clean: '#c9d8d2',
-  warm: '#e58f4c',
+  warm: '#d2a692',
   film: '#b68a5b',
-  moody: '#2d5f64',
+  moody: '#4d6a95',
   pastel: '#c9d8f0',
   bw: '#8f8d88',
-  vivid: '#3f8ea8',
+  vivid: '#4d9bea',
 }
 
 export function GuidedPanel() {
@@ -32,28 +32,16 @@ export function GuidedPanel() {
   const vibeMeta = VIBES.find((item) => item.id === vibe)
 
   return (
-    <div className="space-y-5 p-4 sm:p-5">
-      <div className="rounded-2xl border border-tangerine/20 bg-tangerine/[0.06] px-3.5 py-3">
-        <p className="font-display text-[19px] leading-snug text-cream">
-          Not sure what looks good? <span className="text-tangerine italic">Answer two questions.</span>
-        </p>
-        <p className="mt-1 text-[11px] leading-relaxed text-cream/45">
-          We&apos;ll choose three different starting points for this photo. You can still change everything after.
-        </p>
-      </div>
+    <div className="space-y-4 p-3.5">
+      <p className="text-[11px] leading-relaxed text-cream/45">
+        Answer two small questions and we&apos;ll choose three different starting points for this photo. You can still change everything after.
+      </p>
 
       <section>
-        <StepLabel step="01" label="What is it?" />
-        <div className="mt-2.5 flex flex-wrap gap-1.5">
+        <StepLabel label="Photo" tone="yellow" />
+        <div className="mt-2 flex flex-wrap gap-1.5">
           {PHOTO_TYPES.map((item) => (
-            <ChoiceChip
-              key={item.id}
-              active={photoType === item.id}
-              onClick={() => setPhotoType(item.id as PhotoType)}
-            >
-              <span aria-hidden="true" className="text-[10px] opacity-70">
-                {item.emoji}
-              </span>
+            <ChoiceChip key={item.id} active={photoType === item.id} onClick={() => setPhotoType(item.id as PhotoType)}>
               {item.label}
             </ChoiceChip>
           ))}
@@ -61,34 +49,26 @@ export function GuidedPanel() {
       </section>
 
       <section>
-        <StepLabel step="02" label="What vibe?" />
-        <div className="mt-2.5 flex flex-wrap gap-1.5">
+        <StepLabel label="Mood" tone="green" />
+        <div className="mt-2 flex flex-wrap gap-1.5">
           {VIBES.map((item) => (
-            <ChoiceChip
-              key={item.id}
-              active={vibe === item.id}
-              onClick={() => setVibe(item.id as Vibe)}
-            >
-              <span
-                aria-hidden="true"
-                className="size-2 rounded-full"
-                style={{ background: VIBE_DOTS[item.id] }}
-              />
+            <ChoiceChip key={item.id} active={vibe === item.id} onClick={() => setVibe(item.id as Vibe)}>
+              <span aria-hidden="true" className="size-1.5 rounded-full" style={{ background: VIBE_DOTS[item.id] }} />
               {item.label}
             </ChoiceChip>
           ))}
         </div>
-        {vibeMeta && <p className="mt-2 text-[11px] text-cream/40">{vibeMeta.description}</p>}
+        {vibeMeta && <p className="mt-2 text-[10px] text-cream/35">{vibeMeta.description}</p>}
       </section>
 
       <section>
         <div className="flex items-center justify-between gap-3">
-          <StepLabel step="03" label="Your three starts" />
-          <span className="text-[10px] font-semibold tracking-[0.12em] text-cream/30 uppercase">
+          <StepLabel label="Three starts" tone="pink" />
+          <span className="font-mono text-[9px] uppercase tracking-[0.04em] text-cream/30">
             {photoTypeLabel} · {vibeMeta?.label}
           </span>
         </div>
-        <div key={`${photoType}-${vibe}`} className="list-swap mt-2.5 space-y-2.5">
+        <div key={`${photoType}-${vibe}`} className="list-swap mt-2.5 space-y-2">
           {picks.map((preset) => (
             <ThumbPresetCard
               key={preset.id}
@@ -101,7 +81,7 @@ export function GuidedPanel() {
             />
           ))}
         </div>
-        <p className="mt-2.5 text-[11px] leading-relaxed text-cream/35">
+        <p className="mt-2.5 text-[10px] leading-relaxed text-cream/30">
           Start with the first one, then lower its strength if it feels like too much.
         </p>
       </section>
@@ -111,11 +91,18 @@ export function GuidedPanel() {
   )
 }
 
-function StepLabel({ step, label }: { step: string; label: string }) {
+function StepLabel({ label, tone }: { label: string; tone: 'yellow' | 'green' | 'pink' }) {
   return (
-    <div className="flex items-center gap-2">
-      <span className="font-mono text-[10px] font-semibold text-tangerine/80">{step}</span>
-      <h3 className="text-[11px] font-bold tracking-[0.18em] text-cream/50 uppercase">{label}</h3>
+    <div className="flex items-center gap-1.5">
+      <span
+        className={cn(
+          'size-1.5 rounded-full',
+          tone === 'yellow' && 'bg-[#e8e33a]',
+          tone === 'green' && 'bg-[#4ade80]',
+          tone === 'pink' && 'bg-[#f472d0]',
+        )}
+      />
+      <h3 className="font-mono text-[9px] uppercase tracking-[0.08em] text-cream/45">{label}</h3>
     </div>
   )
 }
@@ -135,10 +122,10 @@ function ChoiceChip({
       onClick={onClick}
       aria-pressed={active}
       className={cn(
-        'pressable inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1.5 text-[11px] font-semibold',
+        'pressable inline-flex items-center gap-1.5 rounded-[8px] border px-2 py-1.5 text-[10px] font-medium',
         active
-          ? 'border-tangerine/70 bg-tangerine text-white shadow-[0_8px_20px_-12px_rgba(239,91,42,0.9)]'
-          : 'border-studio-line bg-studio-raised/70 text-cream/60 hover:border-cream/20 hover:text-cream/90',
+          ? 'border-cream bg-cream text-studio'
+          : 'border-white/10 bg-[#141414] text-cream/55 hover:border-white/20 hover:text-cream',
       )}
     >
       {children}

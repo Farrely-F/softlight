@@ -1,90 +1,62 @@
-import { useRef, useState, type CSSProperties, type DragEvent, type ReactNode } from 'react'
-import { ArrowRight, ArrowUpRight, Code2, Loader2, ShieldCheck, Sparkles } from 'lucide-react'
+import { useCallback, useRef, useState } from 'react'
+import { ArrowUpRight, Check, Loader2, Play, Settings2, SlidersHorizontal, Sparkles, Sun, Upload } from 'lucide-react'
 import { toast } from 'sonner'
-import { Logo } from '../components/ui/logo'
-import { FAMILIES, PRESETS } from '../presets'
-import { assetUrl, SAMPLE_PHOTOS, type SamplePhoto } from '../lib/samples'
+import { SAMPLE_PHOTOS, type SamplePhoto } from '../lib/samples'
+import { FEATURED_PRESETS } from '../presets'
 import { useEditorStore } from '../store/editor-store'
+import { Logo } from '../components/ui/logo'
 
-const REPO_URL = (import.meta.env.VITE_REPO_URL as string | undefined)?.trim()
+const FAMILY_FILTER: Record<string, string> = {
+  clean: 'saturate(.92) contrast(.95) brightness(1.08)',
+  warm: 'saturate(1.08) contrast(1.02) sepia(.14) brightness(1.04)',
+  film: 'saturate(.86) contrast(.93) sepia(.24) brightness(1.03)',
+  moody: 'saturate(.84) contrast(1.12) brightness(.88) hue-rotate(-6deg)',
+  pastel: 'saturate(.82) contrast(.9) brightness(1.08) hue-rotate(6deg)',
+}
 
 export function LandingPage() {
   const inputRef = useRef<HTMLInputElement>(null)
-  const dragDepth = useRef(0)
-  const [dragging, setDragging] = useState(false)
-  const [pendingSample, setPendingSample] = useState<string | null>(null)
+  const [pending, setPending] = useState<string | null>(null)
 
   const image = useEditorStore((state) => state.image)
   const loading = useEditorStore((state) => state.loading)
   const loadFile = useEditorStore((state) => state.loadFile)
   const loadSample = useEditorStore((state) => state.loadSample)
-  const setView = useEditorStore((state) => state.setView)
   const applyPreset = useEditorStore((state) => state.applyPreset)
+  const setView = useEditorStore((state) => state.setView)
 
-  const handleFile = async (file: File) => {
-    const ok = await loadFile(file)
-    if (!ok) toast.error(useEditorStore.getState().error ?? 'That photo could not be opened.')
-  }
+  const handleFile = useCallback(
+    async (file: File) => {
+      const ok = await loadFile(file)
+      if (!ok) toast.error(useEditorStore.getState().error ?? 'That photo could not be opened.')
+    },
+    [loadFile],
+  )
 
   const handleSample = async (sample: SamplePhoto) => {
-    setPendingSample(sample.id)
+    setPending(sample.id)
     const ok = await loadSample(sample.src, sample.filename)
-    setPendingSample(null)
+    setPending(null)
     if (!ok) toast.error(useEditorStore.getState().error ?? 'That sample photo could not be opened.')
   }
 
-  const handleFamily = async (familyId: string) => {
-    const featured = PRESETS.find((preset) => preset.family === familyId && preset.featured) ?? PRESETS.find((preset) => preset.family === familyId)
+  const tryLook = async (presetId: string, sample: SamplePhoto) => {
+    setPending(presetId)
     if (!image) {
-      setPendingSample('coast')
-      const ok = await loadSample(assetUrl('samples/coast.jpg'), 'coast.jpg')
-      setPendingSample(null)
+      const ok = await loadSample(sample.src, sample.filename)
       if (!ok) {
+        setPending(null)
         toast.error(useEditorStore.getState().error ?? 'That sample photo could not be opened.')
         return
       }
     }
-    if (featured) applyPreset(featured.id)
+    applyPreset(presetId)
+    setPending(null)
     setView('editor')
   }
 
-  const openEditor = () => setView('editor')
-
-  const hasFiles = (event: DragEvent<HTMLDivElement>) => event.dataTransfer.types.includes('Files')
-
-  const handleDragEnter = (event: DragEvent<HTMLDivElement>) => {
-    if (!hasFiles(event)) return
-    event.preventDefault()
-    dragDepth.current += 1
-    setDragging(true)
-  }
-
-  const handleDragOver = (event: DragEvent<HTMLDivElement>) => {
-    if (!hasFiles(event)) return
-    event.preventDefault()
-  }
-
-  const handleDragLeave = () => {
-    dragDepth.current = Math.max(0, dragDepth.current - 1)
-    if (dragDepth.current === 0) setDragging(false)
-  }
-
-  const handleDrop = (event: DragEvent<HTMLDivElement>) => {
-    event.preventDefault()
-    dragDepth.current = 0
-    setDragging(false)
-    const file = event.dataTransfer.files?.[0]
-    if (file) void handleFile(file)
-  }
-
   return (
-    <div
-      className="grain-overlay relative min-h-svh overflow-hidden bg-paper text-ink"
-      onDragEnter={handleDragEnter}
-      onDragOver={handleDragOver}
-      onDragLeave={handleDragLeave}
-      onDrop={handleDrop}
-    >
+    <div className="relative min-h-svh overflow-hidden bg-studio text-cream">
       <input
         ref={inputRef}
         type="file"
@@ -99,25 +71,31 @@ export function LandingPage() {
         }}
       />
 
-      <header className="relative z-30 mx-auto flex w-full max-w-[1400px] items-center justify-between gap-4 px-5 py-5 sm:px-8 lg:px-12">
+      <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
+        <div className="absolute -top-40 right-[-96px] size-[520px] rounded-full bg-[radial-gradient(circle,rgba(244,114,208,.12),transparent_68%)] blur-2xl" />
+        <div className="absolute left-[-160px] top-[420px] size-[560px] rounded-full bg-[radial-gradient(circle,rgba(77,155,234,.1),transparent_68%)] blur-2xl" />
+        <div className="absolute inset-0 bg-[radial-gradient(rgba(255,255,255,.06)_1px,transparent_1.2px)] bg-[length:22px_22px] opacity-60" />
+      </div>
+
+      <header className="relative z-20 mx-auto flex w-full max-w-[1400px] items-center justify-between gap-4 px-5 py-5 sm:px-8 lg:px-12">
         <a href="#top" aria-label="Softlight home" className="rounded-full focus-visible:outline-offset-4">
-          <Logo />
+          <Logo tone="light" />
         </a>
-        <nav className="hidden items-center gap-7 text-[12px] font-semibold text-ink/55 md:flex" aria-label="Primary">
-          <a href="#how-it-works" className="transition-colors hover:text-ink">
-            How it works
+        <nav className="hidden items-center gap-1.5 md:flex" aria-label="Primary">
+          <a href="#flow" className="rounded-[10px] border border-white/10 bg-white/[.04] px-3 py-2 text-[11px] font-medium text-cream transition-colors hover:bg-white/[.08]">
+            Workflow
           </a>
-          <a href="#presets" className="transition-colors hover:text-ink">
-            Presets
+          <a href="#looks" className="rounded-[10px] px-3 py-2 text-[11px] font-medium text-cream/45 transition-colors hover:text-cream">
+            Looks
           </a>
-          <a href="#privacy" className="transition-colors hover:text-ink">
+          <a href="#privacy" className="rounded-[10px] px-3 py-2 text-[11px] font-medium text-cream/45 transition-colors hover:text-cream">
             Privacy
           </a>
         </nav>
         <button
           type="button"
-          onClick={image ? openEditor : () => inputRef.current?.click()}
-          className="pressable inline-flex items-center gap-1.5 rounded-full border border-ink/15 bg-paper-raised/70 px-4 py-2 text-xs font-bold text-ink hover:border-ink/30"
+          onClick={image ? () => setView('editor') : () => inputRef.current?.click()}
+          className="inline-flex items-center gap-1.5 rounded-[10px] bg-cream px-3.5 py-2 text-[11px] font-medium text-studio transition-colors hover:bg-white"
         >
           {image ? 'Open editor' : 'Start a photo'}
           <ArrowUpRight className="size-3.5" />
@@ -125,358 +103,300 @@ export function LandingPage() {
       </header>
 
       <main id="top" className="relative z-10">
-        <section className="mx-auto grid w-full max-w-[1400px] gap-8 px-5 pt-8 pb-20 sm:px-8 sm:pt-12 lg:min-h-[calc(100svh-88px)] lg:grid-cols-[1.05fr_0.95fr] lg:items-center lg:gap-4 lg:px-12 lg:pb-16">
-          <div className="max-w-[690px]">
-            <p className="reveal flex items-center gap-2.5 text-[10px] font-bold tracking-[0.22em] text-ink/45 uppercase" style={{ animationDelay: '60ms' }}>
-              <span className="h-px w-8 bg-tangerine" />
-              Open-source photo presets studio
-            </p>
+        <section id="flow" className="mx-auto grid w-full max-w-[1400px] items-center gap-14 px-5 pt-10 pb-16 sm:px-8 lg:grid-cols-[1.04fr_.96fr] lg:gap-8 lg:px-12 lg:pt-16 lg:pb-20">
+          <div className="max-w-[620px]">
+            <div className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[.035] px-3 py-1.5 text-[10px] text-cream/55">
+              <span className="size-1.5 rounded-full bg-[#e8e33a]" />
+              <span>Photo</span>
+              <span className="text-cream/25">→</span>
+              <span className="size-1.5 rounded-full bg-[#4ade80]" />
+              <span>Preset</span>
+              <span className="text-cream/25">→</span>
+              <span className="size-1.5 rounded-full bg-[#4d9bea]" />
+              <span>Adjust</span>
+              <span className="text-cream/25">→</span>
+              <span className="size-1.5 rounded-full bg-[#f472d0]" />
+              <span>Preview</span>
+            </div>
 
-            <h1 className="mt-5 font-display text-[clamp(3.45rem,8.8vw,6.9rem)] leading-[0.87] font-semibold tracking-[-0.055em] text-ink">
-              <span className="reveal block" style={{ animationDelay: '120ms' }}>
-                Good light,
-              </span>
-              <span className="reveal block pl-[0.05em]" style={{ animationDelay: '200ms' }}>
-                without the
-              </span>
-              <span className="reveal block text-tangerine italic" style={{ animationDelay: '280ms' }}>
-                guesswork.
-              </span>
+            <h1 className="mt-6 text-[clamp(3.5rem,8vw,6.7rem)] leading-[0.86] font-medium tracking-[-0.055em] text-cream">
+              Edit photos
+              <br />
+              <span className="text-cream/35">in flow.</span>
             </h1>
 
-            <p className="reveal mt-7 max-w-[43ch] text-[15px] leading-[1.75] text-ink/65 sm:text-base" style={{ animationDelay: '360ms' }}>
-              Drop a photo. Answer two small questions. Get three looks that actually suit it — then make it
-              yours with 120 original presets and honest sliders. No color-theory degree required.
+            <p className="mt-7 max-w-[46ch] text-[14px] leading-[1.75] text-cream/55 sm:text-[15px]">
+              Drop a photo. Pick a feeling. Softlight turns the guesswork into three lazy steps and 120 looks that actually fit — then lets you fine-tune without a color-theory degree.
             </p>
 
-            <div className="reveal mt-8 flex flex-wrap items-center gap-3" style={{ animationDelay: '440ms' }}>
+            <div className="mt-8 flex flex-wrap items-center gap-2.5">
               <button
                 type="button"
                 onClick={() => inputRef.current?.click()}
                 disabled={loading}
-                className="pressable group inline-flex items-center gap-3 rounded-full bg-ink py-2 pr-3 pl-6 text-sm font-bold text-paper shadow-[0_16px_36px_-20px_rgba(22,21,18,0.9)] hover:bg-ink-soft disabled:opacity-60"
+                className="inline-flex items-center gap-2 rounded-[11px] bg-cream px-4 py-3 text-[12px] font-medium text-studio transition-colors hover:bg-white disabled:opacity-60"
               >
+                {loading ? <Loader2 className="size-4 animate-spin" /> : <Upload className="size-4" />}
                 Choose a photo
-                <span className="grid size-8 place-items-center rounded-full bg-tangerine text-white transition-transform duration-200 ease-[var(--ease-out)] group-hover:rotate-45">
-                  {loading ? <Loader2 className="size-4 animate-spin" /> : <ArrowUpRight className="size-4" />}
-                </span>
               </button>
-              {image ? (
-                <button
-                  type="button"
-                  onClick={openEditor}
-                  className="pressable inline-flex items-center gap-1.5 rounded-full border border-ink/15 px-4 py-2.5 text-xs font-bold text-ink/70 hover:border-ink/30 hover:text-ink"
-                >
-                  Continue editing
-                  <ArrowRight className="size-3.5" />
-                </button>
-              ) : (
-                <div className="flex items-center gap-2">
-                  <span className="pl-1 text-[11px] font-semibold text-ink/40">or try</span>
-                  {SAMPLE_PHOTOS.map((sample) => (
-                    <button
-                      key={sample.id}
-                      type="button"
-                      onClick={() => void handleSample(sample)}
-                      disabled={loading}
-                      aria-label={`Try the sample ${sample.label} photo`}
-                      title={`Try ${sample.label}`}
-                      className="pressable relative size-11 overflow-hidden rounded-full border-2 border-paper-raised shadow-[0_4px_14px_-6px_rgba(22,21,18,0.5)] hover:z-10 disabled:opacity-60"
-                    >
-                      <img src={sample.src} alt="" className="size-full object-cover" />
-                      {pendingSample === sample.id && (
-                        <span className="absolute inset-0 grid place-items-center bg-ink/45 text-paper">
-                          <Loader2 className="size-3.5 animate-spin" />
+              <button
+                type="button"
+                onClick={() => void handleSample(SAMPLE_PHOTOS[0])}
+                disabled={loading}
+                className="inline-flex items-center gap-2 rounded-[11px] border border-white/10 bg-white/[.04] px-3.5 py-3 text-[12px] font-medium text-cream/75 transition-colors hover:border-white/20 hover:text-cream disabled:opacity-60"
+              >
+                <Play className="size-3.5" />
+                Try the sample
+              </button>
+            </div>
+
+            <div className="mt-6 flex flex-wrap items-center gap-3 text-[10px] text-cream/35">
+              <span>or start from</span>
+              <div className="flex items-center gap-1.5">
+                {SAMPLE_PHOTOS.map((sample) => (
+                  <button
+                    key={sample.id}
+                    type="button"
+                    onClick={() => void handleSample(sample)}
+                    disabled={loading}
+                    aria-label={`Try the sample ${sample.label} photo`}
+                    title={`Try ${sample.label}`}
+                    className="relative size-9 overflow-hidden rounded-lg border border-white/10 transition-colors hover:border-white/30 disabled:opacity-60"
+                  >
+                    <img src={sample.src} alt="" className="size-full object-cover" />
+                    {pending === sample.id && (
+                      <span className="absolute inset-0 grid place-items-center bg-black/50">
+                        <Loader2 className="size-3 animate-spin text-cream" />
+                      </span>
+                    )}
+                  </button>
+                ))}
+              </div>
+              <span className="hidden sm:inline">·</span>
+              <span className="hidden items-center gap-1.5 sm:inline-flex">
+                <Check className="size-3 text-[#4ade80]" />
+                stays on your device
+              </span>
+            </div>
+          </div>
+
+          <NodeFlowHero />
+        </section>
+
+        <section id="looks" className="border-y border-white/10 bg-white/[.018]">
+          <div className="mx-auto w-full max-w-[1400px] px-5 py-14 sm:px-8 lg:px-12">
+            <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+              <div>
+                <h2 className="text-[30px] leading-[1] font-medium tracking-[-0.04em] text-cream sm:text-[38px]">
+                  Five starts from the library.
+                </h2>
+                <p className="mt-2 max-w-[48ch] text-[12px] leading-relaxed text-cream/45">
+                  Tap one to open the coast sample with that look already applied. 120 looks across 10 families live inside the editor.
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={() => setView('editor')}
+                className="inline-flex w-fit items-center gap-1.5 rounded-[10px] border border-white/10 px-3 py-2 text-[11px] font-medium text-cream/65 transition-colors hover:border-white/25 hover:text-cream"
+              >
+                Browse all looks
+                <ArrowUpRight className="size-3.5" />
+              </button>
+            </div>
+
+            <div className="mt-7 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
+              {FEATURED_PRESETS.slice(0, 5).map((preset, index) => {
+                const sample = SAMPLE_PHOTOS[index % SAMPLE_PHOTOS.length]
+                const isPending = pending === preset.id
+                return (
+                  <button
+                    key={preset.id}
+                    type="button"
+                    onClick={() => void tryLook(preset.id, sample)}
+                    disabled={loading}
+                    className="group overflow-hidden rounded-[16px] border border-white/10 bg-[#1e1e1e] text-left transition-colors duration-200 hover:border-white/25 disabled:opacity-60"
+                  >
+                    <div className="relative aspect-[4/3] overflow-hidden bg-[#141414]">
+                      <img
+                        src={sample.src}
+                        alt=""
+                        className="size-full object-cover transition-transform duration-300 ease-[cubic-bezier(0.23,1,0.32,1)] group-hover:scale-[1.03]"
+                        style={{ filter: FAMILY_FILTER[preset.family] }}
+                      />
+                      <span className="absolute left-2 top-2 inline-flex items-center gap-1.5 rounded-md border border-white/10 bg-black/40 px-1.5 py-1 text-[9px] text-cream/80 backdrop-blur-sm">
+                        <span className="size-1.5 rounded-full bg-[#4ade80]" />
+                        {preset.familyName}
+                      </span>
+                      {isPending && (
+                        <span className="absolute inset-0 grid place-items-center bg-black/45">
+                          <Loader2 className="size-4 animate-spin text-cream" />
                         </span>
                       )}
-                    </button>
-                  ))}
-                </div>
-              )}
+                    </div>
+                    <div className="px-3 py-3">
+                      <p className="text-[12px] font-medium text-cream">{preset.name}</p>
+                      <p className="mt-0.5 text-[10px] text-cream/40">{preset.note}</p>
+                    </div>
+                  </button>
+                )
+              })}
             </div>
-
-            <div className="reveal mt-8 flex flex-wrap items-center gap-x-5 gap-y-2 text-[11px] font-semibold text-ink/45" style={{ animationDelay: '520ms' }}>
-              <span className="inline-flex items-center gap-1.5">
-                <ShieldCheck className="size-3.5 text-sage" />
-                Stays on your device
-              </span>
-              <span className="inline-flex items-center gap-1.5">
-                <Sparkles className="size-3.5 text-tangerine" />
-                AI assist optional
-              </span>
-              <span>120 presets · 10 moods</span>
-            </div>
-          </div>
-
-          <HeroCollage onSample={handleSample} pendingSample={pendingSample} />
-        </section>
-
-        <section id="how-it-works" className="border-y border-ink/10 bg-paper-raised/70">
-          <div className="mx-auto w-full max-w-[1400px] px-5 py-16 sm:px-8 lg:px-12 lg:py-20">
-            <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
-              <div>
-                <p className="text-[10px] font-bold tracking-[0.22em] text-tangerine uppercase">The whole process</p>
-                <h2 className="mt-3 max-w-[15ch] font-display text-4xl leading-[0.95] tracking-[-0.035em] text-ink sm:text-5xl">
-                  Three small steps. <span className="italic">One good feed.</span>
-                </h2>
-              </div>
-              <p className="max-w-[34ch] text-sm leading-relaxed text-ink/55">
-                Softlight is built for taste, not terminology. If a photo looks right, it is right.
-              </p>
-            </div>
-
-            <ol className="mt-10 grid gap-x-8 gap-y-8 border-t border-ink/15 pt-6 sm:grid-cols-3">
-              <HowStep number="01" title="Drop a photo" copy="JPG, PNG, WebP, or an iPhone HEIC. It opens straight in your browser — nothing is uploaded." />
-              <HowStep number="02" title="Pick a feeling" copy="Tell us what the photo is and the mood you want. We shortlist three different looks that fit." />
-              <HowStep number="03" title="Make it yours" copy="Lower the strength, nudge a slider, crop for the feed, and export. The original is never touched." />
-            </ol>
           </div>
         </section>
 
-        <section id="presets" className="mx-auto w-full max-w-[1400px] px-5 py-20 sm:px-8 lg:px-12 lg:py-24">
-          <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
-            <div>
-              <p className="text-[10px] font-bold tracking-[0.22em] text-tangerine uppercase">The library</p>
-              <h2 className="mt-3 max-w-[16ch] font-display text-4xl leading-[0.95] tracking-[-0.035em] text-ink sm:text-5xl">
-                Ten moods. <span className="italic">One hundred and twenty starts.</span>
-              </h2>
-            </div>
-            <p className="max-w-[34ch] text-sm leading-relaxed text-ink/55">
-              Tap a family to try it on the coast sample. Every preset is parametric, so it adapts to your photo instead of pasting a fixed look.
+        <section id="privacy" className="mx-auto grid w-full max-w-[1400px] gap-8 px-5 py-16 sm:px-8 lg:grid-cols-[1.1fr_.9fr] lg:items-center lg:px-12 lg:py-20">
+          <div>
+            <h2 className="max-w-[17ch] text-[34px] leading-[0.95] font-medium tracking-[-0.045em] text-cream sm:text-[44px]">
+              A quiet workspace. <span className="text-cream/35">Your camera roll stays yours.</span>
+            </h2>
+            <p className="mt-5 max-w-[48ch] text-[12px] leading-[1.75] text-cream/45">
+              No account, no cloud, no uploads. Softlight runs in your browser, installs like an app, and keeps editing when your signal does not.
             </p>
           </div>
-
-          <div className="mt-10 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
-            {FAMILIES.map((family) => (
-              <button
-                key={family.id}
-                type="button"
-                onClick={() => void handleFamily(family.id)}
-                disabled={loading}
-                className="pressable group overflow-hidden rounded-[1.35rem] border border-ink/10 bg-paper-raised p-2.5 text-left shadow-[0_14px_30px_-26px_rgba(22,21,18,0.6)] hover:border-ink/20 hover:shadow-[0_20px_36px_-24px_rgba(22,21,18,0.5)] disabled:opacity-60"
-              >
-                <div
-                  className="grain-overlay relative h-24 overflow-hidden rounded-[0.9rem]"
-                  style={{ background: `linear-gradient(140deg, ${family.colors[0]} 0%, ${family.colors[1]} 52%, ${family.colors[2]} 100%)` }}
-                >
-                  <span className="absolute inset-0 bg-[radial-gradient(circle_at_25%_10%,rgba(255,255,255,0.5),transparent_42%)]" />
-                  <span className="absolute right-2 bottom-2 rounded-full bg-paper/75 px-1.5 py-0.5 text-[9px] font-bold tracking-[0.12em] text-ink/60 uppercase backdrop-blur-sm">
-                    {family.count} looks
-                  </span>
-                </div>
-                <div className="flex items-start justify-between gap-2 px-1 pt-3 pb-1">
-                  <div>
-                    <p className="font-display text-[21px] leading-tight font-semibold tracking-[-0.02em] text-ink">{family.name}</p>
-                    <p className="mt-1 line-clamp-2 text-[11px] leading-relaxed text-ink/50">{family.blurb}</p>
-                  </div>
-                  <span className="mt-0.5 grid size-7 shrink-0 place-items-center rounded-full border border-ink/10 text-ink/40 transition-[border-color,background-color,color] duration-200 ease-[var(--ease-out)] group-hover:border-tangerine/40 group-hover:bg-tangerine group-hover:text-white">
-                    <ArrowUpRight className="size-3.5" />
-                  </span>
-                </div>
-              </button>
-            ))}
-          </div>
-        </section>
-
-        <section id="privacy" className="studio-texture relative overflow-hidden text-cream">
-          <div className="pointer-events-none absolute -top-24 right-[-8%] size-[420px] rounded-full border border-cream/10" aria-hidden="true" />
-          <div className="pointer-events-none absolute -bottom-32 left-[-10%] size-[520px] rounded-full border border-cream/8" aria-hidden="true" />
-          <div className="relative mx-auto grid w-full max-w-[1400px] gap-10 px-5 py-20 sm:px-8 lg:grid-cols-[1.05fr_0.95fr] lg:items-center lg:px-12 lg:py-24">
-            <div>
-              <p className="text-[10px] font-bold tracking-[0.22em] text-tangerine uppercase">Quiet by design</p>
-              <h2 className="mt-4 max-w-[15ch] font-display text-4xl leading-[0.95] tracking-[-0.035em] sm:text-5xl">
-                A quiet little darkroom for your <span className="text-tangerine italic">camera roll.</span>
-              </h2>
-              <p className="mt-5 max-w-[42ch] text-sm leading-relaxed text-cream/55">
-                No account, no cloud, no “sign up to export.” Softlight runs in the browser, installs like an app, and keeps editing even when your signal does not.
-              </p>
+          <div className="grid gap-2.5 sm:grid-cols-2">
+            <div className="rounded-[16px] border border-white/10 bg-[#1e1e1e] p-4">
+              <span className="inline-flex items-center gap-2 text-[10px] text-cream/45">
+                <span className="size-1.5 rounded-full bg-[#4ade80]" />
+                On-device
+              </span>
+              <p className="mt-3 text-[12px] leading-relaxed text-cream/70">Photos are decoded, previewed and exported in your browser.</p>
             </div>
-            <div className="grid gap-3">
-              <PrivacyCard
-                icon={<ShieldCheck className="size-4" />}
-                title="Your camera roll stays yours."
-                copy="All processing happens on-device. Nothing is uploaded, and there is no tracking or analytics."
-              />
-              <PrivacyCard
-                icon={<Sparkles className="size-4" />}
-                title="AI is a guest, not the host."
-                copy="The two-question guide and all 120 presets work offline. Bring a free Gemini key only if you want a second opinion — it never blocks the main flow."
-              />
+            <div className="rounded-[16px] border border-white/10 bg-[#1e1e1e] p-4">
+              <span className="inline-flex items-center gap-2 text-[10px] text-cream/45">
+                <span className="size-1.5 rounded-full bg-[#4d9bea]" />
+                AI optional
+              </span>
+              <p className="mt-3 text-[12px] leading-relaxed text-cream/70">The guided picks work offline. Bring a free Gemini key only if you want a second opinion.</p>
             </div>
           </div>
-        </section>
-
-        <section className="mx-auto w-full max-w-[1400px] px-5 py-20 text-center sm:px-8 lg:px-12 lg:py-24">
-          <p className="text-[10px] font-bold tracking-[0.22em] text-tangerine uppercase">Your next post is in there</p>
-          <h2 className="mx-auto mt-4 max-w-[15ch] font-display text-5xl leading-[0.9] tracking-[-0.045em] text-ink sm:text-6xl">
-            Pick a photo. <span className="italic">Find its light.</span>
-          </h2>
-          <button
-            type="button"
-            onClick={() => inputRef.current?.click()}
-            disabled={loading}
-            className="pressable mt-8 inline-flex items-center gap-3 rounded-full bg-ink py-2 pr-3 pl-6 text-sm font-bold text-paper hover:bg-ink-soft disabled:opacity-60"
-          >
-            Start with a photo
-            <span className="grid size-8 place-items-center rounded-full bg-tangerine text-white">
-              <ArrowUpRight className="size-4" />
-            </span>
-          </button>
         </section>
       </main>
 
-      <footer className="relative z-10 border-t border-ink/10">
-        <div className="mx-auto flex w-full max-w-[1400px] flex-col items-start justify-between gap-5 px-5 py-8 sm:flex-row sm:items-center sm:px-8 lg:px-12">
+      <footer className="relative z-10 border-t border-white/10">
+        <div className="mx-auto flex w-full max-w-[1400px] flex-col items-start justify-between gap-4 px-5 py-7 sm:flex-row sm:items-center sm:px-8 lg:px-12">
           <div className="flex items-center gap-3">
-            <Logo />
-            <span className="text-[11px] text-ink/40">MIT licensed · built in the open</span>
+            <Logo tone="light" />
+            <span className="text-[10px] text-cream/30">MIT licensed · built in the open</span>
           </div>
-          <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-[11px] font-semibold text-ink/50">
-            <a href="#how-it-works" className="transition-colors hover:text-ink">
-              How it works
-            </a>
-            <a href="#presets" className="transition-colors hover:text-ink">
-              Presets
-            </a>
-            <a href="https://unsplash.com" target="_blank" rel="noreferrer" className="transition-colors hover:text-ink">
-              Sample photos: Unsplash
-            </a>
-            {REPO_URL && (
-              <a href={REPO_URL} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1.5 transition-colors hover:text-ink">
-                <Code2 className="size-3.5" />
-                Source
-              </a>
-            )}
+          <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-[10px] text-cream/40">
+            <a href="#flow" className="transition-colors hover:text-cream">Workflow</a>
+            <a href="#looks" className="transition-colors hover:text-cream">Looks</a>
+            <a href="#privacy" className="transition-colors hover:text-cream">Privacy</a>
+            <span className="text-cream/20">Sample photos: Unsplash</span>
           </div>
         </div>
       </footer>
 
-      {dragging && (
-        <div className="pointer-events-none fixed inset-0 z-50 grid place-items-center bg-ink/75 text-paper backdrop-blur-sm">
-          <div className="rounded-[2rem] border border-dashed border-paper/40 px-10 py-12 text-center">
-            <p className="font-display text-4xl italic">Drop it. It stays local.</p>
-            <p className="mt-2 text-xs text-paper/60">JPG · PNG · WebP · HEIC</p>
+      {loading && (
+        <div className="fixed inset-0 z-50 grid place-items-center bg-black/60 backdrop-blur-sm">
+          <div className="inline-flex items-center gap-2.5 rounded-[12px] border border-white/10 bg-[#1e1e1e] px-4 py-3 text-[11px] text-cream shadow-2xl">
+            <Loader2 className="size-4 animate-spin text-[#4d9bea]" />
+            Opening your photo…
           </div>
         </div>
       )}
-
-      {loading && <LoadingVeil />}
     </div>
   )
 }
 
-function HeroCollage({ onSample, pendingSample }: { onSample: (sample: SamplePhoto) => void; pendingSample: string | null }) {
-  const [coast, food, portrait] = SAMPLE_PHOTOS
+function NodeFlowHero() {
+  const sample = SAMPLE_PHOTOS[0]
 
   return (
-    <div className="relative mx-auto h-[420px] w-full max-w-[620px] sm:h-[520px] lg:h-[580px]" aria-label="Sample photos edited with Softlight presets">
-      <div className="pointer-events-none absolute inset-x-[10%] top-[12%] bottom-[10%] rounded-[3rem] bg-[radial-gradient(closest-side,rgba(239,91,42,0.16),transparent)] blur-2xl" aria-hidden="true" />
+    <div className="w-full max-w-[640px] justify-self-end overflow-x-auto pb-2">
+      <div className="relative h-[450px] min-w-[540px] overflow-hidden rounded-[18px] border border-white/10 bg-[#0b0b0b] shadow-[0_30px_70px_-34px_rgba(0,0,0,.9)]">
+        <div className="absolute inset-0 bg-[radial-gradient(rgba(255,255,255,.12)_1px,transparent_1.25px)] bg-[length:16px_16px]" aria-hidden="true" />
+        <div className="pointer-events-none absolute -right-16 top-4 size-[280px] rounded-full bg-[radial-gradient(circle,rgba(244,114,208,.3),transparent_68%)] blur-2xl" aria-hidden="true" />
+        <div className="pointer-events-none absolute -left-16 bottom-0 size-[260px] rounded-full bg-[radial-gradient(circle,rgba(77,155,234,.24),transparent_68%)] blur-2xl" aria-hidden="true" />
 
-      <button
-        type="button"
-        onClick={() => onSample(coast)}
-        disabled={pendingSample !== null}
-        aria-label="Open the coast sample"
-        className="float-soft group absolute top-[7%] left-[2%] w-[57%] -rotate-3 text-left"
-        style={{ '--tilt': '-3deg', animationDelay: '0.1s' } as CSSProperties}
-      >
-        <span className="block rounded-[1.15rem] border border-ink/10 bg-paper-raised p-2 shadow-[0_30px_60px_-28px_rgba(22,21,18,0.55)] transition-shadow duration-300 group-hover:shadow-[0_36px_70px_-24px_rgba(22,21,18,0.55)]">
-          <img
-            src={coast.src}
-            alt={coast.alt}
-            className="aspect-[3/4] w-full rounded-[0.8rem] object-cover"
-            style={{ filter: 'saturate(1.06) contrast(1.02) sepia(0.06)' }}
-          />
-          <span className="flex items-center justify-between gap-2 px-1 pt-2.5 pb-1">
-            <span className="text-[10px] font-bold tracking-[0.16em] text-ink/45 uppercase">Coastline</span>
-            <span className="rounded-full bg-sage/15 px-2 py-0.5 text-[10px] font-semibold text-sage">Travel & Vivid</span>
-          </span>
-        </span>
-        {pendingSample === coast.id && <span className="absolute inset-0 rounded-[1.15rem] bg-ink/35" />}
-      </button>
+        <svg className="absolute inset-0 size-full" viewBox="0 0 600 430" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M150 245 C176 245 176 136 198 136" fill="none" stroke="rgba(255,255,255,.4)" strokeWidth="1.2" />
+          <path d="M374 136 C392 136 392 86 410 86" fill="none" stroke="rgba(255,255,255,.4)" strokeWidth="1.2" />
+          <circle cx="150" cy="245" r="2.5" fill="#0b0b0b" stroke="rgba(255,255,255,.35)" />
+          <circle cx="198" cy="136" r="2.5" fill="#0b0b0b" stroke="rgba(255,255,255,.35)" />
+          <circle cx="374" cy="136" r="2.5" fill="#0b0b0b" stroke="rgba(255,255,255,.35)" />
+          <circle cx="410" cy="86" r="2.5" fill="#0b0b0b" stroke="rgba(255,255,255,.35)" />
+        </svg>
 
-      <button
-        type="button"
-        onClick={() => onSample(food)}
-        disabled={pendingSample !== null}
-        aria-label="Open the brunch sample"
-        className="drift-slow group absolute top-[2%] right-[0%] w-[43%] rotate-3 text-left"
-        style={{ animationDelay: '0.6s' } as CSSProperties}
-      >
-        <span className="block rounded-[1.15rem] border border-ink/10 bg-paper-raised p-2 shadow-[0_26px_50px_-26px_rgba(22,21,18,0.5)]">
-          <img
-            src={food.src}
-            alt={food.alt}
-            className="aspect-square w-full rounded-[0.8rem] object-cover"
-            style={{ filter: 'saturate(1.16) contrast(1.04) sepia(0.05)' }}
-          />
-          <span className="flex items-center justify-between gap-2 px-1 pt-2.5 pb-1">
-            <span className="text-[10px] font-bold tracking-[0.16em] text-ink/45 uppercase">Brunch</span>
-            <span className="rounded-full bg-tangerine/10 px-2 py-0.5 text-[10px] font-semibold text-tangerine-deep">Food & Table</span>
-          </span>
-        </span>
-      </button>
+        <div className="absolute left-[4%] top-[42%] w-[26%] rounded-[16px] border border-white/10 bg-[#1e1e1e] p-2.5 shadow-[0_22px_44px_-18px_rgba(232,227,58,.62)]">
+          <div className="mb-1.5 flex items-center gap-1.5 text-[10px] font-medium text-cream">
+            <span className="size-1.5 rounded-full bg-[#e8e33a]" />
+            Photo
+          </div>
+          <img src={sample.src} alt="" className="aspect-[4/3] w-full rounded-[8px] border border-white/10 bg-[#141414] object-cover" />
+          <div className="mt-1.5 flex justify-between gap-1 text-[7px] text-cream/45">
+            <span>coast.jpg</span>
+            <span>1600×2400</span>
+          </div>
+        </div>
 
-      <button
-        type="button"
-        onClick={() => onSample(portrait)}
-        disabled={pendingSample !== null}
-        aria-label="Open the portrait sample"
-        className="float-soft group absolute right-[8%] bottom-[1%] w-[46%] rotate-[1.5deg] text-left"
-        style={{ '--tilt': '1.5deg', animationDelay: '1.1s' } as CSSProperties}
-      >
-        <span className="block rounded-[1.15rem] border border-ink/10 bg-paper-raised p-2 shadow-[0_30px_60px_-26px_rgba(22,21,18,0.55)]">
-          <img
-            src={portrait.src}
-            alt={portrait.alt}
-            className="aspect-[4/5] w-full rounded-[0.8rem] object-cover"
-            style={{ filter: 'saturate(0.96) contrast(0.98) sepia(0.1) brightness(1.03)' }}
-          />
-          <span className="flex items-center justify-between gap-2 px-1 pt-2.5 pb-1">
-            <span className="text-[10px] font-bold tracking-[0.16em] text-ink/45 uppercase">Soft Skin</span>
-            <span className="rounded-full bg-ink/5 px-2 py-0.5 text-[10px] font-semibold text-ink/55">Portrait & Skin</span>
-          </span>
-        </span>
-      </button>
+        <div className="absolute left-[33%] top-[16%] w-[29%] rounded-[16px] border border-white/10 bg-[#1e1e1e] p-2.5 shadow-[0_26px_50px_-24px_rgba(210,166,146,.48)]">
+          <div className="mb-1.5 flex items-center gap-1.5 text-[10px] font-medium text-cream">
+            <span className="size-1.5 rounded-full bg-[#4ade80]" />
+            Preset
+          </div>
+          <div className="flex items-center gap-2 rounded-[9px] border border-white/10 bg-[#141414] p-1.5">
+            <img src={sample.src} alt="" className="h-12 w-9 rounded-[6px] object-cover" style={{ filter: FAMILY_FILTER.warm }} />
+            <div>
+              <p className="text-[10px] font-medium text-cream">Soft Skin</p>
+              <p className="mt-0.5 text-[8px] text-cream/40">Portrait &amp; Skin</p>
+            </div>
+          </div>
+          <div className="mt-2 flex items-center justify-between text-[8px] text-cream/45">
+            <span>Intensity</span>
+            <span className="rounded-[6px] border border-white/10 bg-[#141414] px-1.5 py-1 font-mono text-[8px] text-cream/75">‹ 86% ›</span>
+          </div>
+        </div>
 
-      <div className="pointer-events-none absolute bottom-[12%] left-[1%] grid size-[96px] -rotate-6 place-items-center rounded-full bg-tangerine text-center text-paper shadow-[0_18px_40px_-18px_rgba(239,91,42,0.8)] sm:size-[112px]" aria-hidden="true">
-        <span className="leading-none">
-          <span className="block font-display text-[30px] font-semibold sm:text-[36px]">120</span>
-          <span className="mt-1 block text-[9px] font-bold tracking-[0.18em] uppercase">original looks</span>
-        </span>
-      </div>
-    </div>
-  )
-}
+        <div className="absolute left-[68%] top-[10%] w-[28%] rounded-[16px] border border-white/10 bg-[#1e1e1e] p-2.5 shadow-[0_26px_58px_-24px_rgba(199,90,80,.55),0_0_42px_rgba(77,155,234,.16)]">
+          <div className="mb-1.5 flex items-center gap-1.5 text-[10px] font-medium text-cream">
+            <span className="size-1.5 rounded-full bg-[#f472d0]" />
+            Preview
+          </div>
+          <div className="relative overflow-hidden rounded-[14px] border border-white/10">
+            <img
+              src={sample.src}
+              alt=""
+              className="aspect-[3/4] w-full object-cover"
+              style={{ filter: FAMILY_FILTER.warm }}
+            />
+            <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/70 to-transparent px-2 pb-2 pt-6 text-[9px] text-white">
+              Final result
+            </span>
+          </div>
+          <div className="mt-1.5 flex items-center justify-between gap-1 text-[7px] text-cream/45">
+            <span>PNG</span>
+            <span>1600 × 2400</span>
+          </div>
+        </div>
 
-function HowStep({ number, title, copy }: { number: string; title: string; copy: string }) {
-  return (
-    <li className="group relative">
-      <span className="font-mono text-[11px] font-semibold text-tangerine">{number}</span>
-      <h3 className="mt-2 font-display text-[28px] leading-none tracking-[-0.02em] text-ink transition-transform duration-200 ease-[var(--ease-out)] group-hover:translate-x-1">
-        {title}
-      </h3>
-      <p className="mt-2.5 max-w-[32ch] text-[13px] leading-relaxed text-ink/55">{copy}</p>
-    </li>
-  )
-}
+        <div className="absolute bottom-4 left-1/2 w-[66%] -translate-x-1/2 rounded-[12px] border border-white/10 bg-[#161616]/95 px-3 py-2 shadow-[0_20px_40px_-18px_rgba(0,0,0,.9)]">
+          <p className="flex items-center gap-1.5 truncate text-[9px] text-cream/75">
+            <Sparkles className="size-3 shrink-0 text-[#f472d0]" />
+            golden hour portrait — warm, soft skin, a little grain
+          </p>
+          <div className="mt-2 flex items-center gap-1.5">
+            <span className="grid size-5 place-items-center rounded-[6px] bg-cream text-[#0b0b0b]">
+              <SlidersHorizontal className="size-2.5" />
+            </span>
+            <span className="h-3 w-px bg-white/10" />
+            <span className="grid size-5 place-items-center rounded-[6px] border border-white/10 text-cream/45">
+              <Sun className="size-2.5" />
+            </span>
+            <span className="grid size-5 place-items-center rounded-[6px] border border-white/10 text-cream/45">
+              <Settings2 className="size-2.5" />
+            </span>
+            <span className="ml-auto inline-flex items-center gap-1 rounded-[6px] bg-[#4ade80] px-1.5 py-1 text-[8px] font-medium text-[#08140d]">
+              <Sparkles className="size-2.5" />
+              Auto-match
+            </span>
+          </div>
+        </div>
 
-function PrivacyCard({ icon, title, copy }: { icon: ReactNode; title: string; copy: string }) {
-  return (
-    <div className="rounded-2xl border border-cream/10 bg-cream/[0.045] p-4 sm:p-5">
-      <span className="grid size-8 place-items-center rounded-full bg-tangerine/15 text-tangerine">{icon}</span>
-      <h3 className="mt-3 font-display text-[23px] leading-tight tracking-[-0.02em] text-cream">{title}</h3>
-      <p className="mt-1.5 text-[12px] leading-relaxed text-cream/50">{copy}</p>
-    </div>
-  )
-}
-
-function LoadingVeil() {
-  return (
-    <div className="fixed inset-0 z-[60] grid place-items-center bg-paper/75 backdrop-blur-sm">
-      <div className="flex items-center gap-3 rounded-full border border-ink/10 bg-paper-raised px-5 py-3 text-xs font-bold text-ink shadow-xl">
-        <Loader2 className="size-4 animate-spin text-tangerine" />
-        Opening your photo…
+        <div className="absolute left-3 top-3 inline-flex items-center gap-2 rounded-full border border-white/10 bg-black/30 px-2 py-1 text-[8px] text-cream/45">
+          <span className="size-1.5 rounded-full bg-[#e8e33a]" />
+          workflow / photo preset v.1
+        </div>
       </div>
     </div>
   )

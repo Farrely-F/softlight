@@ -83,9 +83,9 @@ export function App() {
         theme="dark"
         toastOptions={{
           style: {
-            background: '#191714',
-            border: '1px solid #332e28',
-            color: '#f3ede2',
+            background: '#1e1e1e',
+            border: '1px solid rgba(255,255,255,.1)',
+            color: '#f4f1ef',
           },
         }}
       />

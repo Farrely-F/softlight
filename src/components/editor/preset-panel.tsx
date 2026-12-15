@@ -10,15 +10,16 @@ export function PresetPanel() {
   const [tab, setTab] = useState<PanelTab>('guided')
 
   return (
-    <aside className="flex h-full min-h-0 w-full flex-col border-studio-line/70 bg-studio lg:w-[368px] lg:shrink-0 lg:border-r">
-      <div className="flex items-center justify-between gap-3 px-4 pt-4 pb-3 sm:px-5">
-        <div>
-          <p className="font-display text-[22px] leading-none text-cream">Presets</p>
-          <p className="mt-1.5 text-[10px] font-semibold tracking-[0.16em] text-cream/35 uppercase">120 looks · 10 families</p>
+    <aside className="flex h-full min-h-0 w-full flex-col overflow-hidden rounded-[16px] border border-white/10 bg-[#1e1e1e] shadow-[0_24px_60px_-30px_rgba(0,0,0,.85)] lg:w-[336px] lg:shrink-0">
+      <div className="flex items-center justify-between gap-3 px-3.5 pt-3.5 pb-2.5">
+        <div className="flex items-center gap-2">
+          <span className="size-1.5 rounded-full bg-[#4ade80]" aria-hidden="true" />
+          <p className="text-[12px] font-medium leading-none text-cream">Presets</p>
         </div>
+        <span className="font-mono text-[9px] tracking-[0.03em] text-cream/30">120 / 10</span>
       </div>
 
-      <div className="mx-4 mb-3 grid grid-cols-2 gap-1 rounded-xl border border-studio-line/80 bg-studio-raised/70 p-1 sm:mx-5">
+      <div className="mx-3 mb-2 grid grid-cols-2 gap-1 rounded-[10px] border border-white/10 bg-[#141414] p-1">
         <TabButton active={tab === 'guided'} onClick={() => setTab('guided')} icon={<Compass className="size-3.5" />}>
           Guided
         </TabButton>
@@ -55,8 +56,8 @@ function TabButton({
       onClick={onClick}
       aria-pressed={active}
       className={cn(
-        'flex items-center justify-center gap-1.5 rounded-lg px-3 py-2 text-xs font-semibold transition-colors duration-200 ease-[var(--ease-out)]',
-        active ? 'bg-cream text-studio' : 'text-cream/50 hover:text-cream/85',
+        'flex items-center justify-center gap-1.5 rounded-[8px] px-3 py-1.5 text-[10px] font-medium transition-colors duration-200 ease-[var(--ease-out)]',
+        active ? 'border border-white/10 bg-[#2a2a2a] text-cream' : 'text-cream/40 hover:text-cream/80',
       )}
     >
       {icon}

@@ -47,16 +47,16 @@ export function PresetLibrary() {
 
   return (
     <div className="flex min-h-0 flex-1 flex-col">
-      <div className="space-y-3 border-b border-studio-line/70 px-4 pt-3 pb-4 sm:px-5">
+      <div className="space-y-2.5 border-b border-white/10 px-3 pt-3 pb-3">
         <div className="relative">
-          <Search className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-cream/35" aria-hidden="true" />
+          <Search className="pointer-events-none absolute top-1/2 left-3 size-3.5 -translate-y-1/2 text-cream/30" aria-hidden="true" />
           <input
             type="search"
             value={query}
             onChange={(event) => setQuery(event.target.value)}
             placeholder="Search 120 presets…"
             aria-label="Search presets"
-            className="h-10 w-full rounded-xl border border-studio-line bg-studio-soft/70 pr-9 pl-9 text-sm text-cream placeholder:text-cream/30 focus:border-tangerine/60 focus:outline-none"
+            className="h-9 w-full rounded-[10px] border border-white/10 bg-[#141414] pr-9 pl-9 text-[11px] text-cream placeholder:text-cream/25 focus:border-white/25 focus:outline-none"
           />
           {query && (
             <button
@@ -70,7 +70,7 @@ export function PresetLibrary() {
           )}
         </div>
 
-        <div className="no-scrollbar -mx-4 flex gap-1.5 overflow-x-auto px-4 sm:-mx-5 sm:px-5">
+        <div className="no-scrollbar -mx-3 flex gap-1.5 overflow-x-auto px-3">
           <FilterChip active={family === 'all' && !favoritesOnly} onClick={() => setFamily('all')}>
             All
           </FilterChip>
@@ -98,24 +98,24 @@ export function PresetLibrary() {
           ))}
         </div>
 
-        <div className="flex items-center justify-between gap-3 text-[11px] text-cream/40">
+        <div className="flex items-center justify-between gap-3 text-[10px] text-cream/35">
           <span>
             {filtered.length} {filtered.length === 1 ? 'preset' : 'presets'}
             {family !== 'all' ? ` · ${FAMILIES.find((item) => item.id === family)?.name}` : ''}
           </span>
           {hasFilters && (
-            <button type="button" onClick={clearFilters} className="text-tangerine/90 transition-colors hover:text-tangerine">
+            <button type="button" onClick={clearFilters} className="text-cream/60 transition-colors hover:text-cream">
               Clear filters
             </button>
           )}
         </div>
       </div>
 
-      <div className="thin-scrollbar min-h-0 flex-1 overflow-y-auto px-4 pt-4 pb-6 sm:px-5">
+      <div className="thin-scrollbar min-h-0 flex-1 overflow-y-auto px-3 pt-3 pb-5">
         {showRecent && (
           <section className="mb-5">
-            <h3 className="mb-2 text-[10px] font-bold tracking-[0.2em] text-cream/35 uppercase">Recently used</h3>
-            <div className="grid grid-cols-2 gap-2.5">
+            <h3 className="mb-2 font-mono text-[9px] tracking-[0.08em] text-cream/30 uppercase">Recently used</h3>
+            <div className="grid grid-cols-2 gap-2">
               {recentPresets.map((preset) => (
                 <ThumbPresetCard
                   key={`recent-${preset.id}`}
@@ -131,7 +131,7 @@ export function PresetLibrary() {
         )}
 
         {filtered.length > 0 ? (
-          <div className="grid grid-cols-2 gap-2.5">
+          <div className="grid grid-cols-2 gap-2">
             {filtered.map((preset) => (
               <ThumbPresetCard
                 key={preset.id}
@@ -144,8 +144,8 @@ export function PresetLibrary() {
             ))}
           </div>
         ) : (
-          <div className="rounded-2xl border border-dashed border-studio-line px-5 py-10 text-center">
-            <p className="font-display text-xl text-cream/85">
+          <div className="rounded-[14px] border border-dashed border-white/10 px-4 py-9 text-center">
+            <p className="text-[14px] font-medium text-cream/85">
               {favoritesOnly ? 'No saved presets yet.' : 'Nothing matches that yet.'}
             </p>
             <p className="mx-auto mt-1.5 max-w-[22ch] text-xs leading-relaxed text-cream/45">
@@ -154,7 +154,7 @@ export function PresetLibrary() {
             <button
               type="button"
               onClick={clearFilters}
-              className="pressable mt-4 rounded-full border border-cream/15 px-3.5 py-1.5 text-xs font-semibold text-cream/80 hover:bg-white/5"
+              className="pressable mt-4 rounded-[8px] border border-white/10 px-3 py-1.5 text-[10px] font-medium text-cream/70 hover:border-white/20 hover:text-cream"
             >
               Show all presets
             </button>
@@ -182,10 +182,10 @@ function FilterChip({
       onClick={onClick}
       aria-pressed={active}
       className={cn(
-        'pressable inline-flex shrink-0 items-center gap-1.5 rounded-full border px-2.5 py-1 text-[11px] font-semibold whitespace-nowrap',
+        'pressable inline-flex shrink-0 items-center gap-1.5 rounded-[8px] border px-2 py-1 text-[10px] font-medium whitespace-nowrap',
         active
-          ? 'border-tangerine/70 bg-tangerine text-white'
-          : 'border-studio-line bg-studio-raised/60 text-cream/55 hover:border-cream/20 hover:text-cream/85',
+          ? 'border-cream bg-cream text-studio'
+          : 'border-white/10 bg-[#141414] text-cream/45 hover:border-white/20 hover:text-cream/80',
       )}
     >
       {icon}

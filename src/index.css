@@ -1,26 +1,26 @@
 @import 'tailwindcss';
 
 @theme {
-  --font-sans: 'Manrope Variable', ui-sans-serif, system-ui, sans-serif;
-  --font-display: 'Fraunces Variable', ui-serif, Georgia, serif;
+  --font-sans: 'Outfit Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Outfit Variable', ui-sans-serif, system-ui, sans-serif;
 
-  --color-paper: #f2ede4;
-  --color-paper-raised: #faf7f1;
-  --color-paper-deep: #e5ddd0;
-  --color-ink: #161512;
-  --color-ink-soft: #2a2722;
-  --color-muted: #7a7265;
-  --color-studio: #100f0d;
-  --color-studio-raised: #191714;
-  --color-studio-soft: #23201c;
-  --color-studio-line: #332e28;
-  --color-cream: #f3ede2;
-  --color-tangerine: #ef5b2a;
-  --color-tangerine-deep: #c94218;
-  --color-sage: #73866d;
-  --color-sand: #d8c8ae;
+  --color-paper: #090808;
+  --color-paper-raised: #1e1e1e;
+  --color-paper-deep: #141414;
+  --color-ink: #f4f1ef;
+  --color-ink-soft: #d5d0ce;
+  --color-muted: #8a8584;
+  --color-studio: #090808;
+  --color-studio-raised: #1e1e1e;
+  --color-studio-soft: #171717;
+  --color-studio-line: #2b2a29;
+  --color-cream: #f4f1ef;
+  --color-tangerine: #3b82f6;
+  --color-tangerine-deep: #2563eb;
+  --color-sage: #4ade80;
+  --color-sand: #d2a692;
 
-  --radius-card: 1.35rem;
+  --radius-card: 1rem;
   --radius-pill: 999px;
 
   --ease-out-strong: cubic-bezier(0.23, 1, 0.32, 1);
@@ -29,7 +29,7 @@
 }
 
 :root {
-  color-scheme: light;
+  color-scheme: dark;
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
   --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
   --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
@@ -50,12 +50,12 @@ body {
   background: var(--color-paper);
   color: var(--color-ink);
   font-family: var(--font-sans);
-  font-variation-settings: 'wght' 500;
+  font-variation-settings: 'wght' 400;
 }
 
 ::selection {
   background: var(--color-tangerine);
-  color: #fff9f2;
+  color: #fff;
 }
 
 button,
@@ -95,10 +95,12 @@ button:disabled {
 }
 
 .studio-texture {
+  background-color: #0b0b0b;
   background-image:
-    radial-gradient(ellipse at 50% -10%, rgba(239, 91, 42, 0.08), transparent 48%),
-    radial-gradient(ellipse at 100% 100%, rgba(115, 134, 109, 0.07), transparent 50%),
-    linear-gradient(180deg, #12100e, #0d0c0a);
+    radial-gradient(rgba(255, 255, 255, 0.12) 1px, transparent 1.25px),
+    radial-gradient(ellipse at 82% 30%, rgba(244, 114, 208, 0.055), transparent 55%),
+    radial-gradient(ellipse at 15% 82%, rgba(77, 155, 234, 0.045), transparent 50%);
+  background-size: 16px 16px, 100% 100%, 100% 100%;
 }
 
 /* ---------- Landing motion ---------- */
@@ -190,7 +192,7 @@ button:disabled {
 
 @media (hover: hover) and (pointer: fine) {
   .pressable:hover {
-    transform: translateY(-1px);
+    transform: none;
   }
 }
 
