@@ -93,4 +93,16 @@ describe('platform AI proxy', () => {
     expect((await hit(trusted, '2.2.2.2')).status).not.toBe(429)
     expect((await hit(trusted, '2.2.2.2')).status).toBe(429)
   })
+
+  it('does not let a throttled client burn the global quota', async () => {
+    const env = { AI_BASE_URL: 'http://127.0.0.1:9/v1', AI_MODEL: 'm', AI_RATE_LIMIT_PER_MINUTE: '1', AI_GLOBAL_RATE_LIMIT_PER_MINUTE: '3', TRUSTED_PROXY: '1' }
+    const base = await listen((req, res) => { void handleAiRequest(req, res, env) })
+    const body = JSON.stringify({ messages: [{ role: 'user', content: 'hi' }] })
+    const hit = (ip: string) => fetch(`${base}/api/ai/chat`, { method: 'POST', headers: { 'Content-Type': 'application/json', 'X-Forwarded-For': ip }, body })
+    expect((await hit('9.9.9.9')).status).not.toBe(429)
+    for (let i = 0; i < 10; i++) expect((await hit('9.9.9.9')).status).toBe(429)
+    // Only 1 of 3 global slots was used, so other clients still get through.
+    expect((await hit('8.8.8.8')).status).not.toBe(429)
+    expect((await hit('7.7.7.7')).status).not.toBe(429)
+  })
 })

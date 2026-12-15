@@ -116,7 +116,8 @@ export async function handleAiRequest(req, res, env = process.env) {
     if (!String(req.headers?.['content-type'] ?? '').toLowerCase().startsWith('application/json')) {
       return send(res, 415, { error: 'Content-Type must be application/json.' }), true
     }
-    if (rateLimited('*global*', config.globalRateLimit) || rateLimited(clientKey(req, config.trustProxy), config.rateLimit)) {
+    // Per-client first: a client already over its own limit must not consume shared (global) quota.
+    if (rateLimited(clientKey(req, config.trustProxy), config.rateLimit) || rateLimited('*global*', config.globalRateLimit)) {
       return send(res, 429, { error: 'Too many AI requests. Try again in a minute.' }), true
     }
 
